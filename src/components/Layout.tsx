@@ -197,6 +197,15 @@ function Footer() {
           </div>
         </div>
 
+        <div style={{ borderTop: '1px solid var(--line)', paddingBlock: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+          <div className="mono-label faint">THE OPEN FILES</div>
+          <div className="flex items-center gap-x-6 gap-y-2 flex-wrap">
+            <a className="footer-link" href="https://diocese-trees.github.io/discreet-documentation/" target="_blank" rel="noreferrer">DOCUMENTATION ↗</a>
+            <a className="footer-link" href="https://diocese-trees.github.io/discreet-resources/" target="_blank" rel="noreferrer">RESOURCES ↗</a>
+            <a className="footer-link" href="https://github.com/Diocese-trees/discreet" target="_blank" rel="noreferrer">SOURCE / GITHUB ↗</a>
+          </div>
+        </div>
+
         <div style={{ borderTop: '1px solid var(--line)', paddingBlock: 'clamp(24px,3vw,36px)', display: 'grid', gap: 24, gridTemplateColumns: 'auto 1fr auto', alignItems: 'center' }}>
           <Seal className="w-[86px] h-[86px] shrink-0" />
           <div>
