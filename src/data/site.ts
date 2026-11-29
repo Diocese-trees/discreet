@@ -7,7 +7,7 @@ export const pages: PageMeta[] = [
   { n: '02', path: '/why-discreet', label: 'Why', desc: 'The Unlearn Doctrine' },
   { n: '03', path: '/mission-vision-goal', label: 'Mission', desc: 'Mission, Vision & Goal' },
   { n: '04', path: '/who-is-it-for', label: 'Who', desc: 'The Four Arenas' },
-  { n: '05', path: '/master-of-gray', label: 'Gray', desc: 'Synthesis, Balance & Law' },
+  { n: '05', path: '/master-of-gray', label: 'Gray', desc: 'A Portfolio in Two Halves' },
   { n: '06', path: '/master-of-yin', label: 'Yin', desc: 'Form, Silence & Identity' },
   { n: '07', path: '/master-of-yang', label: 'Yang', desc: 'Action, Ikigai & Momentum' },
   { n: '08', path: '/mentors', label: 'Mentors', desc: 'The Mentors Council' },
