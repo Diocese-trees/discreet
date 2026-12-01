@@ -1,37 +1,51 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout'
-import Home from './pages/Home'
-import Why from './pages/Why'
-import Mission from './pages/Mission'
-import WhoIsItFor from './pages/WhoIsItFor'
-import Heroes from './pages/Heroes'
-import MasterGray from './pages/MasterGray'
-import MasterYin from './pages/MasterYin'
-import MasterYang from './pages/MasterYang'
-import Mentors from './pages/Mentors'
-import Partners from './pages/Partners'
-import Projects from './pages/Projects'
-import Roadmap from './pages/Roadmap'
-import NotFound from './pages/NotFound'
+
+/* Each room ships as its own chunk: a first visit downloads the shell,
+   the route it lands on, and nothing else. */
+const Home = lazy(() => import('./pages/Home'))
+const Why = lazy(() => import('./pages/Why'))
+const Mission = lazy(() => import('./pages/Mission'))
+const WhoIsItFor = lazy(() => import('./pages/WhoIsItFor'))
+const Heroes = lazy(() => import('./pages/Heroes'))
+const MasterGray = lazy(() => import('./pages/MasterGray'))
+const MasterYin = lazy(() => import('./pages/MasterYin'))
+const MasterYang = lazy(() => import('./pages/MasterYang'))
+const Mentors = lazy(() => import('./pages/Mentors'))
+const Partners = lazy(() => import('./pages/Partners'))
+const Projects = lazy(() => import('./pages/Projects'))
+const Roadmap = lazy(() => import('./pages/Roadmap'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function RoutePending() {
+  return (
+    <div className="route-pending" role="status" aria-live="polite">
+      <span className="mono-label faint">LOADING FILE</span>
+    </div>
+  )
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/why-discreet" element={<Why />} />
-        <Route path="/mission-vision-goal" element={<Mission />} />
-        <Route path="/who-is-it-for" element={<WhoIsItFor />} />
-        <Route path="/heroes" element={<Heroes />} />
-        <Route path="/master-of-gray" element={<MasterGray />} />
-        <Route path="/master-of-yin" element={<MasterYin />} />
-        <Route path="/master-of-yang" element={<MasterYang />} />
-        <Route path="/mentors" element={<Mentors />} />
-        <Route path="/partners-brands" element={<Partners />} />
-        <Route path="/projects-impact" element={<Projects />} />
-        <Route path="/roadmap" element={<Roadmap />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <Suspense fallback={<RoutePending />}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/why-discreet" element={<Why />} />
+          <Route path="/mission-vision-goal" element={<Mission />} />
+          <Route path="/who-is-it-for" element={<WhoIsItFor />} />
+          <Route path="/heroes" element={<Heroes />} />
+          <Route path="/master-of-gray" element={<MasterGray />} />
+          <Route path="/master-of-yin" element={<MasterYin />} />
+          <Route path="/master-of-yang" element={<MasterYang />} />
+          <Route path="/mentors" element={<Mentors />} />
+          <Route path="/partners-brands" element={<Partners />} />
+          <Route path="/projects-impact" element={<Projects />} />
+          <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </Suspense>
   )
 }

@@ -201,6 +201,8 @@ img { display: block; max-width: 100%; }
 .chip:hover { color: var(--fg); border-color: var(--fg); }
 .chip[data-active="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
+.route-pending { min-height: 60vh; display: grid; place-items: center; }
+
 /* ---------- brand mark ---------- */
 .logo {
   --s: 44px;
