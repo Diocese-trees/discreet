@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp, Search, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials } from '../data/site'
-import { applyMeta } from '../lib/meta'
+import { applyMeta, PAGE_META } from '../lib/meta'
 import { EASE } from './UI'
 import { Logo } from './Logo'
 import { CommandPalette, useCommandPalette } from './CommandPalette'
@@ -208,6 +208,7 @@ const SOCIAL_ICONS = {
 } as const
 
 function Footer() {
+  const { pathname } = useLocation()
   return (
     <footer className="footer no-print">
       <div className="wrap">
@@ -259,10 +260,10 @@ function Footer() {
                 ['Mission', '/mission-vision-goal'],
                 ['Heroes', '/heroes'],
                 ['Mentors', '/mentors'],
-                ['Projects', '/projects'],
+                ['Projects', '/projects-impact'],
                 ['Roadmap', '/roadmap'],
               ].map(([label, to]) => (
-                <Link key={to} to={to} className="footer-mini">{label}</Link>
+                <Link key={to} to={to} className="footer-mini" aria-current={pathname === to ? 'page' : undefined}>{label}</Link>
               ))}
               <a className="footer-mini" href="https://diocese-trees.github.io/discreet-documentation/" target="_blank" rel="noreferrer">Docs ↗</a>
               <a className="footer-mini" href="https://diocese-trees.github.io/discreet-resources/" target="_blank" rel="noreferrer">Resources ↗</a>
@@ -352,13 +353,24 @@ export default function Layout() {
   const [indexOpen, setIndexOpen] = useState(false)
   const { open: searchOpen, setOpen: setSearchOpen } = useCommandPalette()
   const { pathname } = useLocation()
+  const [announcement, setAnnouncement] = useState('')
+  const firstRoute = useRef(true)
 
   useEffect(() => { setIndexOpen(false) }, [pathname])
+
+  useEffect(() => {
+    if (firstRoute.current) { firstRoute.current = false; return }
+    const meta = PAGE_META[pathname]
+    setAnnouncement(
+      meta ? `${meta.title.replace(/ · D I S C R E E T$/, '')}. Page loaded.` : 'Page not found. The index is the full map.',
+    )
+  }, [pathname])
 
   return (
     <PolarityProvider>
       <ScrollReset />
       <a href="#main" className="skip-link">Skip to content</a>
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</div>
       <Nav onOpenIndex={() => setIndexOpen(true)} onOpenSearch={() => setSearchOpen(true)} />
       <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       <IndexDrawer open={indexOpen} onClose={() => setIndexOpen(false)} />
