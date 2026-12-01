@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Download, Printer, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, Download, Printer, RotateCcw, Share2 } from 'lucide-react'
 import { PageHead, Reveal, MaskLine, EASE } from '../components/UI'
 import { InyoMark, PolarityMeter, Seal } from '../components/Graphics'
 import {
@@ -19,6 +19,20 @@ type Answers = Record<number, 'a' | 'b'>
 
 const rail = ['ARENA', 'UNLEARN', 'LIBRARY', 'CALIBRATE', 'DOSSIER']
 
+type Snapshot = { v: 1; arena: string | null; callSign: string; myths: string[]; picked: string[]; answers: Answers }
+const STORAGE_KEY = 'discreet-roadmap-v1'
+
+function b64(s: string) {
+  const bytes = new TextEncoder().encode(s)
+  let bin = ''
+  bytes.forEach((b) => { bin += String.fromCharCode(b) })
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+function unb64(s: string) {
+  const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/'))
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)))
+}
+
 function esc(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
@@ -31,6 +45,55 @@ export default function Roadmap() {
   const [picked, setPicked] = useState<string[]>([])
   const [answers, setAnswers] = useState<Answers>({})
   const dossierRef = useRef<HTMLDivElement>(null)
+  const [copied, setCopied] = useState(false)
+
+  /* Restore: a shared link wins, then the last local session. */
+  useEffect(() => {
+    const hashQuery = window.location.hash.includes('?') ? window.location.hash.slice(window.location.hash.indexOf('?') + 1) : ''
+    const params = new URLSearchParams(hashQuery || window.location.search)
+    const shared = params.get('r')
+    let snap: Snapshot | null = null
+    if (shared) {
+      try { snap = JSON.parse(unb64(shared)) as Snapshot } catch { snap = null }
+    }
+    if (!snap) {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      if (raw) { try { snap = JSON.parse(raw) as Snapshot } catch { snap = null } }
+    }
+    if (!snap) return
+    setArena(snap.arena ?? null)
+    setCallSign(snap.callSign ?? '')
+    setMyths(snap.myths ?? [])
+    setPicked(snap.picked ?? [])
+    setAnswers(snap.answers ?? {})
+    const sealed = snap.answers && Object.keys(snap.answers).length === calibration.length
+    setStep(sealed ? 4 : snap.arena ? ((snap.myths?.length ?? 0) >= 3 ? ((snap.picked?.length ?? 0) >= 2 ? 3 : 2) : 1) : 0)
+  }, [])
+
+  /* Autosave so a refresh never costs an answer. */
+  useEffect(() => {
+    if (step === 0 && !arena && !callSign && myths.length === 0 && picked.length === 0) return
+    const snap: Snapshot = { v: 1, arena, callSign, myths, picked, answers }
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snap)) } catch { /* storage full or blocked */ }
+  }, [arena, callSign, myths, picked, answers, step])
+
+  const shareUrl = () => {
+    const payload = b64(JSON.stringify({ v: 1, arena, callSign, myths, picked, answers }))
+    const hashMode = window.location.hash.startsWith('#/')
+    const root = `${window.location.origin}${window.location.pathname}`
+    return hashMode ? `${root}#/roadmap?r=${payload}` : `${window.location.origin}/roadmap?r=${payload}`
+  }
+
+  async function share() {
+    const url = shareUrl()
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {
+      window.prompt('Copy your dossier link', url)
+    }
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 2200)
+  }
 
   const arenaObj = roadmapArenas.find((a) => a.key === arena)
 
@@ -309,6 +372,7 @@ export default function Roadmap() {
                         <div className="flex flex-wrap gap-2" style={{ marginTop: 18 }}>
                           <button className="btn btn--solid btn--sm" onClick={download}><Download size={14} strokeWidth={1.6} /> DOWNLOAD DOSSIER</button>
                           <button className="btn btn--sm" onClick={() => window.print()}><Printer size={14} strokeWidth={1.6} /> PRINT</button>
+                          <button className="btn btn--sm" onClick={share}><Share2 size={14} strokeWidth={1.6} /> {copied ? 'LINK COPIED' : 'SHARE LINK'}</button>
                           <button className="btn btn--sm" onClick={restart}><RotateCcw size={14} strokeWidth={1.6} /> START OVER</button>
                         </div>
                         <div className="mono-label faint" style={{ marginTop: 20 }}>SCROLL DOWN · YOUR SEALED DOSSIER IS BELOW.</div>
@@ -350,6 +414,7 @@ export default function Roadmap() {
               <div className="flex gap-2">
                 <button className="btn btn--sm" onClick={() => window.print()}><Printer size={14} strokeWidth={1.6} /> PRINT</button>
                 <button className="btn btn--solid btn--sm" onClick={download}><Download size={14} strokeWidth={1.6} /> DOWNLOAD .HTML</button>
+                <button className="btn btn--sm" onClick={share}><Share2 size={14} strokeWidth={1.6} /> {copied ? 'LINK COPIED' : 'SHARE LINK'}</button>
               </div>
             </div>
 
