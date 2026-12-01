@@ -36,8 +36,28 @@ const MODES: { key: Mode; label: string }[] = [
   { key: 'gray', label: 'GRAY EQUILIBRIUM — split sections' },
 ]
 
-function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
+function PolarityToggle({ className }: { className?: string }) {
   const { mode, setMode } = usePolarity()
+  return (
+    <div className={className ?? 'pol-toggle'} role="group" aria-label="Ambient polarity">
+      {MODES.map((m) => (
+        <button
+          key={m.key}
+          className="pol-swatch"
+          data-active={mode === m.key}
+          onClick={() => setMode(m.key)}
+          title={m.label}
+          aria-label={m.label}
+          aria-pressed={mode === m.key}
+        >
+          <i style={{ background: m.key === 'yin' ? '#000' : m.key === 'yang' ? '#fff' : 'linear-gradient(90deg,#000 50%,#fff 50%)' }} />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
   const member = pathname.startsWith('/team/') ? team.find((m) => pathname === `/team/${m.slug}`) : undefined
@@ -53,21 +73,7 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
         <div className="nav-mid" aria-hidden>{label}</div>
 
         <div className="nav-right">
-          <div className="pol-toggle" role="group" aria-label="Ambient polarity">
-            {MODES.map((m) => (
-              <button
-                key={m.key}
-                className="pol-swatch"
-                data-active={mode === m.key}
-                onClick={() => setMode(m.key)}
-                title={m.label}
-                aria-label={m.label}
-                aria-pressed={mode === m.key}
-              >
-                <i style={{ background: m.key === 'yin' ? '#000' : m.key === 'yang' ? '#fff' : 'linear-gradient(90deg,#000 50%,#fff 50%)' }} />
-              </button>
-            ))}
-          </div>
+          <PolarityToggle />
 
           <Link to="/roadmap" className="nav-cta">
             Get your roadmap <ArrowUpRight size={13} strokeWidth={1.6} />
@@ -78,6 +84,10 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
           </button>
         </div>
       </div>
+
+      <Link to="/roadmap" className="nav-cta-bar no-print">
+        Get your roadmap <ArrowUpRight size={14} strokeWidth={1.6} />
+      </Link>
     </header>
   )
 }
@@ -106,11 +116,14 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
           transition={{ duration: 0.4, ease: EASE }}
         >
           <div className="wrap" style={{ paddingTop: 26, paddingBottom: 46 }}>
-            <div className="flex items-center justify-between" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
+            <div className="flex flex-wrap items-center justify-between gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
               <span className="mono-label">INDEX / 01—12 <span className="faint">· D I S C R E E T</span></span>
-              <button className="icon-btn" onClick={onClose} aria-label="Close index">
-                <X size={17} strokeWidth={1.5} />
-              </button>
+              <div className="flex items-center gap-5">
+                <PolarityToggle className="pol-toggle drawer-pol" />
+                <button className="icon-btn" onClick={onClose} aria-label="Close index">
+                  <X size={17} strokeWidth={1.5} />
+                </button>
+              </div>
             </div>
 
             <div style={{ marginTop: 24 }}>
@@ -120,6 +133,7 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
                   to={p.path}
                   className="idx-row"
                   onClick={onClose}
+                  aria-current={pathname === p.path ? 'page' : undefined}
                   style={pathname === p.path ? { color: 'var(--fg)' } : undefined}
                 >
                   <span className="idx-n">{p.n}</span>
@@ -311,10 +325,11 @@ export default function Layout() {
       <ScrollProgress />
       <div className="grain" aria-hidden />
       <Cursor />
+      <a href="#main" className="skip-link">Skip to content</a>
       <Nav onOpenIndex={() => setIndexOpen(true)} />
       <IndexDrawer open={indexOpen} onClose={() => setIndexOpen(false)} />
       <div className="shell">
-        <main className="page">
+        <main className="page" id="main">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={pathname}

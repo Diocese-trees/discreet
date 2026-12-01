@@ -219,13 +219,14 @@ export default function Roadmap() {
                                 <div className="oc-title">{a.title}</div>
                                 <div className="oc-desc">{a.desc}</div>
                               </div>
-                              <div className="mono-label faint" style={{ fontSize: '.52rem' }}>{arena === a.key ? '● SELECTED' : '○ SELECT'}</div>
+                              <div className="mono-label faint" style={{ fontSize: '.68rem' }}>{arena === a.key ? '● SELECTED' : '○ SELECT'}</div>
                             </button>
                           ))}
                         </div>
                         <div className="form-ink" style={{ marginTop: 24, maxWidth: 420 }}>
                           <label htmlFor="call-sign">CALL SIGN / OPTIONAL</label>
                           <input id="call-sign" value={callSign} onChange={(e) => setCallSign(e.target.value)} placeholder="How should the dossier address you?" />
+                          <p className="mono-label faint" style={{ marginTop: 10, lineHeight: 1.7 }}>No data is collected, sold or added to a list.</p>
                         </div>
                       </div>
                     ) : null}
@@ -264,7 +265,7 @@ export default function Roadmap() {
                             return (
                               <button key={s.key} className="opt-card" data-selected={on} onClick={() => setPicked((prev) => toggle(prev, s.key))} aria-pressed={on}>
                                 <div className="oc-title" style={{ fontSize: '1.15rem' }}>{s.label}</div>
-                                <div className="mono-label faint" style={{ fontSize: '.5rem' }}>{on ? '● IN THE LIBRARY' : '○ ADD TO LIBRARY'}</div>
+                                <div className="mono-label faint" style={{ fontSize: '.68rem' }}>{on ? '● IN THE LIBRARY' : '○ ADD TO LIBRARY'}</div>
                               </button>
                             )
                           })}

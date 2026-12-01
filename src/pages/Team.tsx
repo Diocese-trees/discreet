@@ -252,7 +252,7 @@ export default function Team() {
                     <div key={c.title} style={{ borderTop: '1px solid var(--line)', paddingBlock: 10 }}>
                       <div className="flex items-baseline justify-between gap-3">
                         <span className="display" style={{ fontSize: '1.05rem' }}>{c.title}</span>
-                        <span className="mono-label faint" style={{ fontSize: '.5rem' }}>{c.tag}</span>
+                        <span className="mono-label faint" style={{ fontSize: '.68rem' }}>{c.tag}</span>
                       </div>
                       <p className="dim" style={{ fontSize: '.76rem', lineHeight: 1.55, marginTop: 3 }}>{c.body}</p>
                     </div>

@@ -97,14 +97,14 @@ export default function Mission() {
           </div>
 
           <div style={{ background: '#000', color: '#fff', padding: 'clamp(28px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 26 }}>
-            <span className="mono-label" style={{ color: '#6e6e6e' }}>THE MANDATE, IN ONE BREATH</span>
+            <span className="mono-label" style={{ color: '#8a8a8a' }}>THE MANDATE, IN ONE BREATH</span>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 2.9vw, 2.9rem)', lineHeight: .98 }}>
               PREVENT STUDENTS AND YOUNG BUILDERS ACROSS SCHOOLS, COLLEGES, ONLINE COMMUNITIES AND LIVE PROJECTS FROM GETTING DERAILED.
             </h2>
             <p className="em-serif" style={{ fontSize: 'clamp(1.2rem,1.7vw,1.5rem)', lineHeight: 1.4, color: '#c4c4c4' }}>
               “DISCREET means doing the unthinkable, impossible, challenging, and shaking trees larger than you ever dreamt of as a kid, just to get an apple.”
             </p>
-            <div className="mono-label" style={{ color: '#6e6e6e' }}>— ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
+            <div className="mono-label" style={{ color: '#8a8a8a' }}>— ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 6 }}>
               <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR PATH <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
               <Link to="/team" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE PEOPLE <ArrowUpRight size={15} strokeWidth={1.6} /></Link>

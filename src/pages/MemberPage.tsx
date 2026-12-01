@@ -23,6 +23,7 @@ export default function MemberPage() {
   const [intent, setIntent] = useState(intents[0])
   const [note, setNote] = useState('')
   const [drafted, setDrafted] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   if (!member) {
     return (
@@ -46,15 +47,25 @@ export default function MemberPage() {
   const next = team[(idx + 1) % team.length]
   const firstName = member.name.split(' ')[0]
 
+  const plain = `To ${member.name} (${member.council})\n\nIntent: ${intent}\nFrom: ${name || '—'} <${email || '—'}>\n\n${note || '—'}\n\nSent from the D I S C R E E T collective dossier page.`
+
   const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(
     `[Collective] ${intent} — ${name || 'A learner'}`
-  )}&body=${encodeURIComponent(
-    `To ${member.name} (${member.council})\n\nIntent: ${intent}\nFrom: ${name || '—'} <${email || '—'}>\n\n${note || '—'}\n\nSent from the D I S C R E E T collective dossier page.`
-  )}`
+  )}&body=${encodeURIComponent(plain)}`
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
     setDrafted(true)
+  }
+
+  async function copyInquiry() {
+    try {
+      await navigator.clipboard.writeText(plain)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      /* Clipboard unavailable — the mail link remains the fallback. */
+    }
   }
 
   const confirmation = `Drafted for ${member.name}. Open your mail client to deliver the note — the subject and body are already written.`
@@ -153,7 +164,7 @@ export default function MemberPage() {
                 <div className="pol-card" style={{ minHeight: 200, height: '100%' }}>
                   <div className="flex items-center justify-between">
                     <span className="card-index">C—0{i + 1}</span>
-                    <span className="mono-label dim" style={{ fontSize: '.52rem' }}>{c.tag}</span>
+                    <span className="mono-label dim" style={{ fontSize: '.68rem' }}>{c.tag}</span>
                   </div>
                   <h3 className="display" style={{ fontSize: 'clamp(1.4rem,2vw,1.8rem)', marginTop: 16 }}>{c.title}</h3>
                   <p className="dim" style={{ fontSize: '.83rem', lineHeight: 1.6, marginTop: 8 }}>{c.body}</p>
@@ -221,11 +232,11 @@ export default function MemberPage() {
               <div className="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label htmlFor="inq-name">YOUR NAME</label>
-                  <input id="inq-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
+                  <input id="inq-name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
                 </div>
                 <div>
                   <label htmlFor="inq-email">EMAIL</label>
-                  <input id="inq-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@domain.com" />
+                  <input id="inq-email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@domain.com" />
                 </div>
               </div>
               <div style={{ marginTop: 20 }}>
@@ -252,9 +263,14 @@ export default function MemberPage() {
                   <p className="ink" style={{ fontSize: '.82rem', lineHeight: 1.7, marginTop: 8, minHeight: '3.4em' }}>
                     <Typewriter key={`${name}-${intent}`} text={confirmation} speed={18} />
                   </p>
-                  <a href={mailto} className="btn btn--sm" style={{ marginTop: 12 }}>
-                    OPEN IN MAIL <ArrowUpRight size={14} strokeWidth={1.6} />
-                  </a>
+                  <div className="flex flex-wrap gap-2" style={{ marginTop: 12 }}>
+                    <a href={mailto} className="btn btn--sm">
+                      OPEN IN MAIL <ArrowUpRight size={14} strokeWidth={1.6} />
+                    </a>
+                    <button type="button" className="btn btn--sm" onClick={copyInquiry}>
+                      {copied ? 'COPIED' : 'COPY INQUIRY'}
+                    </button>
+                  </div>
                 </div>
               ) : null}
             </form>

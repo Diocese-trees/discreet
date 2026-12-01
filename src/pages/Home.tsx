@@ -253,6 +253,8 @@ export default function Home() {
           <img
             src={asset("/plates/notes-01.jpg")}
             alt="Handwritten field notes from a D I S C R E E T working session"
+            loading="lazy"
+            decoding="async"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.1) brightness(.42)', opacity: .5 }}
           />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg, rgba(0,0,0,.94) 20%, rgba(0,0,0,.5) 70%, rgba(0,0,0,.85))' }} />
@@ -272,7 +274,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="mono-label" style={{ color: '#6e6e6e', marginTop: 26 }}>— DOCTRINE 001 / 12 NOV 2026 · ADD LESS. SUBTRACT MORE.</div>
+            <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 26 }}>— DOCTRINE 001 / 12 NOV 2026 · ADD LESS. SUBTRACT MORE.</div>
           </div>
         </div>
       </section>

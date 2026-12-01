@@ -224,11 +224,11 @@ export default function MasterYang() {
         </div>
       </section>
 
-      <section className="section" style={{ background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#6e6e6e', '--line': 'rgba(255,255,255,.18)', '--surface': '#0a0a0a' } as CSSProperties}>
+      <section className="section" style={{ background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#8a8a8a', '--line': 'rgba(255,255,255,.18)', '--surface': '#0a0a0a' } as CSSProperties}>
         <div className="wrap">
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
             <div>
-              <span className="mono-label" style={{ color: '#6e6e6e' }}>THE YANG STANDARD</span>
+              <span className="mono-label" style={{ color: '#8a8a8a' }}>THE YANG STANDARD</span>
               <h2 className="display" style={{ fontSize: 'clamp(2.4rem,4.4vw,4rem)', marginTop: 12 }}>ENERGY<br />WITH AN<br />ADDRESS.</h2>
             </div>
             <div style={{ borderTop: '1px solid rgba(255,255,255,.2)' }}>
@@ -239,7 +239,7 @@ export default function MasterYang() {
                 ['04', 'BRING OTHERS', 'Momentum that does not multiply is just a sprint.'],
               ].map(([n, t, b]) => (
                 <div key={n} className="grid grid-cols-[44px_1fr] gap-4" style={{ borderBottom: '1px solid rgba(255,255,255,.2)', paddingBlock: 16 }}>
-                  <span className="mono-label" style={{ color: '#6e6e6e' }}>{n}</span>
+                  <span className="mono-label" style={{ color: '#8a8a8a' }}>{n}</span>
                   <div>
                     <div className="display" style={{ fontSize: '1.45rem' }}>{t}</div>
                     <p className="ink" style={{ fontSize: '.74rem', lineHeight: 1.6, color: '#9e9e9e', marginTop: 4 }}>{b}</p>

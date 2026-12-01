@@ -23,7 +23,7 @@ const WHITE = [
 
 const ink = {
   background: '#000', color: '#fff',
-  '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#6e6e6e',
+  '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#8a8a8a',
   '--line': 'rgba(255,255,255,.18)', '--line-soft': 'rgba(255,255,255,.09)',
 } as CSSProperties
 
@@ -55,7 +55,7 @@ export default function MasterGray() {
         <div className="gray-panel gray-panel--paper">
           <div className="mono-label" style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
             <span>THE GRAY SEAT</span>
-            <span style={{ color: '#8a8a8a' }}>ON RECORD</span>
+            <span style={{ color: '#595959' }}>ON RECORD</span>
           </div>
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)', maxWidth: 540 }}>
@@ -128,7 +128,7 @@ export default function MasterGray() {
             {WHITE.map((it, i) => (
               <Reveal key={it.t} delay={i * 0.05}>
                 <div className="gray-item">
-                  <span className="mono-label" style={{ color: '#8a8a8a' }}>0{i + 1}</span>
+                  <span className="mono-label" style={{ color: '#595959' }}>0{i + 1}</span>
                   <div>
                     <div className="display" style={{ fontSize: 'clamp(1.2rem, 1.9vw, 1.65rem)', lineHeight: 1 }}>{it.t}</div>
                     <p style={{ color: '#595959', fontSize: '.84rem', lineHeight: 1.6, marginTop: 7 }}>{it.d}</p>

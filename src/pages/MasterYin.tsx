@@ -52,7 +52,7 @@ export default function MasterYin() {
 
             <div>
               <div style={{ border: '1px solid var(--line)', padding: 10, background: '#fff' }}>
-                <img src={asset("/plates/seal-original.jpg")} alt="Official D I S C R E E T clasped-hands seal designed by Afshan Sohrab" style={{ width: '100%', display: 'block' }} />
+                <img src={asset("/plates/seal-original.jpg")} alt="Official D I S C R E E T clasped-hands seal designed by Afshan Sohrab" loading="lazy" decoding="async" style={{ width: '100%', display: 'block' }} />
               </div>
               <div className="flex items-center justify-between mono-label faint" style={{ marginTop: 10 }}>
                 <span>THE OFFICIAL SEAL / AS DELIVERED</span>

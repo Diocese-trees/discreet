@@ -116,7 +116,7 @@ export function Marquee({ items, dark = false }: { items: ReactNode[]; dark?: bo
     </>
   )
   return (
-    <div className="marquee" style={dark ? { background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--dim': '#6e6e6e', '--line': 'rgba(255,255,255,.18)' } as CSSProperties : undefined}>
+    <div className="marquee" style={dark ? { background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--dim': '#8a8a8a', '--line': 'rgba(255,255,255,.18)' } as CSSProperties : undefined}>
       <div className="marquee-track">
         {row}
         {row}

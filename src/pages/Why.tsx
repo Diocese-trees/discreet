@@ -162,7 +162,7 @@ export default function Why() {
         </div>
       </section>
 
-      <section className="section" style={{ background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#6e6e6e', '--line': 'rgba(255,255,255,.18)', '--surface': '#0a0a0a' } as CSSProperties}>
+      <section className="section" style={{ background: '#000', color: '#fff', '--bg': '#000', '--fg': '#fff', '--muted': '#9e9e9e', '--dim': '#8a8a8a', '--line': 'rgba(255,255,255,.18)', '--surface': '#0a0a0a' } as CSSProperties}>
         <div className="wrap">
           <SectionHead
             index="02"
@@ -178,7 +178,7 @@ export default function Why() {
               ['03', 'Live Online Rooms', 'Agentic AI hackshops, live LinkedIn teardowns and nationwide cohort sprints.'],
             ].map(([n, t, b]) => (
               <div key={n} className="grid lg:grid-cols-[80px_1.1fr_0.9fr_auto] gap-4 lg:gap-8 items-baseline" style={{ borderBottom: '1px solid rgba(255,255,255,.2)', paddingBlock: 'clamp(18px,2.4vw,26px)' }}>
-                <span className="mono-label" style={{ color: '#6e6e6e' }}>{n} / APPROVED</span>
+                <span className="mono-label" style={{ color: '#8a8a8a' }}>{n} / APPROVED</span>
                 <h3 className="display" style={{ fontSize: 'clamp(1.9rem, 3.6vw, 3.2rem)' }}>{t}</h3>
                 <p className="ink" style={{ fontSize: '.74rem', lineHeight: 1.6, color: '#9e9e9e' }}>{b}</p>
                 <ArrowUpRight size={18} strokeWidth={1.2} style={{ opacity: .6 }} />
@@ -188,7 +188,7 @@ export default function Why() {
 
           <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8" style={{ marginTop: 34 }}>
             <div>
-              <div className="mono-label" style={{ color: '#6e6e6e' }}>EXPLICITLY REFUSED</div>
+              <div className="mono-label" style={{ color: '#8a8a8a' }}>EXPLICITLY REFUSED</div>
               <div className="display" style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.6rem)', marginTop: 12, lineHeight: 1.02 }}>
                 <div style={{ textDecoration: 'line-through', textDecorationThickness: 1, opacity: .45 }}>SHOPPING MALLS</div>
                 <div style={{ textDecoration: 'line-through', textDecorationThickness: 1, opacity: .45 }}>INCUBATION THEATRE</div>
@@ -199,7 +199,7 @@ export default function Why() {
               <p className="em-serif" style={{ fontSize: 'clamp(1.35rem, 2.1vw, 1.9rem)', lineHeight: 1.35, color: '#e6e6e6' }}>
                 “I am not here to entertain malls. I am not here to entertain meetings in an incubation center. I am not here to entertain meetings in any university. You will either join me at the place that is nearby you, or you will give me ideas for a place where we can all gather, learn, laugh, and decide what to do next.”
               </p>
-              <div className="mono-label" style={{ color: '#6e6e6e', marginTop: 16 }}>— ABDUL HADI LAKHPATWALA / NOTICE TO THE COMMUNITY, 12 NOV 2026</div>
+              <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 16 }}>— ABDUL HADI LAKHPATWALA / NOTICE TO THE COMMUNITY, 12 NOV 2026</div>
             </div>
           </div>
         </div>
