@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { InyoMark } from '../components/Graphics'
 import { pages } from '../data/site'
+import { Logo } from '../components/Logo'
 
 export default function NotFound() {
   return (
@@ -9,6 +10,7 @@ export default function NotFound() {
       <div className="wrap">
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-10 lg:gap-16 items-center">
           <div>
+            <div style={{ marginBottom: 20 }}><Logo size={78} /></div>
             <span className="mono-label faint">ERROR / 404 · NO SUCH ROOM</span>
             <h1 className="display" style={{ fontSize: 'clamp(3.4rem,10vw,9rem)', marginTop: 18, lineHeight: .8 }}>
               WRONG<br />DOOR<span className="outline-fg">.</span>

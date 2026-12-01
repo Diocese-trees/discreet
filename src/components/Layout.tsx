@@ -3,8 +3,9 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp } from 'lucide-react'
 import { pages, contactEmail } from '../data/site'
-import { ScrollProgress, EASE } from './UI'
+import { EASE } from './UI'
 import { Seal } from './Graphics'
+import { Logo } from './Logo'
 
 type Mode = 'yin' | 'yang' | 'gray'
 
@@ -90,6 +91,7 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
     <header className="nav no-print">
       <div className="wrap--wide nav-inner">
         <Link to="/" className="nav-wordmark" aria-label="D I S C R E E T home">
+          <Logo size={34} word={false} />
           DISCREET
         </Link>
 
@@ -197,9 +199,9 @@ function Footer() {
       <div className="wrap">
         <div className="footer-grid">
           <div>
-            <div className="wordmark-split" style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)' }}>
-              DISCREET<span className="wm-rule" />
-            </div>
+            <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-block' }}>
+              <Logo size={120} />
+            </Link>
             <div className="ink dim" style={{ fontSize: '.78rem', marginTop: 14 }}>from learner, by learners</div>
             <p className="em-serif" style={{ fontSize: 'clamp(1.15rem, 1.6vw, 1.45rem)', lineHeight: 1.35, marginTop: 14, maxWidth: 360 }}>
               Why keep seeking career advice when you already have a direction.
@@ -248,9 +250,6 @@ function Footer() {
           <div>
             <div className="mono-label faint">VISUAL IDENTITY & BRAND ARCHITECTURE</div>
             <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB · CREATIVE DIRECTOR</div>
-            <p className="dim" style={{ fontSize: '.78rem', marginTop: 4, maxWidth: 560 }}>
-              Every mark, typeface pairing, banner and mockup is 100% human-crafted. Attribution stays on every artifact.
-            </p>
           </div>
           <div style={{ textAlign: 'right' }}>
             <div className="signature">Afshan</div>
@@ -266,40 +265,6 @@ function Footer() {
       </div>
     </footer>
   )
-}
-
-function Cursor() {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
-    let raf = 0
-    let x = window.innerWidth / 2
-    let y = window.innerHeight / 2
-    let cx = x
-    let cy = y
-    const move = (e: MouseEvent) => { x = e.clientX; y = e.clientY }
-    const over = (e: MouseEvent) => {
-      const t = e.target as HTMLElement
-      const active = !!t.closest('a, button, .member-card, .opt-card, .plate')
-      if (ref.current) ref.current.style.width = active ? '26px' : '10px'
-      if (ref.current) ref.current.style.height = active ? '26px' : '10px'
-    }
-    const loop = () => {
-      cx += (x - cx) * 0.22
-      cy += (y - cy) * 0.22
-      if (ref.current) ref.current.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`
-      raf = requestAnimationFrame(loop)
-    }
-    window.addEventListener('mousemove', move, { passive: true })
-    window.addEventListener('mouseover', over, { passive: true })
-    raf = requestAnimationFrame(loop)
-    return () => {
-      window.removeEventListener('mousemove', move)
-      window.removeEventListener('mouseover', over)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-  return <div className="cursor-dot no-print" ref={ref} aria-hidden />
 }
 
 function ScrollReset() {
@@ -345,9 +310,6 @@ export default function Layout() {
   return (
     <PolarityProvider>
       <ScrollReset />
-      <ScrollProgress />
-      <div className="grain" aria-hidden />
-      <Cursor />
       <a href="#main" className="skip-link">Skip to content</a>
       <Nav onOpenIndex={() => setIndexOpen(true)} />
       <IndexDrawer open={indexOpen} onClose={() => setIndexOpen(false)} />

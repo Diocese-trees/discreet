@@ -1,9 +1,10 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowDown } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { InyoMark } from '../components/Graphics'
-import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, Typewriter, EASE } from '../components/UI'
+import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, EASE } from '../components/UI'
+import { Logo } from '../components/Logo'
 
 const arenaLinks = [
   { n: '01', label: 'Schools', to: '/who-is-it-for' },
@@ -30,6 +31,9 @@ export default function Home() {
 
           <div className="hero-grid">
             <div>
+              <div style={{ marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>
+                <Logo size={72} />
+              </div>
               <motion.h1
                 className="wordmark-split"
                 initial={{ opacity: 0, y: 30 }}
@@ -42,7 +46,7 @@ export default function Home() {
 
               <div style={{ marginTop: 'clamp(22px, 3vw, 34px)', maxWidth: 580 }}>
                 <div className="ink" style={{ fontSize: 'clamp(.95rem, 1.3vw, 1.15rem)', letterSpacing: '.05em' }}>
-                  <Typewriter text="from learner, by learners" delay={700} speed={48} />
+                  from learner, by learners
                 </div>
                 <p className="em-serif" style={{ fontSize: 'clamp(1.2rem, 1.8vw, 1.6rem)', lineHeight: 1.35, marginTop: 12, color: 'var(--muted)' }}>
                   Why keep seeking career advice when you already have a direction.
@@ -60,17 +64,9 @@ export default function Home() {
             </div>
 
             <motion.div style={{ opacity: fade }} className="relative">
-              <div className="flex items-center justify-between mono-label faint" style={{ marginBottom: 8 }}>
-                <span>THE MARK / 陰陽</span>
-                <span>SCROLL-LINKED</span>
-              </div>
               <motion.div style={{ rotate, scale }} className="hero-emblem">
                 <InyoMark className="w-full h-full" />
               </motion.div>
-              <div className="flex items-center justify-between mono-label faint" style={{ marginTop: 8 }}>
-                <span>YIN ↔ YANG</span>
-                <span>DYNAMIC EQUILIBRIUM</span>
-              </div>
             </motion.div>
           </div>
 
@@ -82,9 +78,6 @@ export default function Home() {
                   <span className="display" style={{ fontSize: '1.05rem', letterSpacing: '.06em' }}>{a.label}</span>
                 </Link>
               ))}
-            </div>
-            <div className="flex items-center gap-2 mono-label faint">
-              <ArrowDown size={12} /> SCROLL TO ROTATE THE MARK
             </div>
           </div>
         </div>
@@ -99,9 +92,6 @@ export default function Home() {
               title={<>MADNESS,<br />WITH A METHOD.</>}
               aside="Three doors, in order. Walk them from one to three and the whole initiative explains itself."
             />
-            <div className="anim-iy hidden md:block" style={{ width: 92, height: 92, flex: 'none', marginBottom: 10 }}>
-              <InyoMark className="w-full h-full" />
-            </div>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-0" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>

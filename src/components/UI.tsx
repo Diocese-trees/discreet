@@ -1,6 +1,6 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useSpring } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
@@ -33,12 +33,6 @@ export function MaskLine({ children, className = '', delay = 0 }: { children: Re
       </motion.span>
     </span>
   )
-}
-
-export function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const x = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
-  return <motion.div className="scroll-progress no-print" style={{ scaleX: x }} />
 }
 
 export function PageHead({
@@ -122,27 +116,6 @@ export function Marquee({ items, dark = false }: { items: ReactNode[]; dark?: bo
         {row}
       </div>
     </div>
-  )
-}
-
-export function Typewriter({ text, className = '', speed = 26, delay = 0 }: { text: string; className?: string; speed?: number; delay?: number }) {
-  const [count, setCount] = useState(0)
-  const [started, setStarted] = useState(false)
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) { setCount(text.length); return }
-    const t = window.setTimeout(() => setStarted(true), delay)
-    return () => window.clearTimeout(t)
-  }, [delay, text.length])
-  useEffect(() => {
-    if (!started || count >= text.length) return
-    const t = window.setTimeout(() => setCount((c) => c + 1), speed)
-    return () => window.clearTimeout(t)
-  }, [started, count, speed, text.length])
-  return (
-    <span className={`${className} ${count < text.length ? 'type-caret' : ''}`} aria-label={text}>
-      {text.slice(0, count)}
-    </span>
   )
 }
 
