@@ -15,7 +15,7 @@ export const usePolarity = () => useContext(PolarityContext)
 function PolarityProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<Mode>(() => {
     const stored = typeof window !== 'undefined' ? window.localStorage.getItem('discreet-mode') : null
-    return stored === 'yang' || stored === 'gray' || stored === 'yin' ? stored : 'yin'
+    return stored === 'yang' || stored === 'gray' || stored === 'yin' ? stored : 'yang'
   })
 
   useEffect(() => {
@@ -92,7 +92,7 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
     <header className="nav no-print">
       <div className="wrap--wide nav-inner">
         <Link to="/" className="nav-wordmark" aria-label="D I S C R E E T home">
-          D <span>·</span> I <span>·</span> S <span>·</span> C <span>·</span> R <span>·</span> E <span>·</span> E <span>·</span> T
+          DISCREET
         </Link>
 
         <div className="nav-mid" aria-hidden>{label}</div>
@@ -200,7 +200,7 @@ function Footer() {
         <div className="footer-grid">
           <div>
             <div className="wordmark-split" style={{ fontSize: 'clamp(2.4rem, 4vw, 3.4rem)' }}>
-              DISCRE<br />ET<span className="wm-rule" />
+              DISCREET<span className="wm-rule" />
             </div>
             <div className="ink dim" style={{ fontSize: '.78rem', marginTop: 14 }}>from learner, by learners</div>
             <p className="em-serif" style={{ fontSize: 'clamp(1.15rem, 1.6vw, 1.45rem)', lineHeight: 1.35, marginTop: 14, maxWidth: 360 }}>
@@ -231,7 +231,7 @@ function Footer() {
             </div>
             <div className="mono-label faint" style={{ marginTop: 18, marginBottom: 8 }}>OPERATING STATUS</div>
             <div className="flex items-center gap-2 ink" style={{ fontSize: '.72rem' }}>
-              <span style={{ width: 6, height: 6, background: 'var(--fg)', display: 'inline-block', borderRadius: 99 }} />
+              <span className="status-dot" style={{ width: 6, height: 6, background: 'var(--fg)', display: 'inline-block', borderRadius: 99 }} />
               ALREADY HERE
             </div>
           </div>

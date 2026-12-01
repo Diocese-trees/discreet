@@ -1,10 +1,9 @@
-import { asset } from '../lib/asset'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ArrowRight, ArrowDown } from 'lucide-react'
 import { InyoMark } from '../components/Graphics'
-import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, Typewriter, Plate, EASE } from '../components/UI'
+import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, Typewriter, EASE } from '../components/UI'
 
 const arenaLinks = [
   { n: '01', label: 'Schools', to: '/who-is-it-for' },
@@ -38,9 +37,7 @@ export default function Home() {
                 transition={{ duration: 1, ease: EASE }}
                 aria-label="DISCREET"
               >
-                DISCRE
-                <br />
-                ET<span className="wm-rule" />
+                DISCREET<span className="wm-rule" />
               </motion.h1>
 
               <div style={{ marginTop: 'clamp(22px, 3vw, 34px)', maxWidth: 580 }}>
@@ -93,6 +90,39 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div className="flex items-end justify-between gap-6">
+            <SectionHead
+              index="00"
+              label="THE METHOD"
+              title={<>MADNESS,<br />WITH A METHOD.</>}
+              aside="Three doors, in order. Walk them from one to three and the whole initiative explains itself."
+            />
+            <div className="anim-iy hidden md:block" style={{ width: 92, height: 92, flex: 'none', marginBottom: 10 }}>
+              <InyoMark className="w-full h-full" />
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-0" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
+            {[
+              { n: '01', t: 'READ THE DOCTRINE', d: 'What Discreet is — and what it refuses to be.', to: '/why-discreet' },
+              { n: '02', t: 'GENERATE YOUR ROADMAP', d: 'Four honest questions. One printable 30-60-90 plan.', to: '/roadmap' },
+              { n: '03', t: 'MEET THE COLLECTIVE', d: 'Six masters, eight mentors — one direct line each.', to: '/team' },
+            ].map((s) => (
+              <Link key={s.n} to={s.to} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(22px,2.6vw,34px)', display: 'flex', flexDirection: 'column', gap: 14, minHeight: 190 }}>
+                <div className="flex items-center justify-between">
+                  <span className="mono-label faint">{s.n} / 03</span>
+                  <ArrowRight size={16} strokeWidth={1.4} />
+                </div>
+                <div className="display" style={{ fontSize: 'clamp(1.7rem,2.4vw,2.4rem)', lineHeight: .95, marginTop: 'auto' }}>{s.t}</div>
+                <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6 }}>{s.d}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <Marquee
         items={[
           'FROM LEARNER, BY LEARNERS',
@@ -132,18 +162,7 @@ export default function Home() {
             </div>
 
             <div>
-              <Reveal>
-                <Plate
-                  src={asset("/plates/masters-banner.jpg")}
-                  alt="D I S C R E E T Masters of the Yin and Yang campaign plate"
-                  tint="ink"
-                  caption="FIELD PLATE 001 — MASTERS CAMPAIGN"
-                  meta="KARACHI / 2026"
-                  ratio="4 / 3"
-                />
-              </Reveal>
-
-              <div className="grid grid-cols-3" style={{ borderLeft: '1px solid var(--line)', borderBottom: '1px solid var(--line)', marginTop: 18 }}>
+              <div className="grid grid-cols-3" style={{ borderLeft: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
                 {[
                   { k: 'ZERO', v: 'STARTING CAPITAL' },
                   { k: '08+', v: 'PARTNERS SECURED' },
@@ -250,14 +269,6 @@ export default function Home() {
 
       <section className="section" style={{ padding: 0 }}>
         <div className="relative" style={{ minHeight: 'min(88vh, 760px)', display: 'flex', alignItems: 'center', overflow: 'hidden', background: '#000', color: '#fff' }}>
-          <img
-            src={asset("/plates/notes-01.jpg")}
-            alt="Handwritten field notes from a D I S C R E E T working session"
-            loading="lazy"
-            decoding="async"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', filter: 'grayscale(1) contrast(1.1) brightness(.42)', opacity: .5 }}
-          />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(105deg, rgba(0,0,0,.94) 20%, rgba(0,0,0,.5) 70%, rgba(0,0,0,.85))' }} />
           <div className="wrap relative" style={{ paddingBlock: 'clamp(60px,9vw,120px)' }}>
             <span className="mono-label" style={{ color: '#9e9e9e' }}>THE CORE THESIS / UNLEARN</span>
             <h2 className="display" style={{ fontSize: 'clamp(2.4rem, 5.4vw, 5.4rem)', marginTop: 20, maxWidth: 1000 }}>

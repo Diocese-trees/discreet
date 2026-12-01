@@ -10,6 +10,7 @@ export default function Team() {
   const [params, setParams] = useSearchParams()
   const initialFilter = params.get('filter')
   const [filter, setFilter] = useState<string>(initialFilter && FILTERS.includes(initialFilter) ? initialFilter : 'ALL')
+  const [showAll, setShowAll] = useState(false)
   const [selected, setSelected] = useState<Member | null>(null)
   const lastTrigger = useRef<HTMLElement | null>(null)
 
@@ -19,6 +20,8 @@ export default function Team() {
   }
 
   const filtered = filter === 'ALL' ? team : team.filter((m) => m.filters.includes(filter))
+  const core = team.filter((m) => !m.filters.includes('CREATIVE & OPS'))
+  const visible = filter === 'ALL' ? (showAll ? team : core) : filtered
 
   const open = useCallback((m: Member, el: HTMLElement) => {
     lastTrigger.current = el
@@ -112,7 +115,7 @@ export default function Team() {
 
           <div className="team-grid">
             <AnimatePresence initial={false} mode="popLayout">
-              {filtered.map((m, i) => (
+              {visible.map((m, i) => (
                 <motion.button
                   key={m.slug}
                   layout
@@ -143,6 +146,14 @@ export default function Team() {
               ))}
             </AnimatePresence>
           </div>
+
+          {filter === 'ALL' ? (
+            <div style={{ marginTop: 24, textAlign: 'center' }}>
+              <button type="button" className="btn btn--sm" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
+                {showAll ? `SHOW THE CORE ${core.length}` : `SHOW ALL ${team.length} NAMES`} <ArrowRight size={14} strokeWidth={1.5} />
+              </button>
+            </div>
+          ) : null}
         </div>
       </section>
 
