@@ -91,7 +91,7 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
     <header className="nav no-print">
       <div className="wrap--wide nav-inner">
         <Link to="/" className="nav-wordmark" aria-label="D I S C R E E T home">
-          <Logo size={34} word={false} />
+          <Logo size={34} word={false} className="logo--mark" />
           DISCREET
         </Link>
 

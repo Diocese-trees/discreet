@@ -21,8 +21,8 @@ export function Logo({
       style={{ ['--s' as string]: `${size}px` }}
       aria-hidden="true"
     >
-      <img className="logo-fist logo-fist--color" src={asset('/brand/fist-color.png')} alt="" decoding="async" />
-      <img className="logo-fist logo-fist--ink" src={asset('/brand/fist-mono.png')} alt="" decoding="async" />
+      <img className="logo-fist logo-fist--color" src={asset('/brand/grip-color.png')} alt="" decoding="async" />
+      <img className="logo-fist logo-fist--ink" src={asset('/brand/grip-mono.png')} alt="" decoding="async" />
       {word && <span className="logo-word">DISCREET</span>}
     </span>
   )
