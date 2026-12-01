@@ -25,7 +25,7 @@ export default function Home() {
         <div className="wrap" style={{ width: '100%' }}>
           <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
             <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">— KARACHI / NATIONWIDE ONLINE</span></span>
-            <span className="mono-label faint hidden sm:block">FILE 01 / 12</span>
+            <span className="mono-label faint hidden sm:block">FILE 01 / 11</span>
           </div>
 
           <div className="hero-grid">
@@ -108,7 +108,7 @@ export default function Home() {
             {[
               { n: '01', t: 'READ THE DOCTRINE', d: 'What Discreet is — and what it refuses to be.', to: '/why-discreet' },
               { n: '02', t: 'GENERATE YOUR ROADMAP', d: 'Four honest questions. One printable 30-60-90 plan.', to: '/roadmap' },
-              { n: '03', t: 'MEET THE COLLECTIVE', d: 'Six masters, eight mentors — one direct line each.', to: '/team' },
+              { n: '03', t: 'MEET THE MENTORS', d: 'Eight practitioners — one direct line each.', to: '/mentors' },
             ].map((s) => (
               <Link key={s.n} to={s.to} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(22px,2.6vw,34px)', display: 'flex', flexDirection: 'column', gap: 14, minHeight: 190 }}>
                 <div className="flex items-center justify-between">
@@ -157,7 +157,7 @@ export default function Home() {
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 26 }}>
                 <ArrowLink to="/mission-vision-goal">Read the mandate</ArrowLink>
-                <ArrowLink to="/team">Meet the collective</ArrowLink>
+                <ArrowLink to="/mentors">Meet the mentors</ArrowLink>
               </div>
             </div>
 
@@ -259,9 +259,9 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4" style={{ marginTop: 22 }}>
-            <p className="ink dim" style={{ fontSize: '.74rem' }}>28 practitioners. 6 masters. 2 ledgers. One direction.</p>
-            <Link to="/team" className="btn btn--sm">
-              THE COLLECTIVE <ArrowRight size={14} strokeWidth={1.5} />
+            <p className="ink dim" style={{ fontSize: '.74rem' }}>Three masters. Eight mentors. Two ledgers. One direction.</p>
+            <Link to="/mentors" className="btn btn--sm">
+              THE MENTORS <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
           </div>
         </div>

@@ -107,7 +107,7 @@ export default function Mission() {
             <div className="mono-label" style={{ color: '#8a8a8a' }}>— ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 6 }}>
               <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR PATH <ArrowRight size={15} strokeWidth={1.6} /></Link>
-              <Link to="/team" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE PEOPLE <ArrowRight size={15} strokeWidth={1.6} /></Link>
+              <Link to="/mentors" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE MENTORS <ArrowRight size={15} strokeWidth={1.6} /></Link>
             </div>
           </div>
         </div>

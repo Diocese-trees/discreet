@@ -14,7 +14,6 @@ export const pages: PageMeta[] = [
   { n: '09', path: '/partners-brands', label: 'Partners', desc: 'Partners & Ecosystem Brands' },
   { n: '10', path: '/projects-impact', label: 'Projects', desc: 'Projects & Our Impact' },
   { n: '11', path: '/roadmap', label: 'Roadmap', desc: 'Get Your Roadmap' },
-  { n: '12', path: '/team', label: 'Team', desc: 'The Collective' },
 ]
 
 export const arenas = [
@@ -213,7 +212,7 @@ export const polarityProfiles = {
     title: 'YIN — CRAFT & DEPTH',
     short: 'You lead with form, patience and structural precision.',
     body: 'Your advantage is depth: you can make a thing worth looking at and worth trusting. Your risk is invisibility — the work exists but the room never hears about it. Your roadmap prioritises shipping publicly before the craft feels finished.',
-    masters: ['afshan-sohrab', 'dheeraj-maheshwari'],
+    masters: ['uzair-ahmad'],
     plan: {
       d30: ['Publish one proof-of-work artifact on a public URL.', 'Rewrite your profile around craft, not credentials.', 'Book a 1-to-1 self-pillar diagnostic.'],
       d60: ['Run a 3-artifact portfolio sprint inside a library.', 'Present your work to five strangers and record the questions.', 'Join one live DISCREET online teardown.'],
@@ -235,7 +234,7 @@ export const polarityProfiles = {
     title: 'GRAY — STRATEGY & SYNTHESIS',
     short: 'You lead with judgement, balance and the long view.',
     body: 'Your advantage is synthesis: you see the whole board and the trap in the obvious move. Your risk is over-analysis — the perfect plan that never meets a room. Your roadmap prioritises irreversible action and public evidence.',
-    masters: ['abdul-hadi', 'farooq-ahmed'],
+    masters: ['abdul-hadi'],
     plan: {
       d30: ['Write the one decision you have been avoiding, and date it.', 'Map your ecosystem: three rooms, three people, three asks.', 'Publish a short strategic note on your actual thesis.'],
       d60: ['Run a 30-day stage-gate on one idea with a named owner: you.', 'Build and ship a proof artifact, imperfect and public.', 'Secure one external review of the plan.'],

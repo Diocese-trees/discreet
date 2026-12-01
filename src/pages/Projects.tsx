@@ -121,7 +121,7 @@ export default function Projects() {
               </p>
               <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
                 <ArrowLink to="/roadmap" solid>Build your own record</ArrowLink>
-                <ArrowLink to="/team">The people behind it</ArrowLink>
+                <ArrowLink to="/mentors">The people behind it</ArrowLink>
               </div>
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>

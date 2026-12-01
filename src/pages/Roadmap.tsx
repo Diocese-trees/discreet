@@ -444,9 +444,9 @@ export default function Roadmap() {
             </div>
 
             <div className="flex flex-wrap gap-3 no-print" style={{ marginTop: 24 }}>
-              <Link to="/team" className="btn btn--sm">Find a guide <ArrowRight size={14} strokeWidth={1.6} /></Link>
-              <Link to="/mentors" className="btn btn--sm">The mentors council</Link>
-              <a href={`mailto:${contactEmail}?subject=Roadmap%20follow-up`} className="btn btn--sm">Send it to the collective</a>
+              <Link to="/mentors" className="btn btn--sm">Find a guide <ArrowRight size={14} strokeWidth={1.6} /></Link>
+              <Link to="/master-of-gray" className="btn btn--sm">The masters' chambers</Link>
+              <a href={`mailto:${contactEmail}?subject=Roadmap%20follow-up`} className="btn btn--sm">Send it to the council</a>
             </div>
           </div>
         </section>

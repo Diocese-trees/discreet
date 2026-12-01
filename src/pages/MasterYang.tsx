@@ -155,7 +155,6 @@ export default function MasterYang() {
               </div>
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
-                <Link to={`/team/${sushil.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} /></Link>
                 <ArrowLink to="/roadmap">Calibrate your ikigai</ArrowLink>
               </div>
             </div>
@@ -206,7 +205,6 @@ export default function MasterYang() {
               </div>
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
-                <Link to={`/team/${adiyan.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} /></Link>
                 <ArrowLink to="/projects-impact">See the field archive</ArrowLink>
               </div>
             </div>

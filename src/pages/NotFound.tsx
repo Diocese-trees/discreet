@@ -14,7 +14,7 @@ export default function NotFound() {
               WRONG<br />DOOR<span className="outline-fg">.</span>
             </h1>
             <p className="lede" style={{ marginTop: 20, maxWidth: 460 }}>
-              There is no page at this address — only twelve rooms, and a name behind each one. The index below is the full map.
+              There is no page at this address — only eleven rooms, and a name behind each one. The index below is the full map.
             </p>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
               <Link to="/" className="btn btn--solid"><ArrowLeft size={15} strokeWidth={1.6} /> RETURN HOME</Link>

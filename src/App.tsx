@@ -11,8 +11,6 @@ import Mentors from './pages/Mentors'
 import Partners from './pages/Partners'
 import Projects from './pages/Projects'
 import Roadmap from './pages/Roadmap'
-import Team from './pages/Team'
-import MemberPage from './pages/MemberPage'
 import NotFound from './pages/NotFound'
 
 export default function App() {
@@ -30,8 +28,6 @@ export default function App() {
         <Route path="/partners-brands" element={<Partners />} />
         <Route path="/projects-impact" element={<Projects />} />
         <Route path="/roadmap" element={<Roadmap />} />
-        <Route path="/team" element={<Team />} />
-        <Route path="/team/:slug" element={<MemberPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

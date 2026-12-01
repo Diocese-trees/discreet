@@ -35,7 +35,7 @@ export default function MasterGray() {
         <div className="gray-panel gray-panel--ink">
           <div className="mono-label" style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
             <span>PORTFOLIO / 2026</span>
-            <span className="faint">FILE 05 / 12</span>
+            <span className="faint">FILE 05 / 11</span>
           </div>
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)' }}>
@@ -74,11 +74,11 @@ export default function MasterGray() {
           </div>
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <Link to="/team/abdul-hadi" className="btn btn--solid">
-              FULL DOSSIER <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
-            </Link>
-            <Link to="/roadmap" className="btn">
+            <Link to="/roadmap" className="btn btn--solid">
               THE ROADMAP <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
+            </Link>
+            <Link to="/mentors" className="btn">
+              THE MENTORS <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
             </Link>
           </div>
         </div>
@@ -201,8 +201,7 @@ export default function MasterGray() {
           </div>
 
           <div className="flex flex-wrap gap-3" style={{ marginTop: 30 }}>
-            <ArrowLink to="/team/abdul-hadi" solid>Read the full dossier</ArrowLink>
-            <ArrowLink to="/team">The collective</ArrowLink>
+            <ArrowLink to="/mentors">The Mentors Council</ArrowLink>
             <ArrowLink to="/master-of-yin">Master of Yin</ArrowLink>
             <ArrowLink to="/master-of-yang">Master of Yang</ArrowLink>
           </div>

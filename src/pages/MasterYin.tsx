@@ -5,7 +5,7 @@ import { PageHead, SectionHead, ArrowLink, MaskLine, Plate } from '../components
 import { Seal, PolarityMeter } from '../components/Graphics'
 import { memberBySlug } from '../data/team'
 
-const afshan = memberBySlug('afshan-sohrab')!
+const uzair = memberBySlug('uzair-ahmad')!
 
 export default function MasterYin() {
   return (
@@ -68,29 +68,29 @@ export default function MasterYin() {
           <div className="grid lg:grid-cols-[0.75fr_1.25fr] gap-10 lg:gap-16">
             <div>
               <span className="kicker-row">LEAD SPOTLIGHT / 01</span>
-              <h2 className="display" style={{ fontSize: 'clamp(2.4rem,4.4vw,4rem)', marginTop: 14 }}>AFSHAN<br />SOHRAB</h2>
-              <div className="ink dim" style={{ fontSize: '.72rem', marginTop: 8 }}>MASTER OF YIN · VISUAL IDENTITY ARCHITECT</div>
+              <h2 className="display" style={{ fontSize: 'clamp(2.4rem,4.4vw,4rem)', marginTop: 14 }}>UZAIR<br />AHMAD</h2>
+              <div className="ink dim" style={{ fontSize: '.72rem', marginTop: 8 }}>MASTER OF YIN · MASTER INNOVATOR</div>
               <div style={{ marginTop: 20 }}>
-                <PolarityMeter polarity={afshan.polarity} compact />
+                <PolarityMeter polarity={uzair.polarity} compact />
               </div>
               <div className="flex flex-col gap-2" style={{ marginTop: 22 }}>
-                <Link to={`/team/${afshan.slug}`} className="btn btn--solid">
-                  OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} />
+                <Link to="/roadmap" className="btn btn--solid">
+                  CALIBRATE YOUR POLARITY <ArrowRight size={14} strokeWidth={1.5} />
                 </Link>
-                <Link to="/team" className="btn btn--sm">THE COLLECTIVE</Link>
+                <Link to="/mentors" className="btn btn--sm">THE MENTORS COUNCIL</Link>
               </div>
             </div>
 
             <div>
-              <div className="mono-label faint">ON RECORD — ABDUL HADI LAKHPATWALA</div>
+              <div className="mono-label faint">{uzair.quoteSource.toUpperCase()}</div>
               <p className="em-serif" style={{ fontSize: 'clamp(1.35rem,2.2vw,2rem)', lineHeight: 1.34, marginTop: 10 }}>
-                “An eye for detail with a sharper brush — our painter, scribe and artist who gives DISCREET the voice, noise, glamour and touch it needs to be heard without ever speaking a word.”
+                “{uzair.quote}”
               </p>
               <p className="lede" style={{ marginTop: 18, maxWidth: 640 }}>
-                {afshan.bio}
+                {uzair.bio}
               </p>
               <div className="grid sm:grid-cols-2 gap-x-8" style={{ marginTop: 22, borderTop: '1px solid var(--line)' }}>
-                {afshan.capabilities.map((c) => (
+                {uzair.capabilities.map((c) => (
                   <div key={c.title} style={{ borderBottom: '1px solid var(--line)', paddingBlock: 12 }}>
                     <div className="mono-label faint">{c.tag}</div>
                     <div className="display" style={{ fontSize: '1.25rem', marginTop: 2 }}>{c.title}</div>
@@ -168,7 +168,6 @@ export default function MasterYin() {
           </div>
 
           <div className="flex flex-wrap gap-3" style={{ marginTop: 28 }}>
-            <ArrowLink to="/team/afshan-sohrab" solid>Afshan’s landing page</ArrowLink>
             <ArrowLink to="/master-of-yang">Master of Yang</ArrowLink>
           </div>
         </div>

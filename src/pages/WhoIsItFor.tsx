@@ -63,7 +63,7 @@ export default function WhoIsItFor() {
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 26 }}>
                 <ArrowLink to="/roadmap" solid>Calibrate yourself</ArrowLink>
-                <ArrowLink to="/team">See who teaches</ArrowLink>
+                <ArrowLink to="/mentors">See who teaches</ArrowLink>
               </div>
             </div>
           </div>

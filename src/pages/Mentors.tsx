@@ -1,5 +1,3 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee } from '../components/UI'
 import { mentors } from '../data/team'
 
@@ -93,9 +91,7 @@ export default function Mentors() {
                   </div>
                   <div className="mc-foot">
                     <span className="mono-label faint">{m.council}</span>
-                    <Link to={`/team/${m.slug}`} className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      DOSSIER <ArrowRight size={13} strokeWidth={1.5} />
-                    </Link>
+                    <span className="mono-label faint">{m.domain}</span>
                   </div>
                 </article>
               </Reveal>
@@ -142,7 +138,7 @@ export default function Mentors() {
           </div>
 
           <div className="flex flex-wrap gap-3" style={{ marginTop: 30 }}>
-            <ArrowLink to="/team?filter=MENTORS" solid>The full collective</ArrowLink>
+            <ArrowLink to="/master-of-yin" solid>The masters' chambers</ArrowLink>
             <ArrowLink to="/roadmap">Get matched to a mentor</ArrowLink>
             <ArrowLink to="/master-of-yang">Master of Yang</ArrowLink>
           </div>

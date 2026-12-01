@@ -3,7 +3,6 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp } from 'lucide-react'
 import { pages, contactEmail } from '../data/site'
-import { team } from '../data/team'
 import { ScrollProgress, EASE } from './UI'
 import { Seal } from './Graphics'
 
@@ -85,8 +84,7 @@ function PolarityToggle({ className }: { className?: string }) {
 function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
-  const member = pathname.startsWith('/team/') ? team.find((m) => pathname === `/team/${m.slug}`) : undefined
-  const label = current ? `${current.n} / ${current.label} — ${current.desc}` : member ? `12 / TEAM — ${member.name}` : ''
+  const label = current ? `${current.n} / ${current.label} — ${current.desc}` : ''
 
   return (
     <header className="nav no-print">
@@ -143,7 +141,7 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
         >
           <div className="wrap" style={{ paddingTop: 26, paddingBottom: 46 }}>
             <div className="flex flex-wrap items-center justify-between gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
-              <span className="mono-label">INDEX / 01—12 <span className="faint">· D I S C R E E T</span></span>
+              <span className="mono-label">INDEX / 01—11 <span className="faint">· D I S C R E E T</span></span>
               <div className="flex items-center gap-5">
                 <PolarityToggle className="pol-toggle drawer-pol" />
                 <button className="icon-btn" onClick={onClose} aria-label="Close index">
@@ -226,7 +224,6 @@ function Footer() {
               <Link to="/master-of-yin" className="footer-link">Master of Yin</Link>
               <Link to="/master-of-yang" className="footer-link">Master of Yang</Link>
               <Link to="/mentors" className="footer-link">The Mentors Council</Link>
-              <Link to="/team" className="footer-link">The Collective — 28 names</Link>
               <Link to="/partners-brands" className="footer-link">Partners & ecosystem</Link>
             </div>
             <div className="mono-label faint" style={{ marginTop: 18, marginBottom: 8 }}>OPERATING STATUS</div>
@@ -250,7 +247,7 @@ function Footer() {
           <Seal className="w-[86px] h-[86px] shrink-0" />
           <div>
             <div className="mono-label faint">VISUAL IDENTITY & BRAND ARCHITECTURE</div>
-            <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB — MASTER OF YIN</div>
+            <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB — CREATIVE DIRECTOR</div>
             <p className="dim" style={{ fontSize: '.78rem', marginTop: 4, maxWidth: 560 }}>
               Every mark, typeface pairing, banner and mockup is 100% human-crafted. Attribution stays on every artifact.
             </p>
