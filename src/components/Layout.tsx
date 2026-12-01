@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, X, Menu, ArrowUp, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
+import { ArrowRight, X, Menu, ArrowUp, Search, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials } from '../data/site'
 import { applyMeta } from '../lib/meta'
 import { EASE } from './UI'
 import { Logo } from './Logo'
+import { CommandPalette, useCommandPalette } from './CommandPalette'
 
 type Mode = 'yin' | 'yang' | 'gray'
 
@@ -82,7 +83,7 @@ function PolarityToggle({ className }: { className?: string }) {
   )
 }
 
-function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
+function Nav({ onOpenIndex, onOpenSearch }: { onOpenIndex: () => void; onOpenSearch: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
   const label = current ? `${current.n} / ${current.label}: ${current.desc}` : ''
@@ -99,6 +100,11 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
 
         <div className="nav-right">
           <PolarityToggle />
+
+          <button className="icon-btn nav-search" onClick={onOpenSearch} aria-label="Search the site (Command K)" title="Search · ⌘K">
+            <Search size={15} strokeWidth={1.6} />
+            <span className="nav-search-hint">K</span>
+          </button>
 
           <Link to="/roadmap" className="nav-cta">
             Get your roadmap <ArrowRight size={13} strokeWidth={1.6} />
@@ -344,6 +350,7 @@ function BackTop() {
 
 export default function Layout() {
   const [indexOpen, setIndexOpen] = useState(false)
+  const { open: searchOpen, setOpen: setSearchOpen } = useCommandPalette()
   const { pathname } = useLocation()
 
   useEffect(() => { setIndexOpen(false) }, [pathname])
@@ -352,7 +359,8 @@ export default function Layout() {
     <PolarityProvider>
       <ScrollReset />
       <a href="#main" className="skip-link">Skip to content</a>
-      <Nav onOpenIndex={() => setIndexOpen(true)} />
+      <Nav onOpenIndex={() => setIndexOpen(true)} onOpenSearch={() => setSearchOpen(true)} />
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
       <IndexDrawer open={indexOpen} onClose={() => setIndexOpen(false)} />
       <div className="shell">
         <main className="page" id="main">
