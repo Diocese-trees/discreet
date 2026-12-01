@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Plate, NumStrip, Marquee } from '../components/UI'
 import { projects, metrics } from '../data/site'
 
@@ -145,7 +145,7 @@ export default function Projects() {
               <div className="display" style={{ fontSize: 'clamp(1.8rem,3.4vw,3rem)', marginTop: 8 }}>PUT YOUR ROOM ON THIS LEDGER.</div>
               <p className="dim" style={{ fontSize: '.84rem', marginTop: 6 }}>Schools, campuses, online communities, live projects. Bring the room; we bring the standard.</p>
             </div>
-            <Link to="/roadmap" className="btn btn--solid">Start the roadmap <ArrowUpRight size={16} strokeWidth={1.5} className="arrow-ne" /></Link>
+            <Link to="/roadmap" className="btn btn--solid">Start the roadmap <ArrowRight size={16} strokeWidth={1.5} className="arrow-ne" /></Link>
           </div>
         </div>
       </section>

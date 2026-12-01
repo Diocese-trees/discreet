@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowUpRight, Check, Download, Printer, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, Download, Printer, RotateCcw } from 'lucide-react'
 import { PageHead, Reveal, MaskLine, EASE } from '../components/UI'
 import { InyoMark, PolarityMeter, Seal } from '../components/Graphics'
 import {
@@ -444,7 +444,7 @@ export default function Roadmap() {
             </div>
 
             <div className="flex flex-wrap gap-3 no-print" style={{ marginTop: 24 }}>
-              <Link to="/team" className="btn btn--sm">Find a guide <ArrowUpRight size={14} strokeWidth={1.6} /></Link>
+              <Link to="/team" className="btn btn--sm">Find a guide <ArrowRight size={14} strokeWidth={1.6} /></Link>
               <Link to="/mentors" className="btn btn--sm">The mentors council</Link>
               <a href={`mailto:${contactEmail}?subject=Roadmap%20follow-up`} className="btn btn--sm">Send it to the collective</a>
             </div>

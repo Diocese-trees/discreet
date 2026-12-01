@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee } from '../components/UI'
 import { Seal } from '../components/Graphics'
 import { officialPartners, alliedBrands, contactEmail } from '../data/site'
@@ -75,7 +75,7 @@ export default function Partners() {
                 <div className="pol-card" style={{ minHeight: 230, height: '100%' }}>
                   <div className="flex items-center justify-between">
                     <span className="card-index">P—{p.n}</span>
-                    <ArrowUpRight size={15} strokeWidth={1.4} className="dim" />
+                    <ArrowRight size={15} strokeWidth={1.4} className="dim" />
                   </div>
                   <h3 className="display" style={{ fontSize: 'clamp(1.4rem,1.9vw,1.85rem)', marginTop: 16, lineHeight: .98 }}>{p.name}</h3>
                   <div className="mono-label dim" style={{ marginTop: 8 }}>{p.role}</div>
@@ -164,7 +164,7 @@ export default function Partners() {
 
           <div className="flex flex-wrap items-center gap-4" style={{ marginTop: 32 }}>
             <a href={`mailto:${contactEmail}?subject=Partnership%20brief%20for%20D%20I%20S%20C%20R%20E%20E%20T`} className="btn btn--solid">
-              Propose a partnership <ArrowUpRight size={16} strokeWidth={1.5} className="arrow-ne" />
+              Propose a partnership <ArrowRight size={16} strokeWidth={1.5} className="arrow-ne" />
             </a>
             <ArrowLink to="/projects-impact">See the work</ArrowLink>
             <Seal className="w-16 h-16" />

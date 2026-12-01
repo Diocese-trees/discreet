@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHead, Reveal, SectionHead, ArrowLink, MaskLine, Marquee } from '../components/UI'
 import { InyoMark } from '../components/Graphics'
@@ -89,7 +89,7 @@ export default function Mission() {
             </div>
             <div className="flex items-center justify-between gap-4" style={{ opacity: .55 }}>
               <span className="mono-label">CAREER · SOUL-SEARCHING · LIFE</span>
-              <ArrowUpRight size={20} strokeWidth={1.2} />
+              <ArrowRight size={20} strokeWidth={1.2} />
             </div>
             <div className="absolute" style={{ right: -80, bottom: -90, width: 320, opacity: .1, color: 'var(--bg)' }}>
               <InyoMark className="w-full h-full" />
@@ -106,8 +106,8 @@ export default function Mission() {
             </p>
             <div className="mono-label" style={{ color: '#8a8a8a' }}>— ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 6 }}>
-              <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR PATH <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
-              <Link to="/team" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE PEOPLE <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
+              <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR PATH <ArrowRight size={15} strokeWidth={1.6} /></Link>
+              <Link to="/team" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE PEOPLE <ArrowRight size={15} strokeWidth={1.6} /></Link>
             </div>
           </div>
         </div>

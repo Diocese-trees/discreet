@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { InyoMark } from '../components/Graphics'
 import { pages } from '../data/site'
 
@@ -18,7 +18,7 @@ export default function NotFound() {
             </p>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
               <Link to="/" className="btn btn--solid"><ArrowLeft size={15} strokeWidth={1.6} /> RETURN HOME</Link>
-              <Link to="/roadmap" className="btn">GET YOUR ROADMAP <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
+              <Link to="/roadmap" className="btn">GET YOUR ROADMAP <ArrowRight size={15} strokeWidth={1.6} /></Link>
             </div>
             <div className="grid grid-cols-2 gap-x-6 gap-y-1" style={{ marginTop: 30, maxWidth: 520 }}>
               {pages.map((p) => (

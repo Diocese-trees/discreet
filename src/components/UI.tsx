@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -188,7 +188,7 @@ export function ArrowLink({ to, children, className = '', solid = false }: { to:
   return (
     <Link to={to} className={`btn ${solid ? 'btn--solid' : ''} ${className}`}>
       <span>{children}</span>
-      <ArrowUpRight size={16} strokeWidth={1.5} className="arrow-ne" />
+      <ArrowRight size={16} strokeWidth={1.5} className="arrow-ne" />
     </Link>
   )
 }

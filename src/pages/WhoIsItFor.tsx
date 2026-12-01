@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowUpRight, Plus, Minus } from 'lucide-react'
+import { ArrowRight, Plus, Minus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHead, SectionHead, ArrowLink, Reveal, Marquee } from '../components/UI'
 import { DashFlow } from '../components/Graphics'
@@ -124,7 +124,7 @@ export default function WhoIsItFor() {
                           <div className="flex items-center justify-between gap-3" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
                             <span className="mono-label faint">VENUE — LIBRARY / PARK / ONLINE</span>
                             <Link to="/roadmap" className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                              ROADMAP <ArrowUpRight size={11} />
+                              ROADMAP <ArrowRight size={11} />
                             </Link>
                           </div>
                         </div>

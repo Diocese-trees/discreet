@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, X, Menu, ArrowUp } from 'lucide-react'
+import { ArrowRight, X, Menu, ArrowUp } from 'lucide-react'
 import { pages, contactEmail } from '../data/site'
 import { team } from '../data/team'
 import { ScrollProgress, EASE } from './UI'
@@ -36,6 +36,31 @@ const MODES: { key: Mode; label: string }[] = [
   { key: 'gray', label: 'GRAY EQUILIBRIUM — split sections' },
 ]
 
+/* In'yō glyphs: yin reads as the dark disc, yang as the light disc,
+   gray as the split disc — matching what each mode does to the page. */
+const GLYPHS: Record<Mode, ReactNode> = {
+  yin: (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.4" fill="#000" stroke="#8a8a8a" strokeWidth="1" />
+      <circle cx="10" cy="10" r="2.2" fill="#fff" />
+    </svg>
+  ),
+  yang: (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.4" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
+      <circle cx="10" cy="10" r="2.2" fill="#000" />
+    </svg>
+  ),
+  gray: (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="8.4" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
+      <path d="M10 1.6 A8.4 8.4 0 0 0 10 18.4 Z" fill="#000" />
+      <circle cx="6.6" cy="10" r="1.7" fill="#fff" />
+      <circle cx="13.4" cy="10" r="1.7" fill="#000" />
+    </svg>
+  ),
+}
+
 function PolarityToggle({ className }: { className?: string }) {
   const { mode, setMode } = usePolarity()
   return (
@@ -50,7 +75,7 @@ function PolarityToggle({ className }: { className?: string }) {
           aria-label={m.label}
           aria-pressed={mode === m.key}
         >
-          <i style={{ background: m.key === 'yin' ? '#000' : m.key === 'yang' ? '#fff' : 'linear-gradient(90deg,#000 50%,#fff 50%)' }} />
+          {GLYPHS[m.key]}
         </button>
       ))}
     </div>
@@ -76,17 +101,18 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
           <PolarityToggle />
 
           <Link to="/roadmap" className="nav-cta">
-            Get your roadmap <ArrowUpRight size={13} strokeWidth={1.6} />
+            Get your roadmap <ArrowRight size={13} strokeWidth={1.6} />
           </Link>
 
           <button className="icon-btn" onClick={onOpenIndex} aria-label="Open index">
             <Menu size={17} strokeWidth={1.5} />
+            <span className="nav-menu-label">INDEX</span>
           </button>
         </div>
       </div>
 
       <Link to="/roadmap" className="nav-cta-bar no-print">
-        Get your roadmap <ArrowUpRight size={14} strokeWidth={1.6} />
+        Get your roadmap <ArrowRight size={14} strokeWidth={1.6} />
       </Link>
     </header>
   )
@@ -157,7 +183,7 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.9rem', display: 'inline-block', marginTop: 6 }}>{contactEmail}</a>
               </div>
               <Link to="/roadmap" onClick={onClose} className="btn btn--solid">
-                Generate your roadmap <ArrowUpRight size={15} strokeWidth={1.6} />
+                Generate your roadmap <ArrowRight size={15} strokeWidth={1.6} />
               </Link>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { SectionHead, Reveal, MaskLine, Typewriter } from '../components/UI'
 import { Monogram, PolarityMeter, Seal } from '../components/Graphics'
 import { team, memberBySlug } from '../data/team'
@@ -265,7 +265,7 @@ export default function MemberPage() {
                   </p>
                   <div className="flex flex-wrap gap-2" style={{ marginTop: 12 }}>
                     <a href={mailto} className="btn btn--sm">
-                      OPEN IN MAIL <ArrowUpRight size={14} strokeWidth={1.6} />
+                      OPEN IN MAIL <ArrowRight size={14} strokeWidth={1.6} />
                     </a>
                     <button type="button" className="btn btn--sm" onClick={copyInquiry}>
                       {copied ? 'COPIED' : 'COPY INQUIRY'}

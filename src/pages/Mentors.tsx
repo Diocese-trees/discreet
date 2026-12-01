@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee } from '../components/UI'
 import { mentors } from '../data/team'
 
@@ -94,7 +94,7 @@ export default function Mentors() {
                   <div className="mc-foot">
                     <span className="mono-label faint">{m.council}</span>
                     <Link to={`/team/${m.slug}`} className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                      DOSSIER <ArrowUpRight size={13} strokeWidth={1.5} />
+                      DOSSIER <ArrowRight size={13} strokeWidth={1.5} />
                     </Link>
                   </div>
                 </article>

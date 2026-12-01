@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, MaskLine } from '../components/UI'
 import { PolarityMeter } from '../components/Graphics'
 import { memberBySlug } from '../data/team'
@@ -155,7 +155,7 @@ export default function MasterYang() {
               </div>
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
-                <Link to={`/team/${sushil.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowUpRight size={14} strokeWidth={1.5} /></Link>
+                <Link to={`/team/${sushil.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} /></Link>
                 <ArrowLink to="/roadmap">Calibrate your ikigai</ArrowLink>
               </div>
             </div>
@@ -206,7 +206,7 @@ export default function MasterYang() {
               </div>
 
               <div className="flex flex-wrap gap-3" style={{ marginTop: 24 }}>
-                <Link to={`/team/${adiyan.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowUpRight size={14} strokeWidth={1.5} /></Link>
+                <Link to={`/team/${adiyan.slug}`} className="btn btn--solid">OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} /></Link>
                 <ArrowLink to="/projects-impact">See the field archive</ArrowLink>
               </div>
             </div>
@@ -250,8 +250,8 @@ export default function MasterYang() {
           </div>
 
           <div className="flex flex-wrap gap-3" style={{ marginTop: 30 }}>
-            <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR CADENCE <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
-            <Link to="/master-of-yin" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>MASTER OF YIN <ArrowUpRight size={15} strokeWidth={1.6} /></Link>
+            <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR CADENCE <ArrowRight size={15} strokeWidth={1.6} /></Link>
+            <Link to="/master-of-yin" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>MASTER OF YIN <ArrowRight size={15} strokeWidth={1.6} /></Link>
           </div>
         </div>
       </section>

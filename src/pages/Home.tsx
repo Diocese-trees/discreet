@@ -2,7 +2,7 @@ import { asset } from '../lib/asset'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, ArrowDown } from 'lucide-react'
+import { ArrowRight, ArrowDown } from 'lucide-react'
 import { InyoMark } from '../components/Graphics'
 import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, Typewriter, Plate, EASE } from '../components/UI'
 
@@ -179,7 +179,7 @@ export default function Home() {
             <div style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(20px,2.4vw,30px)' }}>
               <div className="flex items-center justify-between">
                 <span className="mono-label">A / THE FOUR ARENAS</span>
-                <Link to="/who-is-it-for" aria-label="All arenas"><ArrowUpRight size={16} strokeWidth={1.4} className="arrow-ne" /></Link>
+                <Link to="/who-is-it-for" aria-label="All arenas"><ArrowRight size={16} strokeWidth={1.4} className="arrow-ne" /></Link>
               </div>
               <div style={{ marginTop: 18 }}>
                 {[
@@ -234,7 +234,7 @@ export default function Home() {
                 </p>
               </div>
               <Link to="/roadmap" className="btn" style={{ borderColor: 'currentColor' }}>
-                START THE ENGINE <ArrowUpRight size={15} strokeWidth={1.6} className="arrow-ne" />
+                START THE ENGINE <ArrowRight size={15} strokeWidth={1.6} className="arrow-ne" />
               </Link>
             </div>
           </div>
@@ -242,7 +242,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-between gap-4" style={{ marginTop: 22 }}>
             <p className="ink dim" style={{ fontSize: '.74rem' }}>28 practitioners. 6 masters. 2 ledgers. One direction.</p>
             <Link to="/team" className="btn btn--sm">
-              THE COLLECTIVE <ArrowUpRight size={14} strokeWidth={1.5} />
+              THE COLLECTIVE <ArrowRight size={14} strokeWidth={1.5} />
             </Link>
           </div>
         </div>
@@ -270,7 +270,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-3 lg:justify-end">
                 <Link to="/why-discreet" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>
-                  READ THE DOCTRINE <ArrowUpRight size={15} strokeWidth={1.6} />
+                  READ THE DOCTRINE <ArrowRight size={15} strokeWidth={1.6} />
                 </Link>
               </div>
             </div>

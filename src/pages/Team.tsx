@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, MaskLine, EASE } from '../components/UI'
 import { Monogram, PolarityMeter, Seal } from '../components/Graphics'
 import { team, FILTERS, type Member } from '../data/team'
@@ -136,7 +136,7 @@ export default function Team() {
                   <div className="mc-foot">
                     <span className="mono-label faint">{m.council}</span>
                     <span className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                      PREVIEW <ArrowUpRight size={12} strokeWidth={1.5} />
+                      PREVIEW <ArrowRight size={12} strokeWidth={1.5} />
                     </span>
                   </div>
                 </motion.button>
@@ -169,7 +169,7 @@ export default function Team() {
                     <span className="mono-label faint">{domain}</span>
                     <span className="dim" style={{ display: 'block', fontSize: '.76rem', marginTop: 3 }}>{body}</span>
                   </span>
-                  <ArrowUpRight size={16} strokeWidth={1.4} className="dim" />
+                  <ArrowRight size={16} strokeWidth={1.4} className="dim" />
                 </Link>
               ))}
               <div className="mono-label faint" style={{ marginTop: 20, lineHeight: 1.8 }}>
@@ -260,7 +260,7 @@ export default function Team() {
                 </div>
 
                 <Link to={`/team/${selected.slug}`} className="btn btn--solid" style={{ width: '100%', marginTop: 26 }}>
-                  OPEN STANDALONE LANDING PAGE <ArrowUpRight size={15} strokeWidth={1.6} />
+                  OPEN STANDALONE LANDING PAGE <ArrowRight size={15} strokeWidth={1.6} />
                 </Link>
                 <div className="mono-label faint" style={{ marginTop: 12, textAlign: 'center' }}>
                   SCROLL POSITION ON THIS PAGE IS PRESERVED ON CLOSE

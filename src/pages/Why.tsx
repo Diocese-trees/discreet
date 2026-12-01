@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Check, Minus } from 'lucide-react'
+import { ArrowRight, Check, Minus } from 'lucide-react'
 import { PageHead, Reveal, SectionHead, ArrowLink, MaskLine } from '../components/UI'
 import { modules } from '../data/site'
 
@@ -181,7 +181,7 @@ export default function Why() {
                 <span className="mono-label" style={{ color: '#8a8a8a' }}>{n} / APPROVED</span>
                 <h3 className="display" style={{ fontSize: 'clamp(1.9rem, 3.6vw, 3.2rem)' }}>{t}</h3>
                 <p className="ink" style={{ fontSize: '.74rem', lineHeight: 1.6, color: '#9e9e9e' }}>{b}</p>
-                <ArrowUpRight size={18} strokeWidth={1.2} style={{ opacity: .6 }} />
+                <ArrowRight size={18} strokeWidth={1.2} style={{ opacity: .6 }} />
               </div>
             ))}
           </div>
@@ -232,7 +232,7 @@ export default function Why() {
 
           <div className="flex flex-wrap items-center justify-between gap-4" style={{ marginTop: 24 }}>
             <p className="ink dim" style={{ fontSize: '.74rem' }}>Those who cannot join are allowed to rejoin whenever convenient.</p>
-            <Link to="/mission-vision-goal" className="btn btn--sm">THE MANDATE <ArrowUpRight size={14} strokeWidth={1.5} /></Link>
+            <Link to="/mission-vision-goal" className="btn btn--sm">THE MANDATE <ArrowRight size={14} strokeWidth={1.5} /></Link>
           </div>
         </div>
       </section>

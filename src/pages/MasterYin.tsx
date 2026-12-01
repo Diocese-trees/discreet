@@ -1,6 +1,6 @@
 import { asset } from '../lib/asset'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, MaskLine, Plate } from '../components/UI'
 import { Seal, PolarityMeter } from '../components/Graphics'
 import { memberBySlug } from '../data/team'
@@ -75,7 +75,7 @@ export default function MasterYin() {
               </div>
               <div className="flex flex-col gap-2" style={{ marginTop: 22 }}>
                 <Link to={`/team/${afshan.slug}`} className="btn btn--solid">
-                  OPEN STANDALONE <ArrowUpRight size={14} strokeWidth={1.5} />
+                  OPEN STANDALONE <ArrowRight size={14} strokeWidth={1.5} />
                 </Link>
                 <Link to="/team" className="btn btn--sm">THE COLLECTIVE</Link>
               </div>

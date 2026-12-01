@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ArrowLink, MaskLine, Reveal, SectionHead } from '../components/UI'
 import { memberBySlug } from '../data/team'
 import { contactEmail } from '../data/site'
@@ -75,10 +75,10 @@ export default function MasterGray() {
 
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <Link to="/team/abdul-hadi" className="btn btn--solid">
-              FULL DOSSIER <ArrowUpRight size={14} strokeWidth={1.6} className="arrow-ne" />
+              FULL DOSSIER <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
             </Link>
             <Link to="/roadmap" className="btn">
-              THE ROADMAP <ArrowUpRight size={14} strokeWidth={1.6} className="arrow-ne" />
+              THE ROADMAP <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
             </Link>
           </div>
         </div>
@@ -170,7 +170,7 @@ export default function MasterGray() {
 
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 24 }}>
                 <a className="btn btn--solid" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Five minutes — career counselling')}`}>
-                  BOOK FIVE MINUTES <ArrowUpRight size={14} strokeWidth={1.6} className="arrow-ne" />
+                  BOOK FIVE MINUTES <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
                 </a>
                 <ArrowLink to="/roadmap">BUILD THE ROADMAP</ArrowLink>
               </div>
