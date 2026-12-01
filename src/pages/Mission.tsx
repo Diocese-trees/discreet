@@ -15,23 +15,23 @@ const pillars = [
     n: '02',
     label: 'MISSION',
     title: 'A VOICE THAT\nSOUNDS LIKE YOU.',
-    body: 'Give learners and emerging initiatives a human, recognisable voice and practical direction rooted in clarity and execution — without corporate jargon, without borrowed scripts, without waiting for permission.',
-    notes: ['Practical direction over general advice', 'Recognisable voice over polished noise', 'Execution as the proof of clarity'],
+    body: <>Give every learner back their own direction.<br />Build it on proof of work, in rooms that refuse fluff.</>,
+    notes: ['Practical direction over general advice', 'Proof of work over promises', 'Execution as the proof of clarity'],
   },
   {
     n: '03',
     label: 'VISION',
     title: 'BACK TO THE\nESSENTIALS.',
-    body: 'Return career building and communication to what actually moves a life: clarity, relevance and ownership. A learner who owns a room does not need to be sold a future.',
-    notes: ['Clarity — say the true thing simply', 'Relevance — earn the room’s attention', 'Ownership — sign your own work'],
+    body: <>A generation that builds before it asks permission.<br />Clarity, relevance and ownership as the default.</>,
+    notes: ['Clarity · say the true thing simply', 'Relevance · earn the room’s attention', 'Ownership · sign your own work'],
   },
 ]
 
 const gates = [
-  { g: 'GATE 01', t: 'DISCOVER', d: 'Days 1—7', body: 'Diagnosis, rough research notes, self-pillar audit and an evidence ledger separating observed facts from assumptions.' },
-  { g: 'GATE 02', t: 'DEFINE', d: 'Days 8—14', body: 'Positioning, points of difference, Ikigai synthesis and a credible verbal narrative.' },
-  { g: 'GATE 03', t: 'DEVELOP', d: 'Days 15—21', body: 'Proof-of-work artifacts, profile rewrites, visual identity alignment and reusable templates.' },
-  { g: 'GATE 04', t: 'DEPLOY', d: 'Days 22—30', body: 'Public launch, outreach execution, measurement baselines and a 90-day self-directed roadmap.' },
+  { g: 'GATE 01', t: 'DISCOVER', d: 'Days 1 to 7', body: 'Diagnosis, rough research notes, self-pillar audit and an evidence ledger separating observed facts from assumptions.' },
+  { g: 'GATE 02', t: 'DEFINE', d: 'Days 8 to 14', body: 'Positioning, points of difference, Ikigai synthesis and a credible verbal narrative.' },
+  { g: 'GATE 03', t: 'DEVELOP', d: 'Days 15 to 21', body: 'Proof-of-work artifacts, profile rewrites, visual identity alignment and reusable templates.' },
+  { g: 'GATE 04', t: 'DEPLOY', d: 'Days 22 to 30', body: 'Public launch, outreach execution, measurement baselines and a 90-day self-directed roadmap.' },
 ]
 
 export default function Mission() {
@@ -43,7 +43,7 @@ export default function Mission() {
         title={<>MISSION, VISION<br />& OUR MAJOR GOAL</>}
         lede={
           <>
-            The work is simple to describe and hard to do: give people back their own direction. Everything below — the philosophy, the mission, the vision — exists to protect that one outcome.
+            The work is simple to describe and hard to do: give people back their own direction. Everything below, the philosophy, the mission, the vision, exists to protect that one outcome.
           </>
         }
         ghost="CLARITY. RELEVANCE. OWNERSHIP."
@@ -80,15 +80,15 @@ export default function Mission() {
           <div className="relative overflow-hidden" style={{ padding: 'clamp(28px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 30 }}>
             <div className="flex items-center justify-between" style={{ opacity: .55 }}>
               <span className="mono-label">THE MAJOR GOAL / 01</span>
-              <span className="mono-label">MONUMENT</span>
+              <span className="mono-label">THE BAR</span>
             </div>
             <div>
               <div className="display" style={{ fontSize: 'clamp(3rem, 7vw, 7rem)', lineHeight: .82 }}>
-                PREVENT<br />THE<br />DERAILMENT.
+                MATCH<br />THE<br />HEROES.
               </div>
             </div>
             <div className="flex items-center justify-between gap-4" style={{ opacity: .55 }}>
-              <span className="mono-label">CAREER · SOUL-SEARCHING · LIFE</span>
+              <span className="mono-label">EDHI · ARFA · SALAM · ASMA</span>
               <ArrowRight size={20} strokeWidth={1.2} />
             </div>
             <div className="absolute" style={{ right: -80, bottom: -90, width: 320, opacity: .1, color: 'var(--bg)' }}>
@@ -97,17 +97,17 @@ export default function Mission() {
           </div>
 
           <div style={{ background: '#000', color: '#fff', padding: 'clamp(28px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 26 }}>
-            <span className="mono-label" style={{ color: '#8a8a8a' }}>THE MANDATE, IN ONE BREATH</span>
+            <span className="mono-label" style={{ color: '#8a8a8a' }}>THE GOAL, IN ONE BREATH</span>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 2.9vw, 2.9rem)', lineHeight: .98 }}>
-              PREVENT STUDENTS AND YOUNG BUILDERS ACROSS SCHOOLS, COLLEGES, ONLINE COMMUNITIES AND LIVE PROJECTS FROM GETTING DERAILED.
+              ACHIEVE THE FEATS ONCE ACHIEVED BY HEROES: EDHI'S SERVICE, ARFA'S PROOF, SALAM'S SCIENCE, ASMA'S COURAGE.
             </h2>
             <p className="em-serif" style={{ fontSize: 'clamp(1.2rem,1.7vw,1.5rem)', lineHeight: 1.4, color: '#c4c4c4' }}>
               “DISCREET means doing the unthinkable, impossible, challenging, and shaking trees larger than you ever dreamt of as a kid, just to get an apple.”
             </p>
-            <div className="mono-label" style={{ color: '#8a8a8a' }}>— ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
+            <div className="mono-label" style={{ color: '#8a8a8a' }}>ABDUL HADI LAKHPATWALA / MASTER OF GRAY</div>
             <div className="flex flex-wrap gap-3" style={{ marginTop: 6 }}>
+              <Link to="/heroes" className="btn btn--solid">THE HALL OF HEROES <ArrowRight size={15} strokeWidth={1.6} /></Link>
               <Link to="/roadmap" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>SET YOUR PATH <ArrowRight size={15} strokeWidth={1.6} /></Link>
-              <Link to="/mentors" className="btn" style={{ borderColor: 'rgba(255,255,255,.3)', color: '#fff' }}>THE MENTORS <ArrowRight size={15} strokeWidth={1.6} /></Link>
             </div>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function Mission() {
             <div style={{ borderLeft: '2px solid var(--fg)', paddingLeft: 18 }}>
               <div className="mono-label faint">STAGE-GATE OPERATING RULE</div>
               <p className="em-serif" style={{ fontSize: 'clamp(1.15rem,1.6vw,1.4rem)', lineHeight: 1.45, marginTop: 8 }}>
-                Never advance to the next stage merely because the calendar says so — advance only when the required decision is made, the evidence is documented, and the owner approves the gate.
+                Never advance to the next stage merely because the calendar says so, advance only when the required decision is made, the evidence is documented, and the owner approves the gate.
               </p>
             </div>
             <div>
@@ -175,7 +175,7 @@ export default function Mission() {
                 <MaskLine delay={0.12}>THE PEOPLE.</MaskLine>
               </h2>
               <p className="lede" style={{ marginTop: 18, maxWidth: 480 }}>
-                Every learner, cohort and ecosystem initiative is evaluated across three connected dimensions — never a generic persona, never a vanity metric.
+                Every learner, cohort and ecosystem initiative is evaluated across three connected dimensions, never a generic persona, never a vanity metric.
               </p>
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>

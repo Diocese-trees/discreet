@@ -7,7 +7,7 @@ const lessons = [
   {
     n: '01',
     title: 'A ROOM BEATS A FEED',
-    body: 'Every project that moved a learner started in a physical room or a live hour. Broadcast reach was never the outcome — attendance then ownership was.',
+    body: 'Every project that moved a learner started in a physical room or a live hour. Broadcast reach was never the outcome, attendance then ownership was.',
   },
   {
     n: '02',
@@ -17,7 +17,7 @@ const lessons = [
   {
     n: '03',
     title: 'THE ARCHIVE IS THE ARGUMENT',
-    body: 'We document every session as it happens. When we claim impact, the frame, the date and the person are already on file — no reconstruction required.',
+    body: 'We document every session as it happens. When we claim impact, the frame, the date and the person are already on file, no reconstruction required.',
   },
 ]
 
@@ -32,12 +32,12 @@ export default function Projects() {
   return (
     <>
       <PageHead
-        n="10"
+        n="11"
         kicker="THE FIELD RECORD / PROOF OVER PROMISES"
         title={<>PROJECTS<br />&amp; IMPACT</>}
         lede={
           <>
-            Seven field operations — stages, campuses, tournaments, expos and hackshops — executed by learners who refused to wait for permission. This is not a portfolio of intentions. It is a ledger of rooms that actually happened.
+            Seven field operations, stages, campuses, tournaments, expos and hackshops, executed by learners who refused to wait for permission. This is not a portfolio of intentions. It is a ledger of rooms that actually happened.
           </>
         }
         ghost="IF IT WAS NOT DOCUMENTED, IT WAS NOT DONE."
@@ -87,7 +87,7 @@ export default function Projects() {
                   </div>
                   <div>
                     <div className="flex items-center justify-between gap-4">
-                      <span className="mono-label faint">P—{p.n}</span>
+                      <span className="mono-label faint">P·{p.n}</span>
                       <span className="mono-label faint">{p.year}</span>
                     </div>
                     <span className="kicker-row" style={{ marginTop: 14, fontSize: '.58rem' }}>{p.tag}</span>

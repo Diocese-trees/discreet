@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Why from './pages/Why'
 import Mission from './pages/Mission'
 import WhoIsItFor from './pages/WhoIsItFor'
+import Heroes from './pages/Heroes'
 import MasterGray from './pages/MasterGray'
 import MasterYin from './pages/MasterYin'
 import MasterYang from './pages/MasterYang'
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/why-discreet" element={<Why />} />
         <Route path="/mission-vision-goal" element={<Mission />} />
         <Route path="/who-is-it-for" element={<WhoIsItFor />} />
+        <Route path="/heroes" element={<Heroes />} />
         <Route path="/master-of-gray" element={<MasterGray />} />
         <Route path="/master-of-yin" element={<MasterYin />} />
         <Route path="/master-of-yang" element={<MasterYang />} />

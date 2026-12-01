@@ -7,13 +7,14 @@ export const pages: PageMeta[] = [
   { n: '02', path: '/why-discreet', label: 'Why', desc: 'The Unlearn Doctrine' },
   { n: '03', path: '/mission-vision-goal', label: 'Mission', desc: 'Mission, Vision & Goal' },
   { n: '04', path: '/who-is-it-for', label: 'Who', desc: 'The Four Arenas' },
-  { n: '05', path: '/master-of-gray', label: 'Gray', desc: 'A Portfolio in Two Halves' },
-  { n: '06', path: '/master-of-yin', label: 'Yin', desc: 'Form, Silence & Identity' },
-  { n: '07', path: '/master-of-yang', label: 'Yang', desc: 'Action, Ikigai & Momentum' },
-  { n: '08', path: '/mentors', label: 'Mentors', desc: 'The Mentors Council' },
-  { n: '09', path: '/partners-brands', label: 'Partners', desc: 'Partners & Ecosystem Brands' },
-  { n: '10', path: '/projects-impact', label: 'Projects', desc: 'Projects & Our Impact' },
-  { n: '11', path: '/roadmap', label: 'Roadmap', desc: 'Get Your Roadmap' },
+  { n: '05', path: '/heroes', label: 'Heroes', desc: 'The Hall of Heroes' },
+  { n: '06', path: '/master-of-gray', label: 'Gray', desc: 'A Portfolio in Two Halves' },
+  { n: '07', path: '/master-of-yin', label: 'Yin', desc: 'Form, Silence & Identity' },
+  { n: '08', path: '/master-of-yang', label: 'Yang', desc: 'Action, Ikigai & Momentum' },
+  { n: '09', path: '/mentors', label: 'Mentors', desc: 'The Mentors Council' },
+  { n: '10', path: '/partners-brands', label: 'Partners', desc: 'Partners & Ecosystem Brands' },
+  { n: '11', path: '/projects-impact', label: 'Projects', desc: 'Projects & Our Impact' },
+  { n: '12', path: '/roadmap', label: 'Roadmap', desc: 'Get Your Roadmap' },
 ]
 
 export const arenas = [
@@ -22,7 +23,7 @@ export const arenas = [
     key: 'schools',
     title: 'Schools',
     line: 'Before the myth hardens.',
-    body: 'Early-stage direction, soul-searching, public speaking and the dismantling of herd-mentality career myths — delivered before university applications decide a student’s story for them.',
+    body: 'Early-stage direction, soul-searching, public speaking and the dismantling of herd-mentality career myths, delivered before university applications decide a student’s story for them.',
     points: ['Career-myth teardowns', 'First public-speaking rooms', 'Parent-and-student clarity sessions', 'Direction before admission season'],
   },
   {
@@ -30,7 +31,7 @@ export const arenas = [
     key: 'colleges',
     title: 'Colleges & Universities',
     line: 'Linkage, not lectures.',
-    body: 'Practical industry linkage, portfolio execution and peer-led cohorts across campuses — FUUAST, IBA, Iqra University, SMIU, NED and Hamdard.',
+    body: 'Practical industry linkage, portfolio execution and peer-led cohorts across campuses · FUUAST, IBA, Iqra University, SMIU, NED and Hamdard.',
     points: ['Portfolio sprints', 'Peer-led cohort circles', 'LinkedIn & CV rewrite desks', 'Industry linkage rooms'],
   },
   {
@@ -38,7 +39,7 @@ export const arenas = [
     key: 'online',
     title: 'Online Spaces',
     line: 'Nationwide, after hours.',
-    body: 'Digital cohorts, LinkedIn and personal-brand architecture, remote creator communities and asynchronous learning sprints — built for learners who cannot reach a Karachi room.',
+    body: 'Digital cohorts, LinkedIn and personal-brand architecture, remote creator communities and asynchronous learning sprints, built for learners who cannot reach a Karachi room.',
     points: ['Live online teardowns', 'Personal brand architecture', 'Asynchronous sprints', 'Creator community rooms'],
   },
   {
@@ -74,7 +75,7 @@ export const projects = [
   {
     n: '01',
     title: 'TEDx Lyari',
-    year: '2025—2026',
+    year: '2025 to 2026',
     tag: 'STAGE / SPONSORSHIP',
     body: 'Corporate and partnership sponsorship outreach, stage alignment and grassroots Karachi narrative curation.',
     tint: 'oxblood' as const,
@@ -83,16 +84,16 @@ export const projects = [
   {
     n: '02',
     title: 'AWSCD Karachi & AWS SBG',
-    year: '2025—2026',
+    year: '2025 to 2026',
     tag: 'COMMUNITY / CLOUD',
-    body: 'Cloud community leadership and talent funneling — builder storytelling reaching 500+ practitioners and student builders.',
+    body: 'Cloud community leadership and talent funneling, builder storytelling reaching 500+ practitioners and student builders.',
     tint: 'abyss' as const,
     image: asset('/plates/frames-wall.jpg'),
   },
   {
     n: '03',
     title: 'Nexora Esports Championship',
-    year: '2025—2026',
+    year: '2025 to 2026',
     tag: 'EVENT / OPERATIONS',
     body: 'Eight live LAN tournament venues and 30+ volunteers led on-ground, with broadcast framing and multi-venue identity.',
     tint: 'aubergine' as const,
@@ -103,7 +104,7 @@ export const projects = [
     title: 'GITECH Pakistan 2026',
     year: '2026',
     tag: 'DELEGATION / B2B',
-    body: 'B2B AI, Tech and Cyber Expo delegation and visibility — practical execution, agentic workflows and career ownership on a national floor.',
+    body: 'B2B AI, Tech and Cyber Expo delegation and visibility, practical execution, agentic workflows and career ownership on a national floor.',
     tint: 'abyss' as const,
     image: asset('/plates/gitech-badge.jpg'),
   },
@@ -112,7 +113,7 @@ export const projects = [
     title: 'IBA CEDIR Chai Connections',
     year: '2026',
     tag: 'ROOM / FOUNDERS',
-    body: 'Founder, alumni and startup networking at Aman Tower, IBA City Campus — informal conversation outperforming rigid panels.',
+    body: 'Founder, alumni and startup networking at Aman Tower, IBA City Campus, informal conversation outperforming rigid panels.',
     tint: 'oxblood' as const,
     image: asset('/plates/notes-01.jpg'),
   },
@@ -130,14 +131,14 @@ export const projects = [
     title: 'CEGA × Alibaba Cloud Sprint',
     year: '2026',
     tag: 'HACKSHOP / PROTOTYPE',
-    body: 'Rapid prototyping and brand inspiration workshops at NED University — vibe-coded, hand-coded and everything in between, shipped in one sitting.',
+    body: 'Rapid prototyping and brand inspiration workshops at NED University, vibe-coded, hand-coded and everything in between, shipped in one sitting.',
     tint: 'abyss' as const,
     image: asset('/plates/mockup-polo.jpg'),
   },
 ]
 
 export const metrics = [
-  { n: '08', sup: '+', label: 'Verified partners', body: 'Onboarded before public launch — with zero starting capital.' },
+  { n: '08', sup: '+', label: 'Verified partners', body: 'Onboarded before public launch, with zero starting capital.' },
   { n: '70', sup: '%+', label: 'Incentive alignment', body: 'Core team and mentor incentives aligned before rollout.' },
   { n: '06', sup: '', label: 'Campuses linked', body: 'FUUAST, IBA, Iqra University, SMIU, NED and Hamdard.' },
   { n: '04', sup: '', label: 'Arenas live', body: 'Schools, colleges, online spaces and ongoing projects.' },
@@ -164,7 +165,7 @@ export const modules = [
 export const roadmapArenas = [
   { key: 'school', title: 'School Student', desc: 'Pre-university. Direction, speaking, myth-breaking.', venue: 'a school library or a quiet park bench after class' },
   { key: 'college', title: 'College / University', desc: 'Campus years. Portfolio, linkage, peer cohorts.', venue: 'your campus library, a public park circle or a live online room' },
-  { key: 'online', title: 'Online Community / Creator', desc: 'Remote. Brand architecture, digital cohorts.', venue: 'a live online room — one screen, one hour, one artifact' },
+  { key: 'online', title: 'Online Community / Creator', desc: 'Remote. Brand architecture, digital cohorts.', venue: 'a live online room, one screen, one hour, one artifact' },
   { key: 'project', title: 'Ongoing Project Builder', desc: 'Already building. Execution, proof, leverage.', venue: 'your project room, a library table or a park sprint' },
 ]
 
@@ -192,8 +193,8 @@ export const calibration = [
   },
   {
     q: 'You have one free month and no audience. Where does it go?',
-    a: { label: 'Deep craft — build something worth showing.', trait: 'yin' },
-    b: { label: 'Many conversations — find the people who need it.', trait: 'yang' },
+    a: { label: 'Deep craft, build something worth showing.', trait: 'yin' },
+    b: { label: 'Many conversations, find the people who need it.', trait: 'yang' },
   },
   {
     q: 'A plan breaks on day nine. Your instinct?',
@@ -209,9 +210,9 @@ export const calibration = [
 
 export const polarityProfiles = {
   yin: {
-    title: 'YIN — CRAFT & DEPTH',
+    title: 'YIN · CRAFT & DEPTH',
     short: 'You lead with form, patience and structural precision.',
-    body: 'Your advantage is depth: you can make a thing worth looking at and worth trusting. Your risk is invisibility — the work exists but the room never hears about it. Your roadmap prioritises shipping publicly before the craft feels finished.',
+    body: 'Your advantage is depth: you can make a thing worth looking at and worth trusting. Your risk is invisibility, the work exists but the room never hears about it. Your roadmap prioritises shipping publicly before the craft feels finished.',
     masters: ['uzair-ahmad'],
     plan: {
       d30: ['Publish one proof-of-work artifact on a public URL.', 'Rewrite your profile around craft, not credentials.', 'Book a 1-to-1 self-pillar diagnostic.'],
@@ -220,9 +221,9 @@ export const polarityProfiles = {
     },
   },
   yang: {
-    title: 'YANG — MOMENTUM & OUTREACH',
+    title: 'YANG · MOMENTUM & OUTREACH',
     short: 'You lead with energy, initiation and the will to move first.',
-    body: 'Your advantage is motion: you start things, meet people and create heat. Your risk is dispersion — five open fronts and no finished evidence. Your roadmap prioritises one shipped artifact and one measurable commitment.',
+    body: 'Your advantage is motion: you start things, meet people and create heat. Your risk is dispersion, five open fronts and no finished evidence. Your roadmap prioritises one shipped artifact and one measurable commitment.',
     masters: ['sushil-kumar-chellani', 'adiyan'],
     plan: {
       d30: ['Choose one project and close every other front for 30 days.', 'Write a one-page positioning brief for yourself.', 'Attend one physical room and speak once.'],
@@ -231,9 +232,9 @@ export const polarityProfiles = {
     },
   },
   gray: {
-    title: 'GRAY — STRATEGY & SYNTHESIS',
+    title: 'GRAY · STRATEGY & SYNTHESIS',
     short: 'You lead with judgement, balance and the long view.',
-    body: 'Your advantage is synthesis: you see the whole board and the trap in the obvious move. Your risk is over-analysis — the perfect plan that never meets a room. Your roadmap prioritises irreversible action and public evidence.',
+    body: 'Your advantage is synthesis: you see the whole board and the trap in the obvious move. Your risk is over-analysis, the perfect plan that never meets a room. Your roadmap prioritises irreversible action and public evidence.',
     masters: ['abdul-hadi'],
     plan: {
       d30: ['Write the one decision you have been avoiding, and date it.', 'Map your ecosystem: three rooms, three people, three asks.', 'Publish a short strategic note on your actual thesis.'],

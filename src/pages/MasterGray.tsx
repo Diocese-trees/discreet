@@ -11,13 +11,13 @@ const BLACK = [
   { t: 'Clear, practical approach to life skills', d: 'Useful beats impressive. Every method has to survive an ordinary Tuesday.' },
   { t: 'Learn adaptability', d: 'Change the plan without changing the standard.' },
   { t: 'Master deep learning', d: 'Stay with the mechanism until the surface answer stops working.' },
-  { t: 'Be critical', d: 'Question the advice — including this page.' },
+  { t: 'Be critical', d: 'Question the advice, including this page.' },
 ]
 
 const WHITE = [
   { t: 'Five minutes of career counselling', d: 'From a distracted mind to a roadmap, in one sitting.' },
   { t: 'Communication & outreach', d: 'Say the plain true thing, then find the room that needs to hear it.' },
-  { t: 'Mind and self are a different version', d: 'Bring them to work on you — the self you perform is not the self that decides.' },
+  { t: 'Mind and self are a different version', d: 'Bring them to work on you, the self you perform is not the self that decides.' },
   { t: 'Smart work', d: 'Effort is not a virtue when the direction is missing.' },
 ]
 
@@ -35,7 +35,7 @@ export default function MasterGray() {
         <div className="gray-panel gray-panel--ink">
           <div className="mono-label" style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
             <span>PORTFOLIO / 2026</span>
-            <span className="faint">FILE 05 / 11</span>
+            <span className="faint">FILE 06 / 12</span>
           </div>
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)' }}>
@@ -60,7 +60,7 @@ export default function MasterGray() {
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)', maxWidth: 540 }}>
             <p className="em-serif" style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.95rem)', lineHeight: 1.4, margin: 0 }}>
-              Half ink, half paper. The seat that decides which force a moment actually needs — then signs its name to the choice.
+              Half ink, half paper. The seat that decides which force a moment actually needs, then signs its name to the choice.
             </p>
 
             <blockquote style={{ margin: 'clamp(26px, 3.4vw, 44px) 0 0', paddingLeft: 18, borderLeft: '2px solid #000' }}>
@@ -169,7 +169,7 @@ export default function MasterGray() {
               </div>
 
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 24 }}>
-                <a className="btn btn--solid" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Five minutes — career counselling')}`}>
+                <a className="btn btn--solid" href={`mailto:${contactEmail}?subject=${encodeURIComponent('Five minutes, career counselling')}`}>
                   BOOK FIVE MINUTES <ArrowRight size={14} strokeWidth={1.6} className="arrow-ne" />
                 </a>
                 <ArrowLink to="/roadmap">BUILD THE ROADMAP</ArrowLink>

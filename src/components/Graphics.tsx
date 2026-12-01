@@ -6,7 +6,7 @@ export function InyoMark({ className = '', id }: { className?: string; id?: stri
   const uid = useId().replace(/[:]/g, '')
   const ticks = Array.from({ length: 48 })
   return (
-    <svg viewBox="0 0 400 400" className={className} aria-label="In'yō — the Japanese yin and yang mark" role="img">
+    <svg viewBox="0 0 400 400" className={className} aria-label="In'yō, the Japanese yin and yang mark" role="img">
       <defs>
         <pattern id={`iy-dots-${uid}`} width="6" height="6" patternUnits="userSpaceOnUse">
           <circle cx="1.1" cy="1.1" r="0.85" fill="var(--bg)" />
@@ -103,7 +103,7 @@ export function Seal({ className = '' }: { className?: string }) {
         <circle cx="150" cy="150" r="116" fill={`url(#sl-dots-${uid})`} opacity="0.12" />
       </g>
 
-      {/* clasped hands — geometric */}
+      {/* clasped hands, geometric */}
       <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fill="none">
         <path d="M48 193 L78 175" strokeWidth="5" />
         <path d="M57 205 L87 187" strokeWidth="5" />

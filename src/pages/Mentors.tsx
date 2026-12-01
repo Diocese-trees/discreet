@@ -5,7 +5,7 @@ const code = [
   {
     n: '01',
     title: 'PROOF BEFORE A PEDIGREE',
-    body: 'A mentor is invited for a body of work a learner can inspect — not a title a slide can claim. The room checks the evidence before it checks the résumé.',
+    body: 'A mentor is invited for a body of work a learner can inspect, not a title a slide can claim. The room checks the evidence before it checks the résumé.',
   },
   {
     n: '02',
@@ -23,12 +23,12 @@ export default function Mentors() {
   return (
     <>
       <PageHead
-        n="08"
+        n="09"
         kicker="THE MENTORS COUNCIL / PRACTITIONERS · NOT PROFESSORS"
         title={<>THE MENTORS<br />COUNCIL</>}
         lede={
           <>
-            Eight working practitioners who lend one hour and one honest sentence at a time. They do not perform expertise — they open the spreadsheet, the portfolio and the plan that actually got them here.
+            Eight working practitioners who lend one hour and one honest sentence at a time. They do not perform expertise, they open the spreadsheet, the portfolio and the plan that actually got them here.
           </>
         }
         ghost="A MENTOR IS A PRACTICE YOU CAN COPY, NOT A PERSONALITY YOU ADMIRE."
@@ -45,7 +45,7 @@ export default function Mentors() {
                 <MaskLine delay={0.12}><span className="outline-fg">NO FLUFF.</span></MaskLine>
               </h2>
               <p className="lede" style={{ marginTop: 18, maxWidth: 460 }}>
-                The council is not an advisory board that meets on paper. Each mentor is attached to a live module, a room and a deliverable — and each one is accountable for what leaves the table.
+                The council is not an advisory board that meets on paper. Each mentor is attached to a live module, a room and a deliverable, and each one is accountable for what leaves the table.
               </p>
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>
@@ -80,7 +80,7 @@ export default function Mentors() {
                 <article className="member-card" style={{ minHeight: 320 }}>
                   <div>
                     <div className="flex items-center justify-between gap-4">
-                      <span className="mono-label faint">M—0{i + 1}</span>
+                      <span className="mono-label faint">M, 0{i + 1}</span>
                       <span className="polarity-badge dim">{m.polarityLabel}</span>
                     </div>
                     <h3 className="mc-name" style={{ marginTop: 14 }}>{m.name}</h3>
@@ -115,12 +115,12 @@ export default function Mentors() {
               <span className="kicker-row">HOW A MENTOR ENTERS THE ROOM</span>
               <h2 className="display h2" style={{ marginTop: 14 }}>THREE DOORS.<br />ONE STANDARD.</h2>
               <p className="lede" style={{ marginTop: 16, maxWidth: 460 }}>
-                We do not recruit by follower count. The path in is short, but it is not easy — and it protects the learner from being sold to.
+                We do not recruit by follower count. The path in is short, but it is not easy, and it protects the learner from being sold to.
               </p>
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>
               {[
-                ['01', 'REFERRAL BY WORK', 'A current mentor or master vouches with an example of the practitioner’s output — a live project, a shipped artifact, a room they held without a script.'],
+                ['01', 'REFERRAL BY WORK', 'A current mentor or master vouches with an example of the practitioner’s output, a live project, a shipped artifact, a room they held without a script.'],
                 ['02', 'ONE HOUR, OBSERVED', 'The candidate runs a mock session with two learners present. We watch for clarity, restraint and whether the hour ends with something usable.'],
                 ['03', 'A DATED COMMITMENT', 'Every mentor names the module they own and the month they will deliver it. No honorary seats, no logos without labour.'],
               ].map(([n, t, b]) => (

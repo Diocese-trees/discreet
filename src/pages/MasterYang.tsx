@@ -54,7 +54,7 @@ function GodRays() {
       </g>
       <circle cx="200" cy="150" r="44" fill="#fff" opacity="0.9" />
       <circle cx="200" cy="150" r="60" fill="url(#ray-dots)" opacity="0.25" color="#fff" />
-      <text x="24" y="282" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="2" fill="#fff" opacity="0.7">GOD RAYS / ANGLE 42° — FIELD STUDY</text>
+      <text x="24" y="282" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="2" fill="#fff" opacity="0.7">GOD RAYS / ANGLE 42° · FIELD STUDY</text>
     </svg>
   )
 }
@@ -63,7 +63,7 @@ export default function MasterYang() {
   return (
     <>
       <PageHead
-        n="07"
+        n="08"
         kicker="THE YANG COUNCIL / ACTION · IKIGAI · RADIANT MOMENTUM"
         title={<>MASTER<br />OF YANG</>}
         lede={
@@ -137,7 +137,7 @@ export default function MasterYang() {
               <p className="em-serif" style={{ fontSize: 'clamp(1.2rem,1.8vw,1.55rem)', lineHeight: 1.4, marginTop: 18 }}>
                 “Even at rock bottom, this man knows how to pull through.”
               </p>
-              <div className="mono-label faint" style={{ marginTop: 8 }}>— ABDUL HADI LAKHPATWALA, ON RECORD</div>
+              <div className="mono-label faint" style={{ marginTop: 8 }}>ABDUL HADI LAKHPATWALA, ON RECORD</div>
 
               <p className="lede" style={{ marginTop: 16, maxWidth: 580 }}>{sushil.bio}</p>
 
@@ -185,9 +185,9 @@ export default function MasterYang() {
               <div className="ink dim" style={{ fontSize: '.7rem', marginTop: 10 }}>{adiyan.role}</div>
 
               <p className="em-serif" style={{ fontSize: 'clamp(1.2rem,1.8vw,1.55rem)', lineHeight: 1.4, marginTop: 18 }}>
-                “Where others see light or darkness, he sees colours beyond the normal human eye — trained for art, angles, light and god rays.”
+                “Where others see light or darkness, he sees colours beyond the normal human eye, trained for art, angles, light and god rays.”
               </p>
-              <div className="mono-label faint" style={{ marginTop: 8 }}>— ABDUL HADI LAKHPATWALA, ON RECORD</div>
+              <div className="mono-label faint" style={{ marginTop: 8 }}>ABDUL HADI LAKHPATWALA, ON RECORD</div>
 
               <p className="lede" style={{ marginTop: 16 }}>{adiyan.bio}</p>
 

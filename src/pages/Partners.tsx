@@ -7,12 +7,12 @@ export default function Partners() {
   return (
     <>
       <PageHead
-        n="09"
+        n="10"
         kicker="THE ECOSYSTEM / VALUE EXCHANGE · NOT LOGO WALLS"
         title={<>PARTNERS<br />&amp; BRANDS</>}
         lede={
           <>
-            Eight official partners and five allied brands — onboarded before a single rupee of capital existed. Every alliance is an exchange of real work, not a rented logo on a slide.
+            Eight official partners and five allied brands, onboarded before a single rupee of capital existed. Every alliance is an exchange of real work, not a rented logo on a slide.
           </>
         }
         ghost="PARTNERSHIP IS A PROMISE WITH A DELIVERABLE ATTACHED."
@@ -29,7 +29,7 @@ export default function Partners() {
                 <MaskLine delay={0.12}><span className="outline-fg">ONLY ALIGNMENT.</span></MaskLine>
               </h2>
               <p className="lede" style={{ marginTop: 18, maxWidth: 480 }}>
-                DISCREET launched its partner map with zero starting capital — proof that the right room, the right sentence and the right standard can earn backing before a bank account exists. Each partner brings a capability the learners actually need.
+                DISCREET launched its partner map with zero starting capital, proof that the right room, the right sentence and the right standard can earn backing before a bank account exists. Each partner brings a capability the learners actually need.
               </p>
               <div className="flex flex-wrap gap-2" style={{ marginTop: 18 }}>
                 {['FOOD', 'DIGITAL', 'OUTREACH', 'BRANDING', 'LEGAL', 'COMMUNITY', 'ENTERPRISE', 'CAMPUS'].map((t) => <span key={t} className="chip">{t}</span>)}
@@ -67,14 +67,14 @@ export default function Partners() {
             index="01"
             label="THE OFFICIAL EIGHT"
             title={<>NAMED.<br />NOT SPONSORED.</>}
-            aside="Each partner is a working part of the machine — food, reach, hiring, legality, enterprise access and campus energy."
+            aside="Each partner is a working part of the machine, food, reach, hiring, legality, enterprise access and campus energy."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
             {officialPartners.map((p, i) => (
               <Reveal key={p.n} delay={(i % 4) * 0.04}>
                 <div className="pol-card" style={{ minHeight: 230, height: '100%' }}>
                   <div className="flex items-center justify-between">
-                    <span className="card-index">P—{p.n}</span>
+                    <span className="card-index">P·{p.n}</span>
                     <ArrowRight size={15} strokeWidth={1.4} className="dim" />
                   </div>
                   <h3 className="display" style={{ fontSize: 'clamp(1.4rem,1.9vw,1.85rem)', marginTop: 16, lineHeight: .98 }}>{p.name}</h3>
@@ -148,7 +148,7 @@ export default function Partners() {
             <div style={{ borderTop: '1px solid var(--line)' }}>
               {[
                 ['01', 'A WRITTEN BRIEF', 'One page: what the partner contributes, what the learners receive, which room and which date. No decks longer than two pages.'],
-                ['02', 'A CROSS-CHECK', 'Terms reviewed against the governance covenants and the anti-fluff doctrine — often with Future Path Organization and ALFAAZ Commons at the table.'],
+                ['02', 'A CROSS-CHECK', 'Terms reviewed against the governance covenants and the anti-fluff doctrine, often with Future Path Organization and ALFAAZ Commons at the table.'],
                 ['03', 'A NAMED OWNER', 'Every alliance carries a person’s name on both sides. If nobody owns it, it does not happen.'],
               ].map(([n, t, b]) => (
                 <div key={n} className="grid grid-cols-[44px_1fr] gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 18 }}>

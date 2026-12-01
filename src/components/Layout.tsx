@@ -30,13 +30,13 @@ function PolarityProvider({ children }: { children: ReactNode }) {
 }
 
 const MODES: { key: Mode; label: string }[] = [
-  { key: 'yin', label: 'YIN MODE — ink canvas' },
-  { key: 'yang', label: 'YANG MODE — paper canvas' },
-  { key: 'gray', label: 'GRAY EQUILIBRIUM — split sections' },
+  { key: 'yin', label: 'YIN MODE, ink canvas' },
+  { key: 'yang', label: 'YANG MODE, paper canvas' },
+  { key: 'gray', label: 'GRAY EQUILIBRIUM, split sections' },
 ]
 
 /* In'yō glyphs: yin reads as the dark disc, yang as the light disc,
-   gray as the split disc — matching what each mode does to the page. */
+   gray as the split disc, matching what each mode does to the page. */
 const GLYPHS: Record<Mode, ReactNode> = {
   yin: (
     <svg viewBox="0 0 20 20" aria-hidden="true">
@@ -84,7 +84,7 @@ function PolarityToggle({ className }: { className?: string }) {
 function Nav({ onOpenIndex }: { onOpenIndex: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
-  const label = current ? `${current.n} / ${current.label} — ${current.desc}` : ''
+  const label = current ? `${current.n} / ${current.label}: ${current.desc}` : ''
 
   return (
     <header className="nav no-print">
@@ -141,7 +141,7 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
         >
           <div className="wrap" style={{ paddingTop: 26, paddingBottom: 46 }}>
             <div className="flex flex-wrap items-center justify-between gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 16 }}>
-              <span className="mono-label">INDEX / 01—11 <span className="faint">· D I S C R E E T</span></span>
+              <span className="mono-label">INDEX / 01 to 12 <span className="faint">· D I S C R E E T</span></span>
               <div className="flex items-center gap-5">
                 <PolarityToggle className="pol-toggle drawer-pol" />
                 <button className="icon-btn" onClick={onClose} aria-label="Close index">
@@ -205,14 +205,14 @@ function Footer() {
               Why keep seeking career advice when you already have a direction.
             </p>
             <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.82rem', display: 'inline-block', marginTop: 16 }}>{contactEmail}</a>
-            <div className="mono-label faint" style={{ marginTop: 8 }}>KARACHI · SINDH · PK — & LIVE ONLINE CHAPTERS</div>
+            <div className="mono-label faint" style={{ marginTop: 8 }}>KARACHI · SINDH · PK · LIVE ONLINE CHAPTERS</div>
           </div>
 
           <div>
             <div className="mono-label faint" style={{ marginBottom: 10 }}>THE INDEX</div>
             <div className="grid grid-cols-2 gap-x-4">
               {pages.map((p) => (
-                <Link key={p.path} to={p.path} className="footer-link">{p.n} — {p.label}</Link>
+                <Link key={p.path} to={p.path} className="footer-link">{p.n}, {p.label}</Link>
               ))}
             </div>
           </div>
@@ -247,7 +247,7 @@ function Footer() {
           <Seal className="w-[86px] h-[86px] shrink-0" />
           <div>
             <div className="mono-label faint">VISUAL IDENTITY & BRAND ARCHITECTURE</div>
-            <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB — CREATIVE DIRECTOR</div>
+            <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB · CREATIVE DIRECTOR</div>
             <p className="dim" style={{ fontSize: '.78rem', marginTop: 4, maxWidth: 560 }}>
               Every mark, typeface pairing, banner and mockup is 100% human-crafted. Attribution stays on every artifact.
             </p>
@@ -259,7 +259,7 @@ function Footer() {
         </div>
 
         <div className="footer-base">
-          <span>© 2026 D I S C R E E T — FROM LEARNER, BY LEARNERS</span>
+          <span>© 2026 D I S C R E E T · FROM LEARNER, BY LEARNERS</span>
           <span>UNLEARN. ADD LESS. SUBTRACT MORE.</span>
           <span>DESIGNED BY AFSHAN SOHRAB</span>
         </div>

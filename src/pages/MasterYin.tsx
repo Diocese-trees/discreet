@@ -11,12 +11,12 @@ export default function MasterYin() {
   return (
     <>
       <PageHead
-        n="06"
+        n="07"
         kicker="THE YIN COUNCIL / FORM · SILENCE · VISUAL IDENTITY"
         title={<>MASTER<br />OF YIN</>}
         lede={
           <>
-            Yin is depth, stillness and structural precision — the power to command attention without speaking a single word. It is the half of the mark that makes the other half legible.
+            Yin is depth, stillness and structural precision, the power to command attention without speaking a single word. It is the half of the mark that makes the other half legible.
           </>
         }
         ghost="DESIGN NEEDS TO CHANGE."
@@ -113,12 +113,12 @@ export default function MasterYin() {
 
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <Plate src={asset("/plates/mockup-polo.jpg")} alt="Matte black DISCREET polo mockup, front view" tint="ink" caption="(07) MOCKUPS — FRONT / CHEST WORDMARK" meta="MATTE BLACK" ratio="4 / 3" />
-              <div className="mono-label faint" style={{ marginTop: 8 }}>GARMENT 01 — POLO / STUDIO SHOT</div>
+              <Plate src={asset("/plates/mockup-polo.jpg")} alt="Matte black DISCREET polo mockup, front view" tint="ink" caption="(07) MOCKUPS · FRONT / CHEST WORDMARK" meta="MATTE BLACK" ratio="4 / 3" />
+              <div className="mono-label faint" style={{ marginTop: 8 }}>GARMENT 01 · POLO / STUDIO SHOT</div>
             </div>
             <div>
-              <Plate src={asset("/plates/mockup-polo-02.jpg")} alt="Matte black DISCREET polo mockup, flat lay with sleeve detail" tint="ink" caption="(07) MOCKUPS — SIDE / SLEEVE TYPE" meta="STUDIO PLATE" ratio="4 / 3" />
-              <div className="mono-label faint" style={{ marginTop: 8 }}>GARMENT 01 — POLO / DETAIL</div>
+              <Plate src={asset("/plates/mockup-polo-02.jpg")} alt="Matte black DISCREET polo mockup, flat lay with sleeve detail" tint="ink" caption="(07) MOCKUPS · SIDE / SLEEVE TYPE" meta="STUDIO PLATE" ratio="4 / 3" />
+              <div className="mono-label faint" style={{ marginTop: 8 }}>GARMENT 01 · POLO / DETAIL</div>
             </div>
 
             <div style={{ gridColumn: '1 / -1' }}>
@@ -133,7 +133,7 @@ export default function MasterYin() {
                   <span className="script" style={{ fontSize: 'clamp(1.6rem,2.4vw,2.2rem)' }}>Afshan</span>
                 </div>
                 <div className="plate-cap" style={{ borderTop: '1px solid rgba(255,255,255,.14)' }}>
-                  <span>LINKEDIN BANNER — WIDE-TRACKED WORDMARK</span>
+                  <span>LINKEDIN BANNER · WIDE-TRACKED WORDMARK</span>
                   <span>Designed by Afshan</span>
                 </div>
               </div>
@@ -153,10 +153,10 @@ export default function MasterYin() {
             </div>
             <div style={{ borderTop: '1px solid var(--line)' }}>
               {[
-                ['GARMENT', 'Matte black polo — #141414 / #111111'],
+                ['GARMENT', 'Matte black polo, #141414 / #111111'],
                 ['FRONT', 'Minimal chest placement, DISCREET wordmark'],
                 ['SIDE', 'Subtle sleeve and side-profile typography'],
-                ['SIGNATURE', '(07) MOCKUPS // DISCREET — DESIGNED BY AFSHAN'],
+                ['SIGNATURE', '(07) MOCKUPS // DISCREET · DESIGNED BY AFSHAN'],
                 ['RULE', '1px hairlines · no gradients · no drop shadows'],
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[110px_1fr] gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 13 }}>

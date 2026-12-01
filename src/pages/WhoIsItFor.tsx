@@ -38,7 +38,7 @@ export default function WhoIsItFor() {
               <div style={{ borderTop: '1px solid var(--line)', marginTop: 14 }}>
                 {[
                   ['01', 'You are tired of collecting advice and ready to make one decision.'],
-                  ['02', 'You can meet in a library, a park or a live online room — not a mall.'],
+                  ['02', 'You can meet in a library, a park or a live online room, not a mall.'],
                   ['03', 'You are willing to unlearn something old before you learn something new.'],
                 ].map(([n, t]) => (
                   <div key={n} className="grid grid-cols-[46px_1fr] gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 18 }}>
@@ -122,7 +122,7 @@ export default function WhoIsItFor() {
                             ))}
                           </ul>
                           <div className="flex items-center justify-between gap-3" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
-                            <span className="mono-label faint">VENUE — LIBRARY / PARK / ONLINE</span>
+                            <span className="mono-label faint">VENUE · LIBRARY / PARK / ONLINE</span>
                             <Link to="/roadmap" className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                               ROADMAP <ArrowRight size={11} />
                             </Link>
@@ -151,13 +151,13 @@ export default function WhoIsItFor() {
             </div>
             <div>
               <p className="lede" style={{ maxWidth: 520 }}>
-                In ongoing projects, a learner does not sit in the audience. They hold a real deliverable with a real deadline beside a real mentor — live hackshops, startup builds, volunteer leadership, event operations and working prototypes.
+                In ongoing projects, a learner does not sit in the audience. They hold a real deliverable with a real deadline beside a real mentor, live hackshops, startup builds, volunteer leadership, event operations and working prototypes.
               </p>
               <div style={{ borderTop: '1px solid var(--line)', marginTop: 20 }}>
                 {[
-                  ['01', 'Hackshop 1.0 — Brand Inspo Board', 'LIVE / BRAND'],
+                  ['01', 'Hackshop 1.0 · Brand Inspo Board', 'LIVE / BRAND'],
                   ['02', 'CEGA × Alibaba Cloud prototype sprint', 'LIVE / BUILD'],
-                  ['03', 'Nexora Esports — 30+ volunteers, 8 venues', 'LIVE / OPS'],
+                  ['03', 'Nexora Esports · 30+ volunteers, 8 venues', 'LIVE / OPS'],
                   ['04', 'Freelancers Baithak 2.0 on-stage dialogue', 'LIVE / STAGE'],
                 ].map(([n, t, tag]) => (
                   <div key={n} className="grid grid-cols-[40px_1fr_auto] gap-3 items-baseline" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 14 }}>

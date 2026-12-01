@@ -9,7 +9,7 @@ const prerequisites = {
     n: '01',
     yin: true,
     title: 'STORAGE',
-    sub: 'INTERNAL CAPACITY — YIN',
+    sub: 'INTERNAL CAPACITY · YIN',
     body: 'Your ability to process, evaluate and critically think about any talking point delivered by yourself, a teacher or a mentor.',
     bullets: ['Inherited academic conditioning', 'Social-media noise and borrowed ambition', 'Other people’s definitions of success'],
     outcome: 'Restores raw critical thinking, independent evaluation and personal judgement.',
@@ -18,7 +18,7 @@ const prerequisites = {
     n: '02',
     yin: false,
     title: 'BASIC LIBRARY & ADD-ONS',
-    sub: 'EXECUTION STACK — YANG',
+    sub: 'EXECUTION STACK · YANG',
     body: 'Just like DirectX for games or core software libraries: master the foundational tools and workflows that let you build and add immediate value.',
     bullets: ['Core execution software', 'Agentic AI workflows', 'Clear writing and research tools'],
     outcome: 'Equips the learner with modern operational leverage before chasing titles.',
@@ -37,7 +37,7 @@ export default function Why() {
         title={<>WHY IS<br />D I S C R E E T</>}
         lede={
           <>
-            Because the missing step in every career programme is subtraction. Before a learner collects another certificate, another framework, another borrowed script — something old has to come out.
+            Because the missing step in every career programme is subtraction. Before a learner collects another certificate, another framework, another borrowed script, something old has to come out.
           </>
         }
         ghost="ADD LESS. SUBTRACT MORE."
@@ -145,7 +145,7 @@ export default function Why() {
               <div>
                 <div className="mono-label faint">PRACTICAL OUTCOME</div>
                 <p className="em-serif" style={{ fontSize: 'clamp(1.3rem, 2vw, 1.8rem)', lineHeight: 1.35, marginTop: 10, maxWidth: 520 }}>{p.outcome}</p>
-                <div className="mono-label faint" style={{ marginTop: 18 }}>PROTOCOL / {p.n} — {p.yin ? 'YIN' : 'YANG'}</div>
+                <div className="mono-label faint" style={{ marginTop: 18 }}>PROTOCOL / {p.n}, {p.yin ? 'YIN' : 'YANG'}</div>
               </div>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function Why() {
               <p className="em-serif" style={{ fontSize: 'clamp(1.35rem, 2.1vw, 1.9rem)', lineHeight: 1.35, color: '#e6e6e6' }}>
                 “I am not here to entertain malls. I am not here to entertain meetings in an incubation center. I am not here to entertain meetings in any university. You will either join me at the place that is nearby you, or you will give me ideas for a place where we can all gather, learn, laugh, and decide what to do next.”
               </p>
-              <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 16 }}>— ABDUL HADI LAKHPATWALA / NOTICE TO THE COMMUNITY, 12 NOV 2026</div>
+              <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 16 }}>ABDUL HADI LAKHPATWALA / NOTICE TO THE COMMUNITY, 12 NOV 2026</div>
             </div>
           </div>
         </div>
@@ -223,7 +223,7 @@ export default function Why() {
                 </div>
                 <h3 className="display" style={{ fontSize: 'clamp(1.6rem, 2.4vw, 2.1rem)', marginTop: 14 }}>{m.title}</h3>
                 <div className="flex items-center justify-between gap-4" style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
-                  <span className="ink dim" style={{ fontSize: '.68rem' }}>LEAD — {m.lead}</span>
+                  <span className="ink dim" style={{ fontSize: '.68rem' }}>LEAD, {m.lead}</span>
                   <span className="ink faint" style={{ fontSize: '.58rem', textAlign: 'right' }}>{m.output}</span>
                 </div>
               </div>

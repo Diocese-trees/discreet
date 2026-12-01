@@ -94,9 +94,9 @@ export default function Roadmap() {
   function download() {
     if (!result || !arenaObj) return
     const guideLines = guides
-      .map((g) => `<li><b>${esc(g!.name)}</b> — ${esc(g!.role)}</li>`)
+      .map((g) => `<li><b>${esc(g!.name)}</b>: ${esc(g!.role)}</li>`)
       .join('')
-    const html = `<!doctype html><html><head><meta charset="utf-8"><title>DISCREET FIELD DOSSIER — ${esc(nameLabel)}</title>
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>DISCREET FIELD DOSSIER: ${esc(nameLabel)}</title>
 <style>
   @page { margin: 16mm; }
   body { font-family: "Courier New", monospace; color:#000; background:#fff; max-width:760px; margin:0 auto; padding:40px 24px; line-height:1.55; }
@@ -136,13 +136,13 @@ export default function Roadmap() {
     <div><h3>90 DAYS</h3><ul>${result.profile.plan.d90.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   </div>
   <h2>What You Unlearn</h2>
-  <ul>${chosenMyths.map((m) => `<li>${esc(m.text)} — <i>${esc(m.note)}</i></li>`).join('')}</ul>
+  <ul>${chosenMyths.map((m) => `<li>${esc(m.text)}: <i>${esc(m.note)}</i></li>`).join('')}</ul>
   <h2>Basic Library Audit</h2>
   <ul>${chosenSkills.map((s) => `<li>${esc(s.label)}</li>`).join('')}</ul>
   <h2>Recommended Guides</h2>
   <ul>${guideLines}</ul>
   <h2>Venue Sequence</h2>
-  <ul>${venueSteps.map(([w, v]) => `<li><b>${esc(w)}</b> — ${esc(v)}</li>`).join('')}</ul>
+  <ul>${venueSteps.map(([w, v]) => `<li><b>${esc(w)}</b>: ${esc(v)}</li>`).join('')}</ul>
   <div class="sig"><span>SEALED BY D I S C R E E T</span><span>DESIGNED BY AFSHAN SOHRAB</span></div>
   <div class="foot">This dossier is a working document, not a certificate. Print it, mark it, and date the first move.</div>
 </body></html>`
@@ -160,12 +160,12 @@ export default function Roadmap() {
   return (
     <>
       <PageHead
-        n="11"
+        n="12"
         kicker="THE ROADMAP ENGINE / FOUR INPUTS · ONE DOSSIER"
         title={<>GET YOUR<br />ROADMAP</>}
         lede={
           <>
-            Four honest inputs — where you stand, what must die, what you can already execute, and how your polarity leans. The engine returns a sealed 30-60-90 dossier you can print, mark and actually run.
+            Four honest inputs, where you stand, what must die, what you can already execute, and how your polarity leans. The engine returns a sealed 30-60-90 dossier you can print, mark and actually run.
           </>
         }
         ghost="DIRECTION YOU CAN PRINT IS DIRECTION YOU CAN DEFEND."
@@ -182,7 +182,7 @@ export default function Roadmap() {
                 <MaskLine delay={0.06}><span className="outline-fg">ONE MOVE.</span></MaskLine>
               </h2>
               <p className="lede" style={{ marginTop: 18, maxWidth: 420 }}>
-                No account, no email gate, no dashboard. Answer honestly in under two minutes and the dossier generates on this page — free, printable, yours.
+                No account, no email gate, no dashboard. Answer honestly in under two minutes and the dossier generates on this page, free, printable, yours.
               </p>
               <div className="hidden lg:block" style={{ maxWidth: 300, marginTop: 30 }}>
                 <InyoMark className="w-full h-auto" />
@@ -211,7 +211,7 @@ export default function Roadmap() {
                       <div>
                         <span className="mono-label faint">STEP 01 / SELECT YOUR ARENA</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>WHERE DO YOU STAND?</h3>
-                        <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Pick the room you are actually in — not the one you wish you were in.</p>
+                        <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Pick the room you are actually in, not the one you wish you were in.</p>
                         <div className="grid sm:grid-cols-2 gap-3" style={{ marginTop: 20 }}>
                           {roadmapArenas.map((a) => (
                             <button key={a.key} className="opt-card" data-selected={arena === a.key} onClick={() => setArena(a.key)} aria-pressed={arena === a.key}>
@@ -278,7 +278,7 @@ export default function Roadmap() {
                       <div>
                         <span className="mono-label faint">STEP 04 / POLARITY CALIBRATION</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>HOW DOES YOUR INSTINCT LEAN?</h3>
-                        <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Answer as you actually behave under pressure — not as you would like to.</p>
+                        <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Answer as you actually behave under pressure, not as you would like to.</p>
                         <div style={{ marginTop: 18, display: 'grid', gap: 20 }}>
                           {calibration.map((c, i) => (
                             <div key={i}>
@@ -311,7 +311,7 @@ export default function Roadmap() {
                           <button className="btn btn--sm" onClick={() => window.print()}><Printer size={14} strokeWidth={1.6} /> PRINT</button>
                           <button className="btn btn--sm" onClick={restart}><RotateCcw size={14} strokeWidth={1.6} /> START OVER</button>
                         </div>
-                        <div className="mono-label faint" style={{ marginTop: 20 }}>SCROLL DOWN — YOUR SEALED DOSSIER IS BELOW.</div>
+                        <div className="mono-label faint" style={{ marginTop: 20 }}>SCROLL DOWN · YOUR SEALED DOSSIER IS BELOW.</div>
                       </div>
                     ) : null}
                   </motion.div>
@@ -355,7 +355,7 @@ export default function Roadmap() {
 
             <div className="dossier">
               <div className="flex items-start justify-between gap-4" style={{ borderBottom: '1px solid #000', paddingBottom: 10 }}>
-                <div className="mono-label">D I S C R E E T — FIELD DOSSIER</div>
+                <div className="mono-label">D I S C R E E T · FIELD DOSSIER</div>
                 <div className="mono-label" style={{ textAlign: 'right' }}>SEALED {dateLabel}</div>
               </div>
 
@@ -375,8 +375,8 @@ export default function Roadmap() {
 
               <div style={{ marginTop: 24 }}>
                 {[
-                  ['ARENA', arenaObj?.title ?? '—'],
-                  ['VENUE', arenaObj?.venue ?? '—'],
+                  ['ARENA', arenaObj?.title ?? '·'],
+                  ['VENUE', arenaObj?.venue ?? '·'],
                   ['PROFILE', result.profile.title],
                 ].map(([k, v]) => (
                   <div key={k} className="dossier-row">
@@ -388,7 +388,7 @@ export default function Roadmap() {
 
               <p style={{ fontSize: '.88rem', lineHeight: 1.7, marginTop: 18, color: '#222' }}>{result.profile.body}</p>
 
-              <div className="mono-label" style={{ marginTop: 26, borderBottom: '1px solid #000', paddingBottom: 4 }}>THE READ / 30 — 60 — 90</div>
+              <div className="mono-label" style={{ marginTop: 26, borderBottom: '1px solid #000', paddingBottom: 4 }}>THE READ / 30 · 60 · 90</div>
               <div className="grid md:grid-cols-3 gap-4" style={{ marginTop: 14 }}>
                 {([['30 DAYS', result.profile.plan.d30], ['60 DAYS', result.profile.plan.d60], ['90 DAYS', result.profile.plan.d90]] as const).map(([label, list]) => (
                   <div key={label} style={{ border: '1px solid #000', padding: '12px 14px' }}>
@@ -404,7 +404,7 @@ export default function Roadmap() {
                 <div>
                   <div className="mono-label" style={{ borderBottom: '1px solid #000', paddingBottom: 4 }}>WHAT YOU UNLEARN</div>
                   <ul style={{ margin: '10px 0 0', paddingLeft: 16, fontSize: '.78rem', lineHeight: 1.6, color: '#222' }}>
-                    {chosenMyths.map((m) => <li key={m.key} style={{ marginBottom: 5 }}>{m.text} — <i>{m.note}</i></li>)}
+                    {chosenMyths.map((m) => <li key={m.key} style={{ marginBottom: 5 }}>{m.text}: <i>{m.note}</i></li>)}
                   </ul>
                   <div className="mono-label" style={{ borderBottom: '1px solid #000', paddingBottom: 4, marginTop: 20 }}>BASIC LIBRARY</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
@@ -433,7 +433,7 @@ export default function Roadmap() {
 
               <div style={{ marginTop: 26, borderTop: '1px solid #000', paddingTop: 12, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, alignItems: 'end' }}>
                 <div>
-                  <div className="mono-label" style={{ color: '#555' }}>SEALED BY D I S C R E E T — FROM LEARNER, BY LEARNERS</div>
+                  <div className="mono-label" style={{ color: '#555' }}>SEALED BY D I S C R E E T · FROM LEARNER, BY LEARNERS</div>
                   <div className="mono-label" style={{ marginTop: 4, color: '#555' }}>THIS IS A WORKING DOCUMENT, NOT A CERTIFICATE.</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
@@ -465,7 +465,7 @@ export default function Roadmap() {
             <div style={{ borderTop: '1px solid var(--line)' }}>
               {[
                 ['01', 'ANSWER FOR THE MIRROR', 'Not for a mentor, not for a parent, not for the version of you that wants to look decisive. The dossier will be useless if it describes someone else.'],
-                ['02', 'PICK THE UNCOMFORTABLE MYTH', 'The checklist only works if you bury the habit that is actually costing you — usually the most respectable one.'],
+                ['02', 'PICK THE UNCOMFORTABLE MYTH', 'The checklist only works if you bury the habit that is actually costing you, usually the most respectable one.'],
                 ['03', 'DATE THE FIRST MOVE', 'A plan without a date is a preference. Open the dossier, choose one line from the 30-day column, and put a real date on it today.'],
               ].map(([n, t, b]) => (
                 <Reveal key={n}>

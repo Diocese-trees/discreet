@@ -24,8 +24,8 @@ export default function Home() {
       <section className="hero" ref={heroRef}>
         <div className="wrap" style={{ width: '100%' }}>
           <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
-            <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">— KARACHI / NATIONWIDE ONLINE</span></span>
-            <span className="mono-label faint hidden sm:block">FILE 01 / 11</span>
+            <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">KARACHI / NATIONWIDE ONLINE</span></span>
+            <span className="mono-label faint hidden sm:block">FILE 01 / 12</span>
           </div>
 
           <div className="hero-grid">
@@ -106,9 +106,9 @@ export default function Home() {
 
           <div className="grid lg:grid-cols-3 gap-0" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
             {[
-              { n: '01', t: 'READ THE DOCTRINE', d: 'What Discreet is — and what it refuses to be.', to: '/why-discreet' },
+              { n: '01', t: 'READ THE DOCTRINE', d: 'What Discreet is, and what it refuses to be.', to: '/why-discreet' },
               { n: '02', t: 'GENERATE YOUR ROADMAP', d: 'Four honest questions. One printable 30-60-90 plan.', to: '/roadmap' },
-              { n: '03', t: 'MEET THE MENTORS', d: 'Eight practitioners — one direct line each.', to: '/mentors' },
+              { n: '03', t: 'MEET THE MENTORS', d: 'Eight practitioners, one direct line each.', to: '/mentors' },
             ].map((s) => (
               <Link key={s.n} to={s.to} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(22px,2.6vw,34px)', display: 'flex', flexDirection: 'column', gap: 14, minHeight: 190 }}>
                 <div className="flex items-center justify-between">
@@ -148,10 +148,10 @@ export default function Home() {
                   <strong>D I S C R E E T</strong> is a peer-driven career-building initiative operating out of Karachi and extending nationwide through live online rooms. It exists for the learner who is tired of collecting advice and ready to make one decision.
                 </p>
                 <p>
-                  We work in the rooms that make people honest — a public library table, a park circle, a live online room at 10pm. No malls. No incubation theatre. No lecture hall where the speaker leaves before the questions arrive.
+                  We work in the rooms that make people honest, a public library table, a park circle, a live online room at 10pm. No malls. No incubation theatre. No lecture hall where the speaker leaves before the questions arrive.
                 </p>
                 <p>
-                  The model borrows the <strong>Unus Annus</strong> ethos: <strong>one and done, yet timeless</strong>. Cohorts are finite and urgent, delivered once with full conviction — and anyone who could not join is always allowed to step back in when they are ready.
+                  The model borrows the <strong>Unus Annus</strong> ethos: <strong>one and done, yet timeless</strong>. Cohorts are finite and urgent, delivered once with full conviction, and anyone who could not join is always allowed to step back in when they are ready.
                 </p>
               </div>
 
@@ -218,13 +218,13 @@ export default function Home() {
             <div style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(20px,2.4vw,30px)' }}>
               <div className="flex items-center justify-between">
                 <span className="mono-label">B / THE THREE MASTERS</span>
-                <span className="mono-label faint">05—07</span>
+                <span className="mono-label faint">06 to 08</span>
               </div>
               <div style={{ marginTop: 18 }} className="space-y-3">
                 {[
-                  { n: '05', t: 'GRAY', s: 'Synthesis, balance & law', to: '/master-of-gray' },
-                  { n: '06', t: 'YIN', s: 'Form, silence & identity', to: '/master-of-yin' },
-                  { n: '07', t: 'YANG', s: 'Action, ikigai & momentum', to: '/master-of-yang' },
+                  { n: '06', t: 'GRAY', s: 'Synthesis, balance & law', to: '/master-of-gray' },
+                  { n: '07', t: 'YIN', s: 'Form, silence & identity', to: '/master-of-yin' },
+                  { n: '08', t: 'YANG', s: 'Action, ikigai & momentum', to: '/master-of-yang' },
                 ].map((m) => (
                   <Link key={m.t} to={m.to} className="pol-card block" style={{ padding: '14px 16px' }}>
                     <div className="flex items-center justify-between gap-3">
@@ -285,7 +285,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 26 }}>— DOCTRINE 001 / 12 NOV 2026 · ADD LESS. SUBTRACT MORE.</div>
+            <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 26 }}>DOCTRINE 001 / 12 NOV 2026 · ADD LESS. SUBTRACT MORE.</div>
           </div>
         </div>
       </section>
@@ -302,7 +302,7 @@ export default function Home() {
           <div className="split-diagram">
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="mono-label" style={{ opacity: .55 }}>01 / STORAGE — YIN</span>
+                <span className="mono-label" style={{ opacity: .55 }}>01 / STORAGE · YIN</span>
                 <span className="mono-label" style={{ opacity: .55 }}>INTERNAL</span>
               </div>
               <div className="sd-num" style={{ marginTop: 20 }}>CLEAR THE<br />CACHE.</div>
@@ -312,7 +312,7 @@ export default function Home() {
             </div>
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="mono-label">02 / BASIC LIBRARY — YANG</span>
+                <span className="mono-label">02 / BASIC LIBRARY · YANG</span>
                 <span className="mono-label faint">EXECUTION</span>
               </div>
               <div className="sd-num" style={{ marginTop: 20 }}>INSTALL THE<br />ADD-ONS.</div>

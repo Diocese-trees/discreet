@@ -62,7 +62,7 @@ export function PageHead({
     <section className={`section${printHidden ? ' print-hide' : ''}`} style={{ paddingTop: 'clamp(44px, 6vw, 84px)' }}>
       <div className="wrap">
         <div className="flex items-center justify-between gap-6" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 14 }}>
-          <span className="mono-label">FILE {n} <span className="faint">/ 11</span></span>
+          <span className="mono-label">FILE {n} <span className="faint">/ 12</span></span>
           <span className="mono-label faint">D I S C R E E T · 2026</span>
         </div>
 
