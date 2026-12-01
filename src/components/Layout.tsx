@@ -1,10 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, X, Menu, ArrowUp } from 'lucide-react'
-import { pages, contactEmail } from '../data/site'
+import { ArrowRight, X, Menu, ArrowUp, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
+import { pages, contactEmail, socials } from '../data/site'
 import { EASE } from './UI'
-import { Seal } from './Graphics'
 import { Logo } from './Logo'
 
 type Mode = 'yin' | 'yang' | 'gray'
@@ -193,6 +192,14 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
   )
 }
 
+const SOCIAL_ICONS = {
+  instagram: Instagram,
+  linkedin: Linkedin,
+  youtube: Youtube,
+  github: Github,
+  email: Mail,
+} as const
+
 function Footer() {
   return (
     <footer className="footer no-print">
@@ -236,31 +243,63 @@ function Footer() {
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid var(--line)', paddingBlock: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-          <div className="mono-label faint">THE OPEN FILES</div>
-          <div className="flex items-center gap-x-6 gap-y-2 flex-wrap">
-            <a className="footer-link" href="https://diocese-trees.github.io/discreet-documentation/" target="_blank" rel="noreferrer">DOCUMENTATION ↗</a>
-            <a className="footer-link" href="https://diocese-trees.github.io/discreet-resources/" target="_blank" rel="noreferrer">RESOURCES ↗</a>
-            <a className="footer-link" href="https://github.com/Diocese-trees/discreet" target="_blank" rel="noreferrer">SOURCE / GITHUB ↗</a>
+        <div className="footer-connect">
+          <div className="footer-connect-group">
+            <span className="mono-label faint">EXPLORE</span>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {[
+                ['Home', '/'],
+                ['Mission', '/mission-vision-goal'],
+                ['Heroes', '/heroes'],
+                ['Mentors', '/mentors'],
+                ['Projects', '/projects'],
+                ['Roadmap', '/roadmap'],
+              ].map(([label, to]) => (
+                <Link key={to} to={to} className="footer-mini">{label}</Link>
+              ))}
+              <a className="footer-mini" href="https://diocese-trees.github.io/discreet-documentation/" target="_blank" rel="noreferrer">Docs ↗</a>
+              <a className="footer-mini" href="https://diocese-trees.github.io/discreet-resources/" target="_blank" rel="noreferrer">Resources ↗</a>
+            </div>
+          </div>
+
+          <div className="footer-connect-group">
+            <span className="mono-label faint">CONNECT</span>
+            <div className="flex flex-wrap gap-2">
+              {socials.map((s) => {
+                const Icon = SOCIAL_ICONS[s.key]
+                return s.href ? (
+                  <a
+                    key={s.key}
+                    href={s.href}
+                    className="soc-btn"
+                    aria-label={s.label}
+                    {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                  >
+                    <Icon size={14} strokeWidth={1.6} />
+                    <span>{s.label}</span>
+                  </a>
+                ) : (
+                  <span key={s.key} className="soc-btn soc-btn--pending" aria-disabled="true" title={`${s.label}: link pending`}>
+                    <Icon size={14} strokeWidth={1.6} />
+                    <span>{s.label}</span>
+                  </span>
+                )
+              })}
+            </div>
           </div>
         </div>
 
-        <div style={{ borderTop: '1px solid var(--line)', paddingBlock: 'clamp(24px,3vw,36px)', display: 'grid', gap: 24, gridTemplateColumns: 'auto 1fr auto', alignItems: 'center' }}>
-          <Seal className="w-[86px] h-[86px] shrink-0" />
-          <div>
-            <div className="mono-label faint">VISUAL IDENTITY & BRAND ARCHITECTURE</div>
-            <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)', marginTop: 4 }}>AFSHAN SOHRAB · CREATIVE DIRECTOR</div>
-          </div>
-          <div style={{ textAlign: 'right' }}>
-            <div className="signature">Afshan</div>
-            <div className="mono-label faint">DESIGNED BY</div>
-          </div>
+        <div className="footer-credit">
+          <span className="signature footer-signature" aria-label="Afshan Sohrab signature">Afshan</span>
+          <p className="footer-credit-text">
+            Visual identity &amp; brand architecture by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab</strong>, Creative Director.
+          </p>
         </div>
 
         <div className="footer-base">
           <span>© 2026 D I S C R E E T · FROM LEARNER, BY LEARNERS</span>
           <span>UNLEARN. ADD LESS. SUBTRACT MORE.</span>
-          <span>DESIGNED BY AFSHAN SOHRAB</span>
+          <span>EST. 2026 · KARACHI · PK</span>
         </div>
       </div>
     </footer>

@@ -680,6 +680,17 @@ html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; 
 .footer-link { font-family: "Special Elite", monospace; font-size: .72rem; letter-spacing: .06em; color: var(--muted); display: flex; align-items: center; min-height: 44px; padding-block: 12px; transition: .2s; }
 .footer-link:hover { color: var(--fg); transform: translateX(4px); }
 .signature { font-family: "Pinyon Script", cursive; font-size: clamp(2rem, 3vw, 2.7rem); line-height: .9; }
+.footer-connect { border-top: 1px solid var(--line); padding-block: clamp(18px, 2.4vw, 28px); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.footer-connect-group { display: flex; flex-direction: column; gap: 10px; }
+.footer-mini { font-family: "Special Elite", monospace; font-size: .72rem; letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid transparent; transition: .2s; }
+.footer-mini:hover { color: var(--fg); border-color: var(--fg); }
+.soc-btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); padding: 8px 11px; font-family: "Special Elite", monospace; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: .2s; min-height: 36px; }
+.soc-btn:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.soc-btn--pending { border-style: dashed; opacity: .5; cursor: not-allowed; }
+.soc-btn--pending:hover { background: transparent; color: var(--muted); border-color: var(--line); }
+.footer-credit { border-top: 1px solid var(--line); padding-block: clamp(20px, 2.6vw, 30px); display: flex; align-items: center; gap: clamp(14px, 2vw, 24px); flex-wrap: wrap; }
+.footer-signature { font-size: clamp(1.8rem, 2.4vw, 2.3rem); flex: none; }
+.footer-credit-text { font-size: .74rem; line-height: 1.6; color: var(--muted); max-width: 62ch; }
 .footer-base {
   border-top: 1px solid var(--line);
   padding-block: 18px;

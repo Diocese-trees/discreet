@@ -246,3 +246,12 @@ export const polarityProfiles = {
 
 export const contactEmail = 'growth.discreet@gmail.com'
 export const attribution = 'Designed by Afshan Sohrab'
+/* Connect channels. Fill href to activate a channel; empty hrefs render
+   as pending buttons instead of dead links. */
+export const socials: { key: 'instagram' | 'linkedin' | 'youtube' | 'github' | 'email'; label: string; href: string }[] = [
+  { key: 'instagram', label: 'Instagram', href: '' },
+  { key: 'linkedin', label: 'LinkedIn', href: '' },
+  { key: 'youtube', label: 'YouTube', href: '' },
+  { key: 'github', label: 'GitHub', href: 'https://github.com/Diocese-trees/discreet' },
+  { key: 'email', label: 'Email', href: `mailto:${contactEmail}` },
+]
