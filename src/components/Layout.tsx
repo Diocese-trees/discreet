@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials } from '../data/site'
+import { applyMeta } from '../lib/meta'
 import { EASE } from './UI'
 import { Logo } from './Logo'
 
@@ -310,6 +311,7 @@ function ScrollReset() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
+    applyMeta(pathname)
   }, [pathname])
   return null
 }
