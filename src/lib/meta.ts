@@ -4,6 +4,15 @@ export type PageMeta = { title: string; description: string; slug: string }
 
 export const SITE_URL = 'https://diocese-trees.github.io/discreet'
 
+/* GitHub Pages and file:// builds run on HashRouter, so their canonical
+   URLs must carry the hash or they point at a 404. */
+const HASHED = typeof window !== 'undefined' && (window.location.protocol === 'file:' || import.meta.env.VITE_ROUTER === 'hash')
+
+export function routeUrl(pathname: string) {
+  if (pathname === '/') return `${SITE_URL}/`
+  return HASHED ? `${SITE_URL}/#${pathname}` : `${SITE_URL}${pathname}`
+}
+
 export const PAGE_META: Record<string, PageMeta> = {
   '/': {
     slug: 'home',
@@ -73,7 +82,7 @@ export function applyMeta(pathname: string) {
     title: 'Wrong door · D I S C R E E T',
     description: 'There is no page at this address. The index is the full map.',
   }
-  const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`
+  const url = routeUrl(pathname)
   const image = `${SITE_URL}/og/${meta.slug}.png`
   document.title = meta.title
   const set = (selector: string, attr: string, value: string) => {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diocese-trees.github.io/discreet/sitemap.xml
