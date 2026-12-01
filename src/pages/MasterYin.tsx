@@ -1,7 +1,7 @@
 import { asset } from '../lib/asset'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { PageHead, SectionHead, ArrowLink, MaskLine, Plate } from '../components/UI'
+import { PageHead, SectionHead, ArrowLink, MaskLine, Plate, SmartImg } from '../components/UI'
 import { Seal, PolarityMeter } from '../components/Graphics'
 import { memberBySlug } from '../data/team'
 
@@ -52,7 +52,7 @@ export default function MasterYin() {
 
             <div>
               <div style={{ border: '1px solid var(--line)', padding: 10, background: '#fff' }}>
-                <img src={asset("/plates/seal-original.jpg")} alt="Official D I S C R E E T clasped-hands seal designed by Afshan Sohrab" loading="lazy" decoding="async" style={{ width: '100%', display: 'block' }} />
+                <SmartImg src={asset("/plates/seal-original.jpg")} alt="Official D I S C R E E T clasped-hands seal designed by Afshan Sohrab" sizes="(min-width: 1024px) 40vw, 90vw" className="block w-full" />
               </div>
               <div className="flex items-center justify-between mono-label faint" style={{ marginTop: 10 }}>
                 <span>THE OFFICIAL SEAL / AS DELIVERED</span>

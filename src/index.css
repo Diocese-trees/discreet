@@ -454,6 +454,8 @@ html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; 
 }
 
 /* ---------- plates ---------- */
+.smart-img { display: contents; }
+
 .plate {
   position: relative;
   overflow: hidden;

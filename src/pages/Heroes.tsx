@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { PageHead, ArrowLink, Reveal } from '../components/UI'
+import { PageHead, ArrowLink, Reveal, SmartImg } from '../components/UI'
 import { asset } from '../lib/asset'
 import { foundations, genZ, millennials, genX, type Seat } from '../data/heroes'
 
@@ -12,7 +12,7 @@ function HallCard({ s }: { s: Seat }) {
     <article className="hall-card">
       {s.photo ? (
         <div className="hall-photo">
-          <img src={s.photo} alt={s.alt ?? s.name} loading="lazy" decoding="async" />
+          <SmartImg src={s.photo} alt={s.alt ?? s.name} sizes="(min-width: 1024px) 260px, 45vw" />
         </div>
       ) : (
         <div className="hall-plate" aria-label={`Portrait of ${s.name} pending`}>

@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { webpSrcSet } from '../lib/img'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -119,6 +120,40 @@ export function Marquee({ items, dark = false }: { items: ReactNode[]; dark?: bo
   )
 }
 
+export function SmartImg({
+  src,
+  alt,
+  sizes = '100vw',
+  eager = false,
+  className = '',
+  width,
+  height,
+}: {
+  src: string
+  alt: string
+  sizes?: string
+  eager?: boolean
+  className?: string
+  width?: number
+  height?: number
+}) {
+  const srcSet = webpSrcSet(src)
+  return (
+    <picture className="smart-img">
+      {srcSet ? <source type="image/webp" srcSet={srcSet} sizes={sizes} /> : null}
+      <img
+        src={src}
+        alt={alt}
+        className={className}
+        width={width}
+        height={height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
+  )
+}
+
 export function Plate({
   src,
   alt,
@@ -127,6 +162,7 @@ export function Plate({
   meta,
   className = '',
   ratio = '4 / 3',
+  sizes = '(min-width: 1024px) 44vw, 92vw',
   children,
 }: {
   src?: string
@@ -136,11 +172,12 @@ export function Plate({
   meta?: string
   className?: string
   ratio?: string
+  sizes?: string
   children?: ReactNode
 }) {
   return (
     <div className={`plate plate--${tint} ${className}`} style={{ aspectRatio: ratio }}>
-      {src ? <img src={src} alt={alt ?? caption ?? 'D I S C R E E T field plate'} loading="lazy" /> : (
+      {src ? <SmartImg src={src} alt={alt ?? caption ?? 'D I S C R E E T field plate'} sizes={sizes} /> : (
         <div className="absolute inset-0 grid place-items-center">
           <div className="dotfield absolute inset-0" style={{ color: '#fff' }} />
           {children}
