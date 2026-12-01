@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Download, Printer, RotateCcw, Share2 } from 'lucide-react'
-import { PageHead, Reveal, MaskLine, EASE } from '../components/UI'
+import { PageHead, Reveal, MaskLine, EASE, CopyEmail } from '../components/UI'
 import { InyoMark, PolarityMeter, Seal } from '../components/Graphics'
 import {
   roadmapArenas,
@@ -550,7 +550,10 @@ export default function Roadmap() {
             <Seal className="w-20 h-20" />
             <div>
               <div className="mono-label faint">QUESTIONS BEFORE YOU SEAL IT?</div>
-              <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.9rem', display: 'inline-block', marginTop: 4 }}>{contactEmail}</a>
+              <div className="flex items-center flex-wrap" style={{ marginTop: 4 }}>
+                <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.9rem', display: 'inline-block' }}>{contactEmail}</a>
+                <CopyEmail email={contactEmail} />
+              </div>
             </div>
           </div>
         </div>

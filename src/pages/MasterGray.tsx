@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { ArrowLink, MaskLine, Reveal, SectionHead } from '../components/UI'
+import { ArrowLink, MaskLine, Reveal, SectionHead, CopyEmail } from '../components/UI'
 import { memberBySlug } from '../data/team'
 import { contactEmail } from '../data/site'
 
@@ -216,7 +216,7 @@ export default function MasterGray() {
             <div className="script" style={{ fontSize: 'clamp(2.4rem, 4vw, 3.6rem)', lineHeight: 1.1, marginTop: 4 }}>Abdul Hadi</div>
           </div>
           <div className="mono-label faint" style={{ lineHeight: 2, textAlign: 'right' }}>
-            <div>{contactEmail}</div>
+            <div className="flex items-center justify-end flex-wrap gap-2">{contactEmail}<CopyEmail email={contactEmail} /></div>
             <div>D I S C R E E T · 2026</div>
           </div>
         </div>

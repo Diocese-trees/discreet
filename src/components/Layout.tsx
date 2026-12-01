@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp, Search, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials } from '../data/site'
 import { applyMeta, PAGE_META } from '../lib/meta'
-import { EASE } from './UI'
+import { EASE, CopyEmail } from './UI'
 import { Logo } from './Logo'
 import { CommandPalette, useCommandPalette } from './CommandPalette'
 
@@ -186,7 +186,10 @@ function IndexDrawer({ open, onClose }: { open: boolean; onClose: () => void }) 
             <div className="flex flex-wrap items-end justify-between gap-6" style={{ marginTop: 34 }}>
               <div>
                 <div className="mono-label faint">DIRECT LINE</div>
-                <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.9rem', display: 'inline-block', marginTop: 6 }}>{contactEmail}</a>
+                <div className="flex items-center flex-wrap" style={{ marginTop: 6 }}>
+                  <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.9rem', display: 'inline-block' }}>{contactEmail}</a>
+                  <CopyEmail email={contactEmail} />
+                </div>
               </div>
               <Link to="/roadmap" onClick={onClose} className="btn btn--solid">
                 Generate your roadmap <ArrowRight size={15} strokeWidth={1.6} />
@@ -221,7 +224,10 @@ function Footer() {
             <p className="em-serif" style={{ fontSize: 'clamp(1.15rem, 1.6vw, 1.45rem)', lineHeight: 1.35, marginTop: 14, maxWidth: 360 }}>
               Why keep seeking career advice when you already have a direction.
             </p>
-            <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.82rem', display: 'inline-block', marginTop: 16 }}>{contactEmail}</a>
+            <div className="flex items-center flex-wrap" style={{ marginTop: 16 }}>
+              <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.82rem', display: 'inline-block' }}>{contactEmail}</a>
+              <CopyEmail email={contactEmail} />
+            </div>
             <div className="mono-label faint" style={{ marginTop: 8 }}>KARACHI · SINDH · PK · LIVE ONLINE CHAPTERS</div>
           </div>
 

@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee } from '../components/UI'
+import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee, CopyEmail } from '../components/UI'
 import { Seal } from '../components/Graphics'
 import { officialPartners, alliedBrands, contactEmail } from '../data/site'
 
@@ -166,6 +166,7 @@ export default function Partners() {
             <a href={`mailto:${contactEmail}?subject=Partnership%20brief%20for%20D%20I%20S%20C%20R%20E%20E%20T`} className="btn btn--solid">
               Propose a partnership <ArrowRight size={16} strokeWidth={1.5} className="arrow-ne" />
             </a>
+            <CopyEmail email={contactEmail} />
             <ArrowLink to="/projects-impact">See the work</ArrowLink>
             <Seal className="w-16 h-16" />
           </div>

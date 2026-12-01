@@ -1,7 +1,7 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Copy, Check } from 'lucide-react'
 import { webpSrcSet } from '../lib/img'
 
 export const EASE = [0.22, 1, 0.36, 1] as const
@@ -117,6 +117,38 @@ export function Marquee({ items, dark = false }: { items: ReactNode[]; dark?: bo
         {row}
       </div>
     </div>
+  )
+}
+
+export function CopyEmail({ email, className = '' }: { email: string; className?: string }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = email
+      ta.setAttribute('readonly', '')
+      ta.style.position = 'fixed'
+      ta.style.opacity = '0'
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      document.body.removeChild(ta)
+    }
+    setCopied(true)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(false), 1800)
+  }
+
+  return (
+    <button type="button" className={`copy-email ${className}`} onClick={copy} aria-label={`Copy email address ${email}`}>
+      {copied ? <Check size={12} strokeWidth={1.8} aria-hidden /> : <Copy size={12} strokeWidth={1.8} aria-hidden />}
+      <span role="status" aria-live="polite">{copied ? 'COPIED' : 'COPY'}</span>
+    </button>
   )
 }
 
