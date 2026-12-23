@@ -15,6 +15,9 @@ export type Member = {
   proof: { label: string; detail: string }[]
   tint: 'oxblood' | 'abyss' | 'aubergine' | 'ink'
   featured?: boolean
+  portfolioUrl?: string
+  linkedinUrl?: string
+  socials?: { label: string; href: string }[]
 }
 
 export const FILTERS = [

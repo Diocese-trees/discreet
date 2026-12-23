@@ -35,7 +35,9 @@
 | 19 | `dc35529` | Major | **P1** | Deploy official marks + dark-mode glitch | Wired `discreet-mark-light.jpg` and `discreet-mark-dark.jpg` into `Logo.tsx`, removed duplicate clipped wordmark, added subtle Water dark-mode glitch animation. | `src/components/Logo.tsx`, `src/index.css`, `docs/CHANGE_TRACKER.md` | — |
 | 20 | *(next)* | Major | **P0** | Archival Paper / Obsidian surfaces + IBM Plex split | Switched Light Mode to `#F4F1EA` archival paper (`IBM Plex Serif`), Dark Mode to `#09090B` obsidian (`IBM Plex Sans`), installed `@fontsource/ibm-plex-serif` & `ibm-plex-sans`. | `src/index.css`, `src/main.tsx`, `package.json`, `package-lock.json` | — |
 | 21 | *(next)* | Fine-tune | **P1** | Collapse mobile header to 58px & show polarity toggle | Hid wrapped `.nav-cta-bar` on mobile so header stays one crisp `58px` row; kept `.pol-toggle` permanently visible on mobile. | `src/index.css` | — |
-| 22 | *(next)* | Fine-tune | **P1** | Scope glitch to chrome & add `MotionConfig` | Scoped `yin-glitch` strictly to decorative chrome (never body text); wrapped app in `<MotionConfig reducedMotion="user">`. | `src/index.css`, `src/App.tsx`, `docs/CHANGE_TRACKER.md` | — |
+| 22 | `5c98fc4` | Fine-tune | **P1** | Scope glitch to chrome & add `MotionConfig` | Scoped `yin-glitch` strictly to decorative chrome (never body text); wrapped app in `<MotionConfig reducedMotion="user">`. | `src/index.css`, `src/App.tsx`, `docs/CHANGE_TRACKER.md` | — |
+| 23 | *(next)* | Major | **P2** | Add theme-agnostic Content & Intake schema | Created Postgres SQL schema (`content_items`, `intake_submissions`, `roadmap_dossiers`) and matching Zod validators in `src/lib/schema.ts`. | `docs/CHANGE_TRACKER.md` | **Added:** `docs/CONTENT_SCHEMA.sql`, `src/lib/schema.ts` |
+| 24 | *(next)* | Fine-tune | **P2** | Add portfolio & social link fields to `Member` | Extended `Member` type with optional `portfolioUrl`, `linkedinUrl`, and `socials` for verified outbound links. | `src/data/team.ts` | — |
 
 ---
 
