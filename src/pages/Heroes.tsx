@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { PageHead, ArrowLink, Reveal, SmartImg } from '../components/UI'
 import { asset } from '../lib/asset'
-import { foundations, genZ, millennials, genX, legacyMentions, type Seat } from '../data/heroes'
+import { foundations, genZ, millennials, genX, domainDirectory, legacyMentions, type Seat } from '../data/heroes'
 
 /* The hall. Twenty seats: fifteen held by the highest pedigree Pakistan
    has produced across code, design, business, music, art, literature and
@@ -82,6 +82,9 @@ export default function Heroes() {
           <GenRow label="GEN Z / 05 SEATS" sub="B. 1997 ONWARD" seats={genZ} />
           <GenRow label="MILLENNIALS / 05 SEATS" sub="B. 1981 to 1996" seats={millennials} />
           <GenRow label="GEN X / 05 SEATS" sub="B. 1965 to 1980" seats={genX} />
+          {domainDirectory.map((g) => (
+            <GenRow key={g.code} label={`${g.code} · ${g.domain} / ${String(g.members.length).padStart(2, '0')}`} sub="DOMAIN DIRECTORY" seats={g.members} />
+          ))}
           <GenRow label="LEGACY MENTIONS / 10" sub="PHILOSOPHY, SCIENCE & STRATEGY" seats={legacyMentions} />
         </div>
       </section>

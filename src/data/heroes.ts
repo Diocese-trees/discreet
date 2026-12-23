@@ -58,6 +58,68 @@ export const legacyMentions: Seat[] = [
   { n: 'L10', tag: 'STRATEGY', name: 'SUN TZU', plate: 'ST', feat: 'Winning before the battle starts through clarity, timing, and restraint.' },
 ]
 
+export type DomainGroup = {
+  code: string
+  domain: string
+  members: Seat[]
+}
+
+export const domainDirectory: DomainGroup[] = [
+  {
+    code: 'D-01',
+    domain: 'MUSIC',
+    members: [
+      { n: 'M1', tag: 'MUSIC', name: 'NOOR JEHAN', plate: 'NJ', feat: 'Legendary playback singer and actress honored as Malika-e-Tarannum.' },
+      { n: 'M2', tag: 'MUSIC', name: 'ABIDA PARVEEN', plate: 'AP', feat: 'Revered Sufi vocalist carrying Shah Latif, Bulleh Shah, and Sachal Sarmast worldwide.' },
+      { n: 'M3', tag: 'MUSIC', name: 'MAI DHAI', plate: 'MD', feat: 'Desert folk vocalist from Tharparkar bringing Sindhi traditions to global stages.' },
+      { n: 'M4', tag: 'MUSIC', name: 'SHEHZAD ROY', plate: 'SR', feat: 'Musician and humanitarian reforming public schools through Zindagi Trust.' },
+      { n: 'M5', tag: 'MUSIC', name: 'HADIQA KIANI', plate: 'HK', feat: 'Pop and Sufi fusion pioneer leading large-scale disaster relief campaigns.' },
+      { n: 'M6', tag: 'MUSIC', name: 'ALI GUL PIR', plate: 'AG', feat: 'Satirist and rapper turning sharp everyday observation into cultural commentary.' },
+    ],
+  },
+  {
+    code: 'D-02',
+    domain: 'ART & IMAGERY',
+    members: [
+      { n: 'A1', tag: 'ART', name: 'SADEQUAIN', plate: 'SQ', feat: 'Master calligrapher and muralist whose monumental works define modern Pakistani art.' },
+      { n: 'A2', tag: 'ART', name: 'BABAR MANGI', plate: 'BM', feat: 'Independent Sindhi hip-hop artist and visual storyteller fusing language and imagery.' },
+      { n: 'A3', tag: 'ART', name: 'GULABO', plate: 'GB', feat: 'Pending exact Wikipedia/Wikimedia verification before locking final portrait.' },
+    ],
+  },
+  {
+    code: 'D-03',
+    domain: 'LITERATURE',
+    members: [
+      { n: 'LT1', tag: 'LITERATURE', name: 'SAADAT HASAN MANTO', plate: 'SM', feat: 'Unflinching short-story writer who exposed human truth without sentimentality.' },
+      { n: 'LT2', tag: 'LITERATURE', name: 'MIR TAQI MIR', plate: 'MM', feat: 'Eighteenth-century master of Urdu ghazal known for emotional precision.' },
+      { n: 'LT3', tag: 'LITERATURE', name: 'ASADULLAH KHAN GHALIB', plate: 'MG', feat: 'Defining Urdu and Persian poet whose wit and philosophy remain unmatched.' },
+      { n: 'LT4', tag: 'LITERATURE', name: 'HAFIZ JALANDHARI', plate: 'HJ', feat: 'Poet celebrated for classical lyricism and writing the lyrics of Qaumi Taranah.' },
+      { n: 'LT5', tag: 'LITERATURE', name: 'SHAH ABDUL LATIF BHITTAI', plate: 'SL', feat: 'Sindhi Sufi mystic and poet whose verses live in the Shah Jo Risalo.' },
+      { n: 'LT6', tag: 'LITERATURE', name: 'BULLEH SHAH', plate: 'BS', feat: 'Punjabi Sufi poet challenging rigid authority through timeless kafis.' },
+      { n: 'LT7', tag: 'LITERATURE', name: 'SACHAL SARMAST', plate: 'SS', feat: 'Eighteenth-century mystic poet writing in seven languages on unity and love.' },
+    ],
+  },
+  {
+    code: 'D-04',
+    domain: 'SOCIAL CHANGE & CIVIC LEADERSHIP',
+    members: [
+      { n: 'C1', tag: 'SOCIAL ENT.', name: 'IQBAL MASIH', plate: 'IM', feat: 'Child laborer turned anti-slavery activist who sparked global youth advocacy.' },
+      { n: 'C2', tag: 'CHANGE', name: 'KHAN ABDUL GHAFFAR KHAN', plate: 'BK', feat: 'Founder of the nonviolent Khudai Khidmatgar movement and champion of education.' },
+      { n: 'C3', tag: 'CHANGE', name: 'SALMAN TASEER', plate: 'ST', feat: 'Former Governor of Punjab remembered for fearless advocacy for minority rights.' },
+      { n: 'C4', tag: 'LEADERSHIP', name: 'S.P. SINGHA', plate: 'SP', feat: 'Speaker of the Punjab Assembly whose decisive casting vote shaped history in 1947.' },
+      { n: 'C5', tag: 'RESILIENCE', name: 'MOIN KHAN', plate: 'MK', feat: 'Solo cross-continental motorcyclist and storyteller showcasing Pakistan worldwide.' },
+    ],
+  },
+  {
+    code: 'D-05',
+    domain: 'TECH & SCIENCE',
+    members: [
+      { n: 'TS1', tag: 'ASTROPHYSICS', name: 'NERGIS MAVALVALA', plate: 'NM', feat: 'MIT astrophysicist who helped achieve the first direct detection of gravitational waves.' },
+      { n: 'TS2', tag: 'PHYSICS', name: 'DR. ABDUS SALAM', photo: asset('/plates/hero-abdus-salam.jpg'), alt: 'Dr. Abdus Salam, theoretical physicist', feat: 'First Pakistani Nobel laureate in science; unified two fundamental forces of nature.' },
+    ],
+  },
+]
+
 export const millennials: Seat[] = [
   { n: '06', tag: 'DESIGN', name: 'SANKI KING', photo: asset('/plates/hero-sanki-king.jpg'), alt: 'Sanki King, graffiti artist', feat: 'Karachi’s graffiti pioneer; calligraffiti that took Pakistani street art global.' },
   { n: '07', tag: 'LITERATURE', name: 'SHAH ABDUL LATIF BHITTAI', plate: 'SL', feat: 'Sindhi Sufi mystic and poet; author of the timeless Shah Jo Risalo.' },
