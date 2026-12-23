@@ -14,6 +14,7 @@ const MasterGray = lazy(() => import('./pages/MasterGray'))
 const MasterYin = lazy(() => import('./pages/MasterYin'))
 const MasterYang = lazy(() => import('./pages/MasterYang'))
 const Mentors = lazy(() => import('./pages/Mentors'))
+const MentorsUncommitted = lazy(() => import('./pages/MentorsUncommitted'))
 const Partners = lazy(() => import('./pages/Partners'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Roadmap = lazy(() => import('./pages/Roadmap'))
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/master-of-yin" element={<MasterYin />} />
           <Route path="/master-of-yang" element={<MasterYang />} />
           <Route path="/mentors" element={<Mentors />} />
+          <Route path="/mentors/uncommitted" element={<MentorsUncommitted />} />
           <Route path="/partners-brands" element={<Partners />} />
           <Route path="/projects-impact" element={<Projects />} />
           <Route path="/roadmap" element={<Roadmap />} />

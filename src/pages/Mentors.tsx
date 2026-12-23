@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine } from '../components/UI'
 import { mentorsRoster, vacatedSeats } from '../data/mentors'
 import { ExternalLink } from 'lucide-react'
@@ -70,9 +71,9 @@ export default function Mentors() {
         <div className="wrap">
           <SectionHead
             index="01"
-            label="THE EIGHT"
+            label="THE COUNCIL"
             title="THE TABLE."
-            aside="Eight practitioners. One operating standard."
+            aside="Practitioners who lend an honest line."
           />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -133,8 +134,9 @@ export default function Mentors() {
                 <span className="mono-label faint">UPDATED: 2026-12-23</span>
               </div>
               <div className="flex flex-wrap gap-4" style={{ marginTop: 4 }}>
-                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/HEROES_BREAKDOWN.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">HEROES_BREAKDOWN.MD</a>
-                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">OMISSIONS_POLICY.MD</a>
+                <Link to="/mentors/uncommitted" className="mono-label hover-line">[ UNCOMMITTED SEATS (?) ]</Link>
+                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/HEROES_BREAKDOWN.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">[ HEROES_BREAKDOWN.MD ]</a>
+                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">[ OMISSIONS_POLICY.MD ]</a>
               </div>
             </div>
           </div>
