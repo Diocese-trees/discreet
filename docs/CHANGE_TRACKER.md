@@ -1,0 +1,40 @@
+# D I S C R E E T · Change Tracker System
+
+> **Rule:** Every change (micro edit, fine tune, or major edit) is logged here with a clear description, file(s) changed, file(s) added, a one-line summary, and a priority (`P0` critical, `P1` high, `P2` medium, `P3` low). Applies equally to one-line requests and detailed briefs.
+
+## Priority Legend
+- **P0 — Critical:** Build blockers, broken flows, severe hygiene/security issues.
+- **P1 — High:** Core UI/UX glitches, data integrity errors, key architecture changes.
+- **P2 — Medium:** Visual polish, documentation, brand alignment, supporting tools.
+- **P3 — Low:** Minor copy tweaks, formatting, housekeeping.
+
+---
+
+## Completed Changes Log
+
+| # | Commit | Type | Priority | One-Line Change | Description | File(s) Changed | File(s) Added / Deleted |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 01 | `ed09d47` | Major | **P0** | Regenerate clean `package-lock.json` | Replaced 166 `registry.npmmirror.com` URLs with official `registry.npmjs.org` so `npm ci` and Vercel builds pass. | `package-lock.json` | — |
+| 02 | `ed09d47` | Micro | **P0** | Remove all em-dashes | Replaced remaining `—` characters in meta titles with `·` so repo has `0` em-dashes. | `index.html` | — |
+| 03 | `ed09d47` | Fine-tune | **P1** | Fix invisible `START THE ENGINE` CTA | Set `borderColor: 'var(--bg)'` and `color: 'var(--bg)'` on inverted portal card button so it is legible in all polarities. | `src/pages/Home.tsx` | — |
+| 04 | `ed09d47` | Micro | **P1** | Fix portal index number, separator, and `?` | Changed Roadmap portal label `11` to `12`, added eyebrow `·` separator, fixed missing `?` in hero question. | `src/pages/Home.tsx` | — |
+| 05 | `ed09d47` | Major | **P1** | Archive legacy 26-member roster | Copied full legacy team data into `archive/` before restructuring the Dream Team roster. | — | **Added:** `archive/team-26-members-legacy.ts` |
+| 06 | `ed09d47` | Fine-tune | **P2** | Update credits, location, socials, legal links | Credited Afshan Sohrab & Noorie for logo, updated Karachi/online Pakistan copy, removed dead social badges, linked dormant legal docs, fixed dossier capitalization & copy redundancy. | `src/components/Layout.tsx`, `src/data/site.ts`, `src/pages/MasterGray.tsx` | — |
+| 07 | `ed09d47` | Major | **P2** | Add Vercel rewrite, strategy & dormant legal docs | Added SPA rewrite config, content strategy/pillars/matrix, future backend roadmap, and dormant Privacy/Terms/Governance placeholders. | `src/lib/meta.ts` | **Added:** `vercel.json`, `docs/CONTENT_STRATEGY.md`, `docs/CONTENT_PILLARS.md`, `docs/CONTENT_MATRIX.md`, `docs/FUTURE_ROADMAP.md`, `docs/GOVERNANCE.md`, `docs/PRIVACY_POLICY.md`, `docs/TERMS_AND_CONDITIONS.md` |
+| 08 | `a4777d9` | Fine-tune | **P1** | Make sticky header solid opaque | Changed `.nav` background to `var(--bg)` so scrolled content never bleeds behind header. | `src/index.css` | — |
+| 09 | `a4777d9` | Fine-tune | **P1** | Fix Ikigai Venn label collisions | Expanded SVG `viewBox` to `360×360` and moved all four outer labels clear of circle strokes. | `src/pages/MasterYang.tsx` | — |
+| 10 | `a4777d9` | Fine-tune | **P1** | Deduplicate Arfa Karim & add Legacy Mentions | Replaced duplicate `genZ` Arfa Karim seat with `TENTATIVE` reserved seat and added `legacyMentions` data. | `src/data/heroes.ts` | — |
+| 11 | `e090f03` | Major | **P1** | Render Legacy Mentions on `/heroes` | Added `LEGACY MENTIONS / 05` row (`Siddhartha`, `Marcus Aurelius`, `Socrates`, `Diogenes`, `Albert Camus`). | `src/pages/Heroes.tsx` | — |
+| 12 | `a6cac0b` | Major | **P2** | Remove SEO & add supporting tools | Removed `robots.txt`, `sitemap.xml`, OG/canonical tags; set `noindex,nofollow` until custom domain; installed `zod` & `prettier`, added `typecheck` & `format` scripts. | `index.html`, `package.json`, `package-lock.json`, `src/lib/meta.ts` | **Deleted:** `public/robots.txt`, `public/sitemap.xml` |
+| 13 | `de2ab48` | Fine-tune | **P2** | Declutter footer & sharpen serif typography | Increased footer padding/gaps, switched footer links & credits to anti-aliased `Cormorant Garamond`, bumped `.footer-base` legibility. | `src/index.css` | — |
+| 14 | `b8ff5e3` | Fine-tune | **P3** | Sync `README.md` with repo changes | Documented new scripts, `docs/`, `archive/`, Vercel prep, SEO status, and credits. | `README.md` | — |
+| 15 | `6f6a8e8` | Major | **P2** | Add Brand Kit, Personality, Roadmap & 3D Sitemap | Created foundational `.md` docs reflecting Bebas Neue, IBM Plex Serif/Sans, Fire/Water polarity, and library-directory structure. | — | **Added:** `docs/BRAND_KIT.md`, `docs/BRAND_PERSONALITY.md`, `docs/SITE_ROADMAP.md`, `docs/SITEMAP_3D.md` |
+| 16 | `405f698` | Major | **P2** | Upgrade Brand Kit & Personality to v2.0 | Rebuilt both docs modeled on the Advegen v2.0 deck/guide architecture, tailored strictly to D I S C R E E T. | `docs/BRAND_KIT.md`, `docs/BRAND_PERSONALITY.md` | — |
+| 17 | `d3d23c5` | Major | **P1** | Generate 15-page Multi-Screen Audit PDF | Captured 48 live uncropped screenshots (Desktop + Mobile, Light + Dark) with real DOM telemetry and unbiased findings. | — | **Added:** `docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf` |
+
+---
+
+## Template for New Entries
+```markdown
+| 18 | `<sha>` | Micro / Fine-tune / Major | **P0/P1/P2/P3** | One-line summary | Clear description of what changed and why. | `path/to/changed` | **Added/Deleted:** `path/to/file` |
+```
