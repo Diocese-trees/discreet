@@ -136,6 +136,23 @@ npm run build:offline  # single-file IIFE build -> dist-offline/ (opens from fil
 
 ---
 
+## Versioning & Timestamp
+
+- **Version:** `v2.0.0-rc1`
+- **Snapshot Timestamp:** `2026-12-23T22:15:00+05:00` (PKT)
+- **Live Vercel:** [growth-discreet.vercel.app](https://growth-discreet.vercel.app)
+- **GitHub Source:** [Diocese-trees/discreet](https://github.com/Diocese-trees/discreet)
+
+## Known Limitations & Implementation Notes
+
+- **Static SPA (no live backend yet):** Roadmap Engine dossiers persist only in browser `localStorage` and partnership/contact links use `mailto:`. *Implementation note:* Ready for Vercel Serverless Functions using the pre-built SQL schema (`docs/CONTENT_SCHEMA.sql`) and Zod validators (`src/lib/schema.ts`) once Postgres (Supabase/Neon) and Resend environment variables are configured.
+- **Portraits pending for expanded Heroes:** Foundations (`F1`–`F3`), Domain Directory entries, and Legacy Mentions (`L1`–`L10`) currently use clean monogram plates to avoid broken images. *Implementation note:* Drop approved images into `public/plates/` or run `node scripts/sync-heroes-wiki.mjs` to populate verified Wikipedia thumbnails.
+- **SEO intentionally paused:** `robots.txt`, `sitemap.xml`, and OG/canonical tags are disabled (`noindex,nofollow`) until a custom domain is attached.
+- **Dormant legal documents:** `GOVERNANCE.md`, `PRIVACY_POLICY.md`, and `TERMS_AND_CONDITIONS.md` are linked in the footer as drafts pending final review.
+- **Audio UX pending:** Vintage Light Mode sound cues are queued until final audio assets and mute controls are supplied.
+
+---
+
 ## Screenshots (Light & Dark Polarity)
 
 | Home (Light / Yang) | Home (Dark / Yin) |
