@@ -257,6 +257,48 @@ html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--color { display: none;
 html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; }
 
 /* ---------- dual-mode minimalist shape language ---------- */
+/* Hero balloon-top 2-line intro tooltip */
+.hero-balloon-host { position: relative; }
+.hero-balloon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  padding: 10px 12px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+  color: var(--fg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.hero-balloon p {
+  margin: 4px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hero-balloon-label {
+  font-family: "Special Elite", monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.hero-balloon-host:hover .hero-balloon,
+.hero-balloon-host:focus-visible .hero-balloon,
+.hero-balloon-host:focus-within .hero-balloon {
+  opacity: 1;
+  transform: translateY(0);
+}
+html[data-mode="yin"] .hero-balloon { background: #121215; border-radius: 0; font-family: "IBM Plex Sans", sans-serif; }
+html[data-mode="yang"] .hero-balloon { background: #f4f1ea; border-radius: 0; font-family: "IBM Plex Serif", Georgia, serif; }
+
 /* Light Mode (Vintage Paper): hand-drawn, organic minimalist ink edges */
 html[data-mode="yang"] .btn,
 html[data-mode="yang"] .chip,

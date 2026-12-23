@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import { PageHead, ArrowLink, Reveal, SmartImg } from '../components/UI'
 import { asset } from '../lib/asset'
 import { foundations, genZ, millennials, genX, domainDirectory, legacyMentions, type Seat } from '../data/heroes'
@@ -9,7 +10,11 @@ import { foundations, genZ, millennials, genX, domainDirectory, legacyMentions, 
    startup, four still open, one in the center reserved for the reader. */
 function HallCard({ s }: { s: Seat }) {
   return (
-    <article className="hall-card">
+    <article className="hall-card hero-balloon-host" tabIndex={0}>
+      <div className="hero-balloon" role="tooltip">
+        <span className="hero-balloon-label">{s.tag}</span>
+        <p>{s.feat}</p>
+      </div>
       {s.photo ? (
         <div className="hall-photo">
           <SmartImg src={s.photo} alt={s.alt ?? s.name} sizes="(min-width: 1024px) 260px, 45vw" />
@@ -47,6 +52,7 @@ function GenRow({ label, sub, seats }: { label: string; sub: string; seats: Seat
 }
 
 export default function Heroes() {
+  const [expanded, setExpanded] = useState(true)
   return (
     <>
       <PageHead
@@ -82,7 +88,22 @@ export default function Heroes() {
           <GenRow label="GEN Z / 05 SEATS" sub="B. 1997 ONWARD" seats={genZ} />
           <GenRow label="MILLENNIALS / 05 SEATS" sub="B. 1981 to 1996" seats={millennials} />
           <GenRow label="GEN X / 05 SEATS" sub="B. 1965 to 1980" seats={genX} />
-          {domainDirectory.map((g) => (
+          <div className="flex flex-wrap items-center justify-between gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 14 }}>
+            <div>
+              <span className="mono-label">DOMAIN DIRECTORY / {domainDirectory.length} GROUPS</span>
+              <span className="mono-label faint" style={{ display: 'block', marginTop: 4 }}>SCROLL TO EXPLORE · HOVER OR FOCUS FOR 2-LINE BALLOON TIP</span>
+            </div>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+            >
+              {expanded ? 'COLLAPSE ROSTER' : 'EXPAND FULL ROSTER'}
+              {expanded ? <ChevronUp size={14} strokeWidth={1.6} /> : <ChevronDown size={14} strokeWidth={1.6} />}
+            </button>
+          </div>
+          {expanded && domainDirectory.map((g) => (
             <GenRow key={g.code} label={`${g.code} · ${g.domain} / ${String(g.members.length).padStart(2, '0')}`} sub="DOMAIN DIRECTORY" seats={g.members} />
           ))}
           <GenRow label="LEGACY MENTIONS / 10" sub="PHILOSOPHY, SCIENCE & STRATEGY" seats={legacyMentions} />
