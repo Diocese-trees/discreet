@@ -256,6 +256,41 @@ html[data-mode="yin"] .logo:not(.logo--paper) { background: #000; }
 html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--color { display: none; }
 html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; }
 
+/* ---------- dual-mode minimalist shape language ---------- */
+/* Light Mode (Vintage Paper): hand-drawn, organic minimalist ink edges */
+html[data-mode="yang"] .btn,
+html[data-mode="yang"] .chip,
+html[data-mode="yang"] .soc-btn,
+html[data-mode="yang"] .hall-card {
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border-color: rgba(17, 17, 17, 0.42);
+  box-shadow: none;
+}
+html[data-mode="yang"] .rule {
+  border-top: 1px dashed rgba(17, 17, 17, 0.28);
+  background: none;
+}
+
+/* Dark Mode (Modern UI): crisp geometric precision, zero clutter */
+html[data-mode="yin"] .btn,
+html[data-mode="yin"] .chip,
+html[data-mode="yin"] .soc-btn,
+html[data-mode="yin"] .hall-card {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* Smooth dual-mode transitions & guaranteed motion readiness */
+body,
+.shell,
+.section,
+.nav,
+.footer,
+.btn,
+.hall-card {
+  transition: background-color 0.35s var(--ease-polarity), color 0.35s var(--ease-polarity), border-color 0.35s var(--ease-polarity);
+}
+
 /* Subtle dark-mode (Water) glitch accent */
 @keyframes yin-glitch {
   0%, 96%, 100% { filter: none; }
