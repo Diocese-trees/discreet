@@ -2,7 +2,7 @@
    share cards so no page inherits the homepage by accident. */
 export type PageMeta = { title: string; description: string; slug: string }
 
-export const SITE_URL = 'https://diocese-trees.github.io/discreet'
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://diocese-trees.github.io/discreet'
 
 /* GitHub Pages and file:// builds run on HashRouter, so their canonical
    URLs must carry the hash or they point at a 404. */
@@ -78,17 +78,13 @@ export const PAGE_META: Record<string, PageMeta> = {
 
 export function applyMeta(pathname: string) {
   const meta = PAGE_META[pathname] ?? {
-    slug: 'home',
+    slug: '404',
     title: 'Wrong door · D I S C R E E T',
     description: 'There is no page at this address. The index is the full map.',
   }
   const url = routeUrl(pathname)
   const image = `${SITE_URL}/og/${meta.slug}.png`
   document.title = meta.title
-  const set = (selector: string, attr: string, value: string) => {
-    const el = document.querySelector(selector)
-    if (el) el.setAttribute(attr, value)
-  }
   const ensure = (sel: string, create: () => HTMLElement) => {
     let el = document.querySelector(sel)
     if (!el) { el = create(); document.head.appendChild(el) }
@@ -108,5 +104,4 @@ export function applyMeta(pathname: string) {
   prop('og:image').setAttribute('content', image)
   const canonical = ensure('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })) as HTMLLinkElement
   canonical.setAttribute('href', url)
-  void set
 }

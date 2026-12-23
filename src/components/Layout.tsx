@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, X, Menu, ArrowUp, Search, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
-import { pages, contactEmail, socials } from '../data/site'
+import { pages, contactEmail, socials, legalDocs } from '../data/site'
 import { applyMeta, PAGE_META } from '../lib/meta'
 import { EASE, CopyEmail } from './UI'
 import { Logo } from './Logo'
@@ -222,13 +222,13 @@ function Footer() {
             </Link>
             <div className="ink dim" style={{ fontSize: '.78rem', marginTop: 14 }}>from learner, by learners</div>
             <p className="em-serif" style={{ fontSize: 'clamp(1.15rem, 1.6vw, 1.45rem)', lineHeight: 1.35, marginTop: 14, maxWidth: 360 }}>
-              Why keep seeking career advice when you already have a direction.
+              Why keep seeking career advice when you already have a direction?
             </p>
             <div className="flex items-center flex-wrap" style={{ marginTop: 16 }}>
               <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.82rem', display: 'inline-block' }}>{contactEmail}</a>
               <CopyEmail email={contactEmail} />
             </div>
-            <div className="mono-label faint" style={{ marginTop: 8 }}>KARACHI · SINDH · PK · LIVE ONLINE CHAPTERS</div>
+            <div className="mono-label faint" style={{ marginTop: 8 }}>LOCAL IN KARACHI · ONLINE ACROSS PAKISTAN</div>
           </div>
 
           <div>
@@ -306,14 +306,20 @@ function Footer() {
         <div className="footer-credit">
           <span className="signature footer-signature" aria-label="Afshan Sohrab signature">Afshan</span>
           <p className="footer-credit-text">
-            Visual identity &amp; brand architecture by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab</strong>, Creative Director.
+            Design by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab</strong> · Logo by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab &amp; Noorie</strong>.
           </p>
         </div>
 
         <div className="footer-base">
           <span>© 2026 D I S C R E E T · FROM LEARNER, BY LEARNERS</span>
-          <span>UNLEARN. ADD LESS. SUBTRACT MORE.</span>
-          <span>EST. 2026 · KARACHI · PK</span>
+          <span className="flex flex-wrap gap-x-4 gap-y-1">
+            {legalDocs.map((d) => (
+              <a key={d.label} href={d.href} target="_blank" rel="noreferrer" className="hover-line" title={`${d.label} (dormant draft)`}>
+                {d.label}
+              </a>
+            ))}
+          </span>
+          <span>KARACHI · ONLINE PAKISTAN</span>
         </div>
       </div>
     </footer>

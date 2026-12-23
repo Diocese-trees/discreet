@@ -60,7 +60,7 @@ export default function MasterGray() {
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)', maxWidth: 540 }}>
             <p className="em-serif" style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.95rem)', lineHeight: 1.4, margin: 0 }}>
-              Half ink, half paper. The seat that decides which force a moment actually needs, then signs its name to the choice.
+              Half ink, half paper. The seat that decides which force a moment actually needs, then signs its name to the choice. D I S C R E E T does not compete, but Master of Gray competes directly with anyone operating on false flags, hollow promises or deceptive disclaimers.
             </p>
 
             <blockquote style={{ margin: 'clamp(26px, 3.4vw, 44px) 0 0', paddingLeft: 18, borderLeft: '2px solid #000' }}>

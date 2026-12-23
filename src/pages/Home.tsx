@@ -25,7 +25,7 @@ export default function Home() {
       <section className="hero" ref={heroRef}>
         <div className="wrap" style={{ width: '100%' }}>
           <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
-            <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">KARACHI / NATIONWIDE ONLINE</span></span>
+            <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">· KARACHI / ONLINE PAKISTAN</span></span>
             <span className="mono-label faint hidden sm:block">FILE 01 / 12</span>
           </div>
 
@@ -49,7 +49,7 @@ export default function Home() {
                   from learner, by learners
                 </div>
                 <p className="em-serif" style={{ fontSize: 'clamp(1.2rem, 1.8vw, 1.6rem)', lineHeight: 1.35, marginTop: 12, color: 'var(--muted)' }}>
-                  Why keep seeking career advice when you already have a direction.
+                  Why keep seeking career advice when you already have a direction?
                 </p>
                 <p className="lede" style={{ marginTop: 20, maxWidth: 500 }}>
                   A practical, zero-fluff initiative across <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>schools, colleges, online spaces and ongoing projects</strong>.
@@ -233,7 +233,7 @@ export default function Home() {
               <div>
                 <div className="flex items-center justify-between" style={{ opacity: .6 }}>
                   <span className="mono-label">C / THE ENGINE</span>
-                  <span className="mono-label">11</span>
+                  <span className="mono-label">12</span>
                 </div>
                 <div className="display" style={{ fontSize: 'clamp(2.4rem, 3.6vw, 3.6rem)', marginTop: 16, lineHeight: .9 }}>
                   GET YOUR<br />ROADMAP
@@ -242,7 +242,7 @@ export default function Home() {
                   Four questions. One polarity calibration. A 30-60-90 day dossier you can print and pin above the desk.
                 </p>
               </div>
-              <Link to="/roadmap" className="btn" style={{ borderColor: 'currentColor' }}>
+              <Link to="/roadmap" className="btn" style={{ borderColor: 'var(--bg)', color: 'var(--bg)' }}>
                 START THE ENGINE <ArrowRight size={15} strokeWidth={1.6} className="arrow-ne" />
               </Link>
             </div>

@@ -163,10 +163,10 @@ export const modules = [
 /* ---------------- roadmap engine ---------------- */
 
 export const roadmapArenas = [
-  { key: 'school', title: 'School Student', desc: 'Pre-university. Direction, speaking, myth-breaking.', venue: 'a school library or a quiet park bench after class' },
-  { key: 'college', title: 'College / University', desc: 'Campus years. Portfolio, linkage, peer cohorts.', venue: 'your campus library, a public park circle or a live online room' },
-  { key: 'online', title: 'Online Community / Creator', desc: 'Remote. Brand architecture, digital cohorts.', venue: 'a live online room, one screen, one hour, one artifact' },
-  { key: 'project', title: 'Ongoing Project Builder', desc: 'Already building. Execution, proof, leverage.', venue: 'your project room, a library table or a park sprint' },
+  { key: 'school', title: 'School Student', desc: 'Pre-university. Direction, speaking, myth-breaking.', venue: 'A school library or a quiet park bench after class' },
+  { key: 'college', title: 'College / University', desc: 'Campus years. Portfolio, linkage, peer cohorts.', venue: 'Your campus library, a public park circle or a live online room' },
+  { key: 'online', title: 'Online Community / Creator', desc: 'Remote across Pakistan. Brand architecture, digital cohorts.', venue: 'A live online room, one screen, one hour, one artifact' },
+  { key: 'project', title: 'Ongoing Project Builder', desc: 'Already building. Execution, proof, leverage.', venue: 'Your project room, a library table or a park sprint' },
 ]
 
 export const unlearnMyths = [
@@ -239,19 +239,20 @@ export const polarityProfiles = {
     plan: {
       d30: ['Write the one decision you have been avoiding, and date it.', 'Map your ecosystem: three rooms, three people, three asks.', 'Publish a short strategic note on your actual thesis.'],
       d60: ['Run a 30-day stage-gate on one idea with a named owner: you.', 'Build and ship a proof artifact, imperfect and public.', 'Secure one external review of the plan.'],
-      d90: ['Deliver a workshop or teardown from your strategy work.', 'Rewrite your profile around decisions, not descriptions.', 'Commit to one long-horizon project with a 12-month horizon.'],
+      d90: ['Deliver a workshop or teardown from your strategy work.', 'Rewrite your profile around decisions, not descriptions.', 'Commit to one 12-month project and defend the cadence.'],
     },
   },
 }
 
 export const contactEmail = 'growth.discreet@gmail.com'
-export const attribution = 'Designed by Afshan Sohrab'
-/* Connect channels. Fill href to activate a channel; empty hrefs render
-   as pending buttons instead of dead links. */
+export const attribution = 'Designed by Afshan Sohrab · Logo by Afshan Sohrab & Noorie'
+export const legalDocs = [
+  { label: 'Privacy Policy', href: 'https://github.com/Diocese-trees/discreet/blob/main/docs/PRIVACY_POLICY.md', status: 'DORMANT' },
+  { label: 'Terms & Conditions', href: 'https://github.com/Diocese-trees/discreet/blob/main/docs/TERMS_AND_CONDITIONS.md', status: 'DORMANT' },
+  { label: 'Governance', href: 'https://github.com/Diocese-trees/discreet/blob/main/docs/GOVERNANCE.md', status: 'DORMANT' },
+]
+/* Connect channels. Only live, verified links render to avoid dead buttons. */
 export const socials: { key: 'instagram' | 'linkedin' | 'youtube' | 'github' | 'email'; label: string; href: string }[] = [
-  { key: 'instagram', label: 'Instagram', href: '' },
-  { key: 'linkedin', label: 'LinkedIn', href: '' },
-  { key: 'youtube', label: 'YouTube', href: '' },
   { key: 'github', label: 'GitHub', href: 'https://github.com/Diocese-trees/discreet' },
   { key: 'email', label: 'Email', href: `mailto:${contactEmail}` },
 ]
