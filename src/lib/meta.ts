@@ -82,26 +82,5 @@ export function applyMeta(pathname: string) {
     title: 'Wrong door · D I S C R E E T',
     description: 'There is no page at this address. The index is the full map.',
   }
-  const url = routeUrl(pathname)
-  const image = `${SITE_URL}/og/${meta.slug}.png`
   document.title = meta.title
-  const ensure = (sel: string, create: () => HTMLElement) => {
-    let el = document.querySelector(sel)
-    if (!el) { el = create(); document.head.appendChild(el) }
-    return el
-  }
-  const named = (name: string) => ensure(`meta[name="${name}"]`, () => Object.assign(document.createElement('meta'), { name }))
-  ;['description'].forEach((n) => named(n).setAttribute('content', meta.description))
-  named('twitter:card').setAttribute('content', 'summary_large_image')
-  named('twitter:title').setAttribute('content', meta.title)
-  named('twitter:description').setAttribute('content', meta.description)
-  named('twitter:image').setAttribute('content', image)
-  const prop = (p: string) => ensure(`meta[property="${p}"]`, () => Object.assign(document.createElement('meta'), { property: p }))
-  prop('og:type').setAttribute('content', 'website')
-  prop('og:title').setAttribute('content', meta.title)
-  prop('og:description').setAttribute('content', meta.description)
-  prop('og:url').setAttribute('content', url)
-  prop('og:image').setAttribute('content', image)
-  const canonical = ensure('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })) as HTMLLinkElement
-  canonical.setAttribute('href', url)
 }
