@@ -109,15 +109,30 @@ A four-step instrument (arena, unlearn checklist, skills audit, polarity calibra
 ```bash
 npm install
 npm run dev            # local development
+npm run typecheck      # TypeScript check without emit
+npm run format         # Prettier format src/
 npm run build          # server build -> dist/
 npm run preview        # preview the build on :4173
 npm run build:pages    # GitHub Pages build -> dist-pages/ (hash routing, relative base)
 npm run build:offline  # single-file IIFE build -> dist-offline/ (opens from file://)
 ```
 
+## Strategy, Governance & Legal Docs
+
+- `docs/CONTENT_STRATEGY.md` · Voice, tone, dual framing, and credits
+- `docs/CONTENT_PILLARS.md` · Five core content pillars
+- `docs/CONTENT_MATRIX.md` · Page-by-page positive/negative matrix
+- `docs/FUTURE_ROADMAP.md` · Planned backend, leads, and dossier persistence
+- `docs/GOVERNANCE.md` · Dormant (content required)
+- `docs/PRIVACY_POLICY.md` · Dormant (content required)
+- `docs/TERMS_AND_CONDITIONS.md` · Dormant (content required)
+- `archive/team-26-members-legacy.ts` · Archived legacy 26-member roster
+
 ## Deployment
 
-The live site is served from the `gh-pages` branch by GitHub Pages.
+- **GitHub Pages:** Served from the `gh-pages` branch.
+- **Vercel:** Pre-configured with `vercel.json` SPA rewrites. SEO (`robots.txt`, `sitemap.xml`, OG/canonical tags) is intentionally disabled (`noindex,nofollow`) until a custom domain is attached.
+- **Credits:** Design by **Afshan Sohrab** · Logo by **Afshan Sohrab & Noorie**.
 
 ```bash
 npm run build:pages
