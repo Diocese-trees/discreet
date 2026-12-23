@@ -212,114 +212,78 @@ const SOCIAL_ICONS = {
 
 function Footer() {
   const { pathname } = useLocation()
+  const primaryLinks = [
+    ['Main', '/'],
+    ['What is DISCREET', '/why-discreet'],
+    ['When', '/projects-impact'],
+    ['Contact', '/partners-brands'],
+    ['Thank You', '/thank-you'],
+  ]
   return (
-    <footer className="footer no-print">
+    <footer className="footer no-print" style={{ paddingTop: 'clamp(40px, 5vw, 64px)' }}>
       <div className="wrap">
-        <div className="footer-grid">
-          <div>
-            <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-block' }}>
-              <Logo size={120} />
-            </Link>
-            <div className="ink dim" style={{ fontSize: '.78rem', marginTop: 14 }}>from learner, by learners</div>
-            <p className="em-serif" style={{ fontSize: 'clamp(1.15rem, 1.6vw, 1.45rem)', lineHeight: 1.35, marginTop: 14, maxWidth: 360 }}>
-              Why keep seeking career advice when you already have a direction?
-            </p>
-            <div className="flex items-center flex-wrap" style={{ marginTop: 16 }}>
-              <a href={`mailto:${contactEmail}`} className="ink hover-line" style={{ fontSize: '.82rem', display: 'inline-block' }}>{contactEmail}</a>
-              <CopyEmail email={contactEmail} />
-            </div>
-            <div className="mono-label faint" style={{ marginTop: 8 }}>LOCAL IN KARACHI · ONLINE ACROSS PAKISTAN</div>
-          </div>
-
-          <div>
-            <div className="mono-label faint" style={{ marginBottom: 10 }}>THE INDEX</div>
-            <div className="grid grid-cols-2 gap-x-4">
-              {pages.map((p) => (
-                <Link key={p.path} to={p.path} className="footer-link">{p.n}, {p.label}</Link>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="mono-label faint" style={{ marginBottom: 10 }}>THE COUNCIL</div>
-            <div className="grid">
-              <Link to="/master-of-gray" className="footer-link">Master of Gray</Link>
-              <Link to="/master-of-yin" className="footer-link">Master of Yin</Link>
-              <Link to="/master-of-yang" className="footer-link">Master of Yang</Link>
-              <Link to="/mentors" className="footer-link">The Mentors Council</Link>
-              <Link to="/partners-brands" className="footer-link">Partners & ecosystem</Link>
-            </div>
-            <div className="mono-label faint" style={{ marginTop: 18, marginBottom: 8 }}>OPERATING STATUS</div>
-            <div className="flex items-center gap-2 ink" style={{ fontSize: '.72rem' }}>
-              <span className="status-dot" style={{ width: 6, height: 6, background: 'var(--fg)', display: 'inline-block', borderRadius: 99 }} />
-              ALREADY HERE
-            </div>
-          </div>
+        {/* Row 1: Quiet primary navigation */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-6"
+          style={{ borderBottom: '1px solid var(--line)', paddingBottom: 24 }}
+        >
+          <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
+            <Logo size={42} />
+            <span className="display" style={{ fontSize: '1.25rem', letterSpacing: '.06em' }}>D I S C R E E T</span>
+          </Link>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
+            {primaryLinks.map(([label, to]) => (
+              <Link
+                key={to}
+                to={to}
+                className="footer-mini"
+                aria-current={pathname === to ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        <div className="footer-connect">
-          <div className="footer-connect-group">
-            <span className="mono-label faint">EXPLORE</span>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {[
-                ['Home', '/'],
-                ['Mission', '/mission-vision-goal'],
-                ['Heroes', '/heroes'],
-                ['Mentors', '/mentors'],
-                ['Projects', '/projects-impact'],
-                ['Roadmap', '/roadmap'],
-              ].map(([label, to]) => (
-                <Link key={to} to={to} className="footer-mini" aria-current={pathname === to ? 'page' : undefined}>{label}</Link>
-              ))}
-              <a className="footer-mini" href="https://diocese-trees.github.io/discreet-documentation/" target="_blank" rel="noreferrer">Docs ↗</a>
-              <a className="footer-mini" href="https://diocese-trees.github.io/discreet-resources/" target="_blank" rel="noreferrer">Resources ↗</a>
-            </div>
-          </div>
-
-          <div className="footer-connect-group">
-            <span className="mono-label faint">CONNECT</span>
-            <div className="flex flex-wrap gap-2">
-              {socials.map((s) => {
-                const Icon = SOCIAL_ICONS[s.key]
-                return s.href ? (
-                  <a
-                    key={s.key}
-                    href={s.href}
-                    className="soc-btn"
-                    aria-label={s.label}
-                    {...(s.href.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                  >
-                    <Icon size={14} strokeWidth={1.6} />
-                    <span>{s.label}</span>
-                  </a>
-                ) : (
-                  <span key={s.key} className="soc-btn soc-btn--pending" aria-disabled="true" title={`${s.label}: link pending`}>
-                    <Icon size={14} strokeWidth={1.6} />
-                    <span>{s.label}</span>
-                  </span>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-
-        <div className="footer-credit">
-          <span className="signature footer-signature" aria-label="Afshan Sohrab signature">Afshan</span>
-          <p className="footer-credit-text">
-            Design by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab</strong> · Logo by <strong style={{ color: 'var(--fg)', fontWeight: 500 }}>Afshan Sohrab &amp; Noorie</strong>.
-          </p>
-        </div>
-
-        <div className="footer-base">
-          <span>© 2026 D I S C R E E T · FROM LEARNER, BY LEARNERS</span>
-          <span className="flex flex-wrap gap-x-4 gap-y-1">
+        {/* Row 2: Policies & Logo Credits */}
+        <div
+          className="flex flex-wrap items-center justify-between gap-6"
+          style={{ paddingBlock: 24 }}
+        >
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             {legalDocs.map((d) => (
-              <a key={d.label} href={d.href} target="_blank" rel="noreferrer" className="hover-line" title={`${d.label} (dormant draft)`}>
+              <a
+                key={d.label}
+                href={d.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mono-label faint hover-line"
+                title={`${d.label} (dormant draft)`}
+              >
                 {d.label}
               </a>
             ))}
-          </span>
-          <span>KARACHI · ONLINE PAKISTAN</span>
+            <a
+              href="https://github.com/Diocese-trees/discreet/blob/main/docs/HEROES_BREAKDOWN.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mono-label faint hover-line"
+            >
+              Heroes Policy
+            </a>
+            <a
+              href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mono-label faint hover-line"
+            >
+              Omissions Policy
+            </a>
+          </div>
+
+          <p className="footer-credit-text" style={{ margin: 0 }}>
+            With gratitude to <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>Afshan Sohrab</strong> (Master of Yin) &amp; <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>Noorie</strong> for the official marks.
+          </p>
         </div>
       </div>
     </footer>
