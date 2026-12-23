@@ -1,5 +1,6 @@
-import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee } from '../components/UI'
-import { mentors } from '../data/team'
+import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine } from '../components/UI'
+import { mentorsRoster, vacatedSeats } from '../data/mentors'
+import { ExternalLink } from 'lucide-react'
 
 const code = [
   {
@@ -70,28 +71,43 @@ export default function Mentors() {
           <SectionHead
             index="01"
             label="THE EIGHT"
-            title={<>WHO SITS<br />AT THE TABLE.</>}
-            aside="Leadership, diagnostics, brand, AI, enterprise, ecosystem and vision. Eight specialists, one operating standard."
+            title="THE TABLE."
+            aside="Eight practitioners. One operating standard."
           />
 
-          <div className="grid md:grid-cols-2" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-            {mentors.map((m, i) => (
-              <Reveal key={m.slug} delay={(i % 2) * 0.05}>
-                <article className="member-card" style={{ minHeight: 320 }}>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {mentorsRoster.map((m, i) => (
+              <Reveal key={m.id} delay={(i % 3) * 0.05}>
+                <article
+                  className="hall-card"
+                  style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 24, border: '1px solid var(--line)', background: 'var(--bg)', height: '100%' }}
+                >
                   <div>
-                    <div className="flex items-center justify-between gap-4">
-                      <span className="mono-label faint">M, 0{i + 1}</span>
-                      <span className="polarity-badge dim">{m.polarityLabel}</span>
+                    <div className="aspect-square w-full flex items-center justify-center" style={{ border: '1px solid var(--line)', background: 'var(--surface)', marginBottom: 16 }}>
+                      <span className="display" style={{ fontSize: '3.2rem', letterSpacing: '0.06em', opacity: 0.7 }}>{m.initials}</span>
                     </div>
-                    <h3 className="mc-name" style={{ marginTop: 14 }}>{m.name}</h3>
-                    <div className="mc-role">{m.role}</div>
-                    <div className="ink dim" style={{ fontSize: '.66rem', marginTop: 8, letterSpacing: '.06em' }}>{m.domain}</div>
-                    <p className="em-serif" style={{ fontSize: '1.22rem', lineHeight: 1.35, marginTop: 16 }}>“{m.quote}”</p>
-                    <div className="mono-label faint" style={{ marginTop: 6 }}>{m.quoteSource}</div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="mono-label faint">M{String(i + 1).padStart(2, '0')}</span>
+                      <span className="mono-label faint">{m.domain}</span>
+                    </div>
+                    <h3 className="display" style={{ fontSize: '1.75rem', marginTop: 10 }}>{m.name}</h3>
+                    <div className="mono-label" style={{ opacity: 0.72, marginTop: 4 }}>{m.role}</div>
+                    <blockquote style={{ margin: '14px 0 0', paddingLeft: 12, borderLeft: '1px solid var(--line)' }}>
+                      <p className="em-serif" style={{ fontSize: '0.96rem', lineHeight: 1.45, margin: 0 }}>“{m.heroQuote}”</p>
+                      <footer className="mono-label faint" style={{ marginTop: 6 }}>- {m.heroQuoteAuthor}</footer>
+                    </blockquote>
                   </div>
-                  <div className="mc-foot">
-                    <span className="mono-label faint">{m.council}</span>
-                    <span className="mono-label faint">{m.domain}</span>
+                  <div className="flex items-center justify-between gap-2" style={{ borderTop: '1px solid var(--line)', paddingTop: 14, marginTop: 18 }}>
+                    <span className="mono-label faint">ACTIVE</span>
+                    <a
+                      href={m.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--sm"
+                      aria-label={`${m.name} on LinkedIn`}
+                    >
+                      LINKEDIN <ExternalLink size={12} strokeWidth={1.6} />
+                    </a>
                   </div>
                 </article>
               </Reveal>
@@ -100,12 +116,29 @@ export default function Mentors() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingBlock: 0 }}>
-        <Marquee
-          items={[
-            'LEADERSHIP', 'DIAGNOSTICS', 'IKIGAI', 'BRAND STRATEGY', 'AGENTIC AI', 'LEAN CANVAS', 'ECOSYSTEM', 'COMMUNITY VISION',
-          ]}
-        />
+      <section className="section" style={{ paddingBlock: 'clamp(36px, 5vw, 56px)', borderTop: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="grid md:grid-cols-2 gap-8" style={{ border: '1px solid var(--line)', padding: 'clamp(20px, 3vw, 32px)', borderRadius: 0 }}>
+            <div>
+              <div className="mono-label faint">COUNCIL POLICY</div>
+              <p className="dim" style={{ fontSize: '.86rem', lineHeight: 1.65, marginTop: 10, maxWidth: '62ch' }}>
+                This council operates on a voluntary, practitioner-led commitment standard. Mentors are accountable for real deliverables, disclose conflicts of interest, and vacate seats transparently if they can no longer commit.
+              </p>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 12 }}>
+              <div className="mono-label faint">EXTRA INFO &amp; ARCHIVE</div>
+              <div className="flex flex-wrap gap-x-5 gap-y-2" style={{ fontSize: '.82rem' }}>
+                <span className="mono-label">ACTIVE: {mentorsRoster.length}</span>
+                <span className="mono-label faint">VACATED SEATS: {vacatedSeats.length} (?)</span>
+                <span className="mono-label faint">UPDATED: 2026-12-23</span>
+              </div>
+              <div className="flex flex-wrap gap-4" style={{ marginTop: 4 }}>
+                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/HEROES_BREAKDOWN.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">HEROES_BREAKDOWN.MD</a>
+                <a href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md" target="_blank" rel="noopener noreferrer" className="mono-label hover-line">OMISSIONS_POLICY.MD</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className="section">
