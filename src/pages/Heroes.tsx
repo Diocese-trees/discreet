@@ -82,7 +82,7 @@ export default function Heroes() {
           <GenRow label="GEN Z / 05 SEATS" sub="B. 1997 ONWARD" seats={genZ} />
           <GenRow label="MILLENNIALS / 05 SEATS" sub="B. 1981 to 1996" seats={millennials} />
           <GenRow label="GEN X / 05 SEATS" sub="B. 1965 to 1980" seats={genX} />
-          <GenRow label="LEGACY MENTIONS / 05" sub="PHILOSOPHY & ENDURING THOUGHT" seats={legacyMentions} />
+          <GenRow label="LEGACY MENTIONS / 10" sub="PHILOSOPHY, SCIENCE & STRATEGY" seats={legacyMentions} />
         </div>
       </section>
 

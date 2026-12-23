@@ -39,7 +39,8 @@
 | 23 | *(next)* | Major | **P2** | Add theme-agnostic Content & Intake schema | Created Postgres SQL schema (`content_items`, `intake_submissions`, `roadmap_dossiers`) and matching Zod validators in `src/lib/schema.ts`. | `docs/CHANGE_TRACKER.md` | **Added:** `docs/CONTENT_SCHEMA.sql`, `src/lib/schema.ts` |
 | 24 | `a2744d2` | Fine-tune | **P2** | Add portfolio & social link fields to `Member` | Extended `Member` type with optional `portfolioUrl`, `linkedinUrl`, and `socials` for verified outbound links. | `src/data/team.ts` | — |
 | 25 | `fe7834f` | Fine-tune | **P1** | Dual-mode hand-drawn vs. modern shape language | Applied hand-drawn organic ink borders + dashed rules in Vintage Light (`yang`), crisp geometric `2px` precision in Modern Dark (`yin`), removed box shadows, ensured smooth polarity transitions. | `src/index.css`, `docs/CHANGE_TRACKER.md` | — |
-| 26 | *(next)* | Micro | **P1** | Replace Abdul Sattar Edhi with Ansar Burney | Replaced `F2` seat in `foundations` with Ansar Burney (`AB` monogram plate pending approved portrait). | `src/data/heroes.ts`, `docs/CHANGE_TRACKER.md` | — |
+| 26 | `baf350a` | Micro | **P1** | Replace Abdul Sattar Edhi with Ansar Burney | Replaced `F2` seat in `foundations` with Ansar Burney (`AB` monogram plate pending approved portrait). | `src/data/heroes.ts`, `docs/CHANGE_TRACKER.md` | — |
+| 27 | *(next)* | Fine-tune | **P1** | Expand Legacy Mentions to 10 figures | Added `Al-Khwarizmi`, `Ibn Sina`, `Ibn Battuta`, `Alexander the Great`, and `Sun Tzu` alongside the existing 5 legacy entries on `/heroes`. | `src/data/heroes.ts`, `docs/CHANGE_TRACKER.md` | — |
 
 ---
 

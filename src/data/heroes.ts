@@ -53,6 +53,11 @@ export const legacyMentions: Seat[] = [
   { n: 'L3', tag: 'LEGACY THOUGHT', name: 'SOCRATES', plate: 'SC', feat: 'Relentless questioning; stripping borrowed assumptions down to truth.' },
   { n: 'L4', tag: 'LEGACY THOUGHT', name: 'DIOGENES', plate: 'DG', feat: 'Refusal of hollow status, comfort theatre, and performed authority.' },
   { n: 'L5', tag: 'LEGACY THOUGHT', name: 'ALBERT CAMUS', plate: 'AC', feat: 'Building meaning and moving forward with lucidity in an absurd world.' },
+  { n: 'L6', tag: 'SCIENCE & MATH', name: 'AL-KHWARIZMI', plate: 'AK', feat: 'Father of algebra and algorithms; turned abstract reasoning into repeatable systems.' },
+  { n: 'L7', tag: 'SCIENCE & MEDICINE', name: 'IBN SINA', plate: 'IS', feat: 'Polymath whose Canon of Medicine shaped empirical inquiry for centuries.' },
+  { n: 'L8', tag: 'EXPLORATION', name: 'IBN BATTUTA', plate: 'IB', feat: 'Mapped the known world firsthand over thirty years of relentless curiosity.' },
+  { n: 'L9', tag: 'STRATEGY', name: 'ALEXANDER THE GREAT', plate: 'AG', feat: 'Audacious ambition and decisive movement across uncharted frontiers.' },
+  { n: 'L10', tag: 'STRATEGY', name: 'SUN TZU', plate: 'ST', feat: 'Winning before the battle starts through clarity, timing, and restraint.' },
 ]
 
 export const millennials: Seat[] = [
