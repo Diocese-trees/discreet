@@ -15,24 +15,22 @@ export type Seat = {
 
 export const foundations: Seat[] = [
   {
-    n: 'F1', tag: 'THE SCIENTIST', name: 'DR. ABDUS SALAM', years: '1926 to 1996',
-    photo: asset('/plates/hero-abdus-salam.jpg'),
-    alt: 'Dr. Abdus Salam, theoretical physicist and Nobel laureate',
-    feat: 'First Pakistani Nobel laureate in science; unified two of nature’s forces.',
+    n: 'F1', tag: 'BIRTH OF PAKISTAN', name: 'JAMSHED NUSSERWANJEE MEHTA', years: '1886 to 1952',
+    plate: 'JN',
+    feat: 'Revered civic leader and architect of modern Karachi; remembered as Jamshed Bhai for selfless public service.',
   },
   {
-    n: 'F2', tag: 'THE HUMANITARIAN', name: 'ANSAR BURNEY',
-    plate: 'AB',
-    feat: 'Human rights advocate and founder of the Ansar Burney Trust; champion for prisoners and missing persons.',
+    n: 'F2', tag: 'GEN X', name: 'NAZIA HASSAN', years: '1965 to 2000',
+    plate: 'NH',
+    feat: 'Pioneering pop singer-songwriter, lawyer, and UNICEF activist hailed as the Queen of South Asian Pop.',
   },
   {
-    n: 'F3', tag: 'THE INNOVATOR', name: 'ASMA JAHANGIR', years: '1952 to 2018',
-    photo: asset('/plates/hero-asma-jahangir.jpg'),
-    alt: 'Asma Jahangir, human rights lawyer',
-    feat: 'Built Pakistan’s legal-aid machinery where none existed; a bar no woman had held.',
+    n: 'F3', tag: 'GEN Z', name: 'AITZAZ HASAN', years: '1998 to 2014',
+    plate: 'AH',
+    feat: 'Fifteen-year-old student from Hangu who stopped a suicide bomber at his school gate to save hundreds.',
   },
   {
-    n: 'F4', tag: 'THE PROGRAMMER', name: 'ARFA KARIM', years: '1995 to 2012',
+    n: 'F4', tag: 'UNDEFIABLE ACT', name: 'ARFA KARIM', years: '1995 to 2012',
     photo: asset('/plates/hero-arfa-karim.jpg'),
     alt: 'Arfa Karim, the youngest Microsoft Certified Professional',
     feat: 'Youngest Microsoft Certified Professional in the world at nine, from Faisalabad.',
