@@ -45,7 +45,15 @@ export const genZ: Seat[] = [
   { n: '02', tag: 'ADVENTURE', name: 'SHEHROZE KASHIF', photo: asset('/plates/hero-shehroze.jpg'), alt: 'Shehroze Kashif, mountaineer', feat: 'Youngest Pakistani on Everest and K2; multiple world records above 8,000 metres.' },
   { n: '03', tag: 'STARTUP', name: 'KARISHMA ALI', plate: 'KA', feat: 'Forbes 30 Under 30; built Chitral’s first women’s football club and a mountain brand.' },
   { n: '04', tag: 'MUSIC', name: 'HASAN RAHEEM', plate: 'HR', feat: 'Peshawar’s R&B voice; the most-streamed independent artist of his generation.' },
-  { n: '05', tag: 'CODE', name: 'ARFA KARIM', photo: asset('/plates/hero-arfa-karim.jpg'), alt: 'Arfa Karim, the youngest Microsoft Certified Professional', feat: 'MCP at nine. The proof that a Pakistani child stands on a global technical floor.' },
+  { n: '05', tag: 'TENTATIVE', name: 'RESERVED SEAT', plate: '??', feat: 'Tentative seat held open for non-controversial, unanimously respected figures.' },
+]
+
+export const legacyMentions: Seat[] = [
+  { n: 'L1', tag: 'LEGACY THOUGHT', name: 'SIDDHARTHA', plate: 'SG', feat: 'Clarity through stillness, detachment from noise, and direct observation.' },
+  { n: 'L2', tag: 'LEGACY THOUGHT', name: 'MARCUS AURELIUS', plate: 'MA', feat: 'Self-governance under pressure; duty without theatrical complaint.' },
+  { n: 'L3', tag: 'LEGACY THOUGHT', name: 'SOCRATES', plate: 'SC', feat: 'Relentless questioning; stripping borrowed assumptions down to truth.' },
+  { n: 'L4', tag: 'LEGACY THOUGHT', name: 'DIOGENES', plate: 'DG', feat: 'Refusal of hollow status, comfort theatre, and performed authority.' },
+  { n: 'L5', tag: 'LEGACY THOUGHT', name: 'ALBERT CAMUS', plate: 'AC', feat: 'Building meaning and moving forward with lucidity in an absurd world.' },
 ]
 
 export const millennials: Seat[] = [

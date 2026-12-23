@@ -260,7 +260,7 @@ html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; 
   inset: 0 0 auto 0;
   height: var(--nav-h);
   z-index: 70;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: var(--bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);

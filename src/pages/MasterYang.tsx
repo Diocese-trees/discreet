@@ -10,22 +10,22 @@ const adiyan = memberBySlug('adiyan')!
 
 function Ikigai() {
   return (
-    <svg viewBox="0 0 320 320" className="w-full h-auto max-w-[300px]" aria-label="Ikigai diagram: love, skill, need and pay">
-      <g fill="none" stroke="currentColor" strokeOpacity="0.55">
-        <circle cx="128" cy="128" r="86" />
-        <circle cx="192" cy="128" r="86" />
-        <circle cx="128" cy="192" r="86" />
-        <circle cx="192" cy="192" r="86" />
+    <svg viewBox="0 0 360 360" className="w-full h-auto max-w-[340px]" aria-label="Ikigai diagram: love, skill, need and pay">
+      <g fill="none" stroke="currentColor" strokeOpacity="0.55" transform="translate(20 20)">
+        <circle cx="128" cy="128" r="82" />
+        <circle cx="192" cy="128" r="82" />
+        <circle cx="128" cy="192" r="82" />
+        <circle cx="192" cy="192" r="82" />
       </g>
-      <g fill="currentColor" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="1.4" textAnchor="middle">
-        <text x="160" y="52">WHAT YOU LOVE</text>
-        <text x="160" y="272">WHAT THE WORLD NEEDS</text>
-        <text x="52" y="163" transform="rotate(-90 52 163)">WHAT YOU ARE GOOD AT</text>
-        <text x="268" y="163" transform="rotate(90 268 163)">WHAT YOU CAN BE PAID FOR</text>
+      <g fill="currentColor" fontFamily="'Special Elite', monospace" fontSize="8" letterSpacing="1.4" textAnchor="middle">
+        <text x="180" y="28">WHAT YOU LOVE</text>
+        <text x="180" y="340">WHAT THE WORLD NEEDS</text>
+        <text x="24" y="180" transform="rotate(-90 24 180)">WHAT YOU ARE GOOD AT</text>
+        <text x="336" y="180" transform="rotate(90 336 180)">WHAT YOU CAN BE PAID FOR</text>
       </g>
-      <circle cx="160" cy="160" r="34" fill="var(--bg)" stroke="currentColor" />
-      <text x="160" y="156" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="15" fill="currentColor" letterSpacing="2">IKIGAI</text>
-      <text x="160" y="170" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="5.6" fill="currentColor" opacity="0.6">A REASON TO GET UP</text>
+      <circle cx="180" cy="180" r="34" fill="var(--bg)" stroke="currentColor" />
+      <text x="180" y="176" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="15" fill="currentColor" letterSpacing="2">IKIGAI</text>
+      <text x="180" y="190" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="5.6" fill="currentColor" opacity="0.6">A REASON TO GET UP</text>
     </svg>
   )
 }
