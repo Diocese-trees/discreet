@@ -131,8 +131,45 @@ npm run build:offline  # single-file IIFE build -> dist-offline/ (opens from fil
 ## Deployment
 
 - **GitHub Pages:** Served from the `gh-pages` branch.
-- **Vercel:** Pre-configured with `vercel.json` SPA rewrites. SEO (`robots.txt`, `sitemap.xml`, OG/canonical tags) is intentionally disabled (`noindex,nofollow`) until a custom domain is attached.
+- **Vercel:** Pre-configured with `vercel.json` SPA rewrites. Live at [growth-discreet.vercel.app](https://growth-discreet.vercel.app). SEO (`robots.txt`, `sitemap.xml`, OG/canonical tags) is intentionally disabled (`noindex,nofollow`) until a custom domain is attached.
 - **Credits:** Design by **Afshan Sohrab** · Logo by **Afshan Sohrab & Noorie**.
+
+---
+
+## Screenshots (Light & Dark Polarity)
+
+| Home (Light / Yang) | Home (Dark / Yin) |
+| :---: | :---: |
+| ![Home Light](docs/screenshots/home-light.png) | ![Home Dark](docs/screenshots/home-dark.png) |
+
+| Hall of Heroes (Light / Yang) | Hall of Heroes (Dark / Yin) |
+| :---: | :---: |
+| ![Heroes Light](docs/screenshots/heroes-light.png) | ![Heroes Dark](docs/screenshots/heroes-dark.png) |
+
+Full 15-page multi-screen audit PDF: [`docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf`](docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf)
+
+---
+
+## Sitemap (Library Directory)
+
+```text
+discreet/
+├── 01_home/                  (/)
+├── 02_why-discreet/          (/why-discreet)
+├── 03_mission-vision-goal/   (/mission-vision-goal)
+├── 04_who-is-it-for/         (/who-is-it-for)
+├── 05_heroes/                (/heroes · Foundations + Gen Z/Y/X + Legacy Mentions 10)
+├── 06_council/
+│   ├── master-of-gray/       (/master-of-gray)
+│   ├── master-of-yin/        (/master-of-yin · Water / Dark)
+│   ├── master-of-yang/       (/master-of-yang · Fire / Light)
+│   └── mentors/              (/mentors)
+├── 07_ledger/
+│   ├── partners-brands/      (/partners-brands)
+│   └── projects-impact/      (/projects-impact)
+├── 08_roadmap-engine/        (/roadmap)
+└── docs/                     (Brand Kit, Personality, Roadmap, Change Tracker, Audit PDF)
+```
 
 ```bash
 npm run build:pages
