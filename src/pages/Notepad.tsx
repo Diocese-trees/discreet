@@ -25,6 +25,15 @@ export default function Notepad() {
     } catch {}
   }, [text, storageMode])
 
+  useEffect(() => {
+    if (storageMode !== 'local') return
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === KEY && e.newValue !== null) setText(e.newValue)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [storageMode])
+
   function downloadFile(ext: 'md' | 'txt') {
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
     const url = URL.createObjectURL(blob)

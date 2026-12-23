@@ -15,15 +15,21 @@ export const usePolarity = () => useContext(PolarityContext)
 
 function PolarityProvider({ children }: { children: ReactNode }) {
   const [mode, setModeState] = useState<Mode>(() => {
-    const stored = typeof window !== 'undefined' ? window.localStorage.getItem('discreet-mode') : null
-    return stored === 'yang' || stored === 'gray' || stored === 'yin' ? stored : 'yang'
+    try {
+      const stored = typeof window !== 'undefined' ? window.localStorage.getItem('discreet-mode') : null
+      return stored === 'yang' || stored === 'gray' || stored === 'yin' ? stored : 'yang'
+    } catch {
+      return 'yang'
+    }
   })
 
   useEffect(() => {
     document.documentElement.dataset.mode = mode
-    window.localStorage.setItem('discreet-mode', mode)
+    try {
+      window.localStorage.setItem('discreet-mode', mode)
+    } catch {}
     const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', mode === 'yin' ? '#000000' : '#ffffff')
+    if (meta) meta.setAttribute('content', mode === 'yin' ? '#09090b' : '#f4f1ea')
   }, [mode])
 
   const setMode = useCallback((m: Mode) => setModeState(m), [])

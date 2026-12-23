@@ -1,4 +1,11 @@
-import { intakeSubmissionSchema } from '../lib/schema'
+import { z } from 'zod'
+
+const intakeSubmissionSchema = z.object({
+  name: z.string().min(2).max(100),
+  email: z.string().email(),
+  arena: z.enum(['school', 'college', 'online', 'project']).optional(),
+  message: z.string().min(10).max(2000),
+})
 
 type Req = { method?: string; body?: unknown }
 type Res = { status: (code: number) => { json: (body: unknown) => void } }
@@ -11,7 +18,6 @@ export default function handler(req: Req, res: Res) {
   if (!parsed.success) {
     return res.status(400).json({ error: 'Invalid input', issues: parsed.error.issues })
   }
-  // Ready to persist to Postgres (Supabase/Neon) and email via Resend once env vars are set.
   return res.status(200).json({
     ok: true,
     stored: false,
