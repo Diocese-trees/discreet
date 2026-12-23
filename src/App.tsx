@@ -16,6 +16,8 @@ const MasterYang = lazy(() => import('./pages/MasterYang'))
 const Mentors = lazy(() => import('./pages/Mentors'))
 const MentorsUncommitted = lazy(() => import('./pages/MentorsUncommitted'))
 const ThankYou = lazy(() => import('./pages/ThankYou'))
+const Ikigai = lazy(() => import('./pages/Ikigai'))
+const Notepad = lazy(() => import('./pages/Notepad'))
 const Partners = lazy(() => import('./pages/Partners'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Roadmap = lazy(() => import('./pages/Roadmap'))
@@ -49,6 +51,9 @@ export default function App() {
           <Route path="/projects-impact" element={<Projects />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/ikigai" element={<Ikigai />} />
+          <Route path="/you" element={<Notepad />} />
+          <Route path="/notepad" element={<Notepad />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

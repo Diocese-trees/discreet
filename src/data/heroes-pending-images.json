@@ -1,0 +1,10 @@
+[
+  { "name": "Jamshed Nusserwanjee Mehta", "seat": "F1", "ratio": "1:1", "status": "awaiting_upload", "source": "wikimedia" },
+  { "name": "Nazia Hassan", "seat": "F2", "ratio": "1:1", "status": "awaiting_upload", "source": "wikimedia" },
+  { "name": "Aitzaz Hasan", "seat": "F3", "ratio": "1:1", "status": "awaiting_upload", "source": "wikimedia" },
+  { "name": "Ali Gul Pir", "seat": "M6", "ratio": "1:1", "status": "needs_manual_link", "source": "manual" },
+  { "name": "Babar Mangi", "seat": "A2", "ratio": "1:1", "status": "needs_manual_link", "source": "manual" },
+  { "name": "Gulabo", "seat": "A3", "ratio": "1:1", "status": "needs_manual_link", "source": "manual" },
+  { "name": "Moin Khan", "seat": "C5", "ratio": "1:1", "status": "needs_manual_link", "source": "manual" },
+  { "name": "Erica Robinson", "seat": "D-04", "ratio": "1:1", "status": "needs_manual_link", "source": "manual" }
+]

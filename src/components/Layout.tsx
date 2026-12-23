@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, X, Menu, ArrowUp, Search, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
+import { ArrowRight, X, Menu, ArrowUp, Search, Sun, Moon, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials, legalDocs } from '../data/site'
 import { applyMeta, PAGE_META } from '../lib/meta'
 import { EASE, CopyEmail } from './UI'
@@ -40,24 +40,12 @@ const MODES: { key: Mode; label: string }[] = [
 /* In'yō glyphs: yin reads as the dark disc, yang as the light disc,
    gray as the split disc, matching what each mode does to the page. */
 const GLYPHS: Record<Mode, ReactNode> = {
-  yin: (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.4" fill="#000" stroke="#8a8a8a" strokeWidth="1" />
-      <circle cx="10" cy="10" r="2.2" fill="#fff" />
-    </svg>
-  ),
-  yang: (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.4" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
-      <circle cx="10" cy="10" r="2.2" fill="#000" />
-    </svg>
-  ),
+  yin: <Moon size={16} strokeWidth={1.8} aria-hidden="true" />,
+  yang: <Sun size={16} strokeWidth={1.8} aria-hidden="true" />,
   gray: (
     <svg viewBox="0 0 20 20" aria-hidden="true">
       <circle cx="10" cy="10" r="8.4" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
       <path d="M10 1.6 A8.4 8.4 0 0 0 10 18.4 Z" fill="#000" />
-      <circle cx="6.6" cy="10" r="1.7" fill="#fff" />
-      <circle cx="13.4" cy="10" r="1.7" fill="#000" />
     </svg>
   ),
 }
@@ -218,6 +206,7 @@ function Footer() {
     ['When', '/projects-impact'],
     ['Contact', '/partners-brands'],
     ['Thank You', '/thank-you'],
+    ['Notepad', '/notepad'],
   ]
   return (
     <footer className="footer no-print" style={{ paddingTop: 'clamp(40px, 5vw, 64px)' }}>
