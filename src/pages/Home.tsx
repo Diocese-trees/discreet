@@ -1,10 +1,9 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { InyoMark } from '../components/Graphics'
 import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, EASE } from '../components/UI'
 import { Logo } from '../components/Logo'
+import { usePolarity } from '../components/Layout'
 
 const arenaLinks = [
   { n: '01', label: 'Schools', to: '/who-is-it-for' },
@@ -14,15 +13,11 @@ const arenaLinks = [
 ]
 
 export default function Home() {
-  const heroRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, 140])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.86])
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.15])
+  const { mode } = usePolarity()
 
   return (
     <>
-      <section className="hero" ref={heroRef}>
+      <section className="hero">
         <div className="wrap" style={{ width: '100%' }}>
           <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
             <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">· KARACHI / ONLINE PAKISTAN</span></span>
@@ -41,7 +36,7 @@ export default function Home() {
                 transition={{ duration: 1, ease: EASE }}
                 aria-label="DISCREET"
               >
-                DISCREET<span className="wm-rule" />
+                DISCREET
               </motion.h1>
 
               <div style={{ marginTop: 'clamp(22px, 3vw, 34px)', maxWidth: 580 }}>
@@ -57,17 +52,40 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-wrap gap-3" style={{ marginTop: 28 }}>
-                  <ArrowLink to="/why-discreet" solid>Enter the doctrine</ArrowLink>
-                  <ArrowLink to="/roadmap">Take the roadmap</ArrowLink>
+                  <ArrowLink to="/what" solid>Find your hidden talent</ArrowLink>
+                  <ArrowLink to="/how">Get your ikigai</ArrowLink>
                 </div>
               </div>
             </div>
 
-            <motion.div style={{ opacity: fade }} className="relative">
-              <motion.div style={{ rotate, scale }} className="hero-emblem">
-                <InyoMark className="w-full h-full" />
-              </motion.div>
-            </motion.div>
+            <div className="hero-emblem flex items-center justify-center">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={mode}
+                  initial={{ opacity: 0, rotate: -90, scale: 0.9 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.9 }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                  aria-label="Yin and Yang emblem"
+                >
+                  {mode === 'yang' ? (
+                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[260px]" aria-hidden="true">
+                      <circle cx="60" cy="60" r="54" fill="#f4f1ea" stroke="#1a1918" strokeWidth="2.5" strokeDasharray="4 2" />
+                      <path d="M60 6 A54 54 0 0 1 60 114 A27 27 0 0 1 60 60 A27 27 0 0 0 60 6 Z" fill="#1a1918" />
+                      <circle cx="60" cy="33" r="8" fill="#1a1918" />
+                      <circle cx="60" cy="87" r="8" fill="#f59e0b" />
+                    </svg>
+                  ) : (
+                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[260px]" aria-hidden="true">
+                      <circle cx="60" cy="60" r="54" fill="#09090b" stroke="#e4e4e7" strokeWidth="1.5" />
+                      <path d="M60 6 A54 54 0 0 1 60 114 A27 27 0 0 1 60 60 A27 27 0 0 0 60 6 Z" fill="#e4e4e7" />
+                      <circle cx="60" cy="33" r="7" fill="#e4e4e7" />
+                      <circle cx="60" cy="87" r="7" fill="#09090b" />
+                    </svg>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-end justify-between gap-6" style={{ marginTop: 'clamp(34px, 5vw, 64px)', borderTop: '1px solid var(--line)', paddingTop: 18 }}>

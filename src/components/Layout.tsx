@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, X, Menu, ArrowUp, Search, Sun, Moon, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
+import { ArrowRight, X, Menu, ArrowUp, Sun, Moon, Volume2, VolumeX, Instagram, Linkedin, Youtube, Github, Mail } from 'lucide-react'
 import { pages, contactEmail, socials, legalDocs } from '../data/site'
 import { applyMeta, PAGE_META } from '../lib/meta'
 import { EASE, CopyEmail } from './UI'
@@ -38,22 +38,14 @@ function PolarityProvider({ children }: { children: ReactNode }) {
 }
 
 const MODES: { key: Mode; label: string }[] = [
-  { key: 'yin', label: 'YIN MODE, ink canvas' },
-  { key: 'yang', label: 'YANG MODE, paper canvas' },
-  { key: 'gray', label: 'GRAY EQUILIBRIUM, split sections' },
+  { key: 'yang', label: 'Light vintage mode' },
+  { key: 'yin', label: 'Dark modern mode' },
 ]
 
-/* In'yō glyphs: yin reads as the dark disc, yang as the light disc,
-   gray as the split disc, matching what each mode does to the page. */
 const GLYPHS: Record<Mode, ReactNode> = {
-  yin: <Moon size={16} strokeWidth={1.8} aria-hidden="true" />,
-  yang: <Sun size={16} strokeWidth={1.8} aria-hidden="true" />,
-  gray: (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="8.4" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
-      <path d="M10 1.6 A8.4 8.4 0 0 0 10 18.4 Z" fill="#000" />
-    </svg>
-  ),
+  yin: <Moon size={22} strokeWidth={1.6} aria-hidden="true" />,
+  yang: <Sun size={22} strokeWidth={1.6} aria-hidden="true" />,
+  gray: null,
 }
 
 function PolarityToggle({ className }: { className?: string }) {
@@ -77,10 +69,18 @@ function PolarityToggle({ className }: { className?: string }) {
   )
 }
 
-function Nav({ onOpenIndex, onOpenSearch }: { onOpenIndex: () => void; onOpenSearch: () => void }) {
+function Nav({ onOpenIndex }: { onOpenIndex: () => void; onOpenSearch?: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
-  const label = current ? `${current.n} / ${current.label}: ${current.desc}` : ''
+  const label = current ? `${current.n} / ${current.label}` : ''
+  const [soundOn, setSoundOn] = useState<boolean>(() => {
+    try { return window.localStorage.getItem('discreet-sound') === 'on' } catch { return false }
+  })
+  const toggleSound = () => {
+    const next = !soundOn
+    setSoundOn(next)
+    try { window.localStorage.setItem('discreet-sound', next ? 'on' : 'off') } catch {}
+  }
 
   return (
     <header className="nav no-print">
@@ -95,25 +95,27 @@ function Nav({ onOpenIndex, onOpenSearch }: { onOpenIndex: () => void; onOpenSea
         <div className="nav-right">
           <PolarityToggle />
 
-          <button className="icon-btn nav-search" onClick={onOpenSearch} aria-label="Search the site (Command K)" title="Search · ⌘K">
-            <Search size={15} strokeWidth={1.6} />
-            <span className="nav-search-hint">K</span>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleSound}
+            aria-label="Toggle ambient sound"
+            aria-pressed={soundOn}
+            title={soundOn ? 'Ambient sound on' : 'Ambient sound off'}
+          >
+            {soundOn ? <Volume2 size={18} strokeWidth={1.6} /> : <VolumeX size={18} strokeWidth={1.6} />}
           </button>
 
-          <Link to="/roadmap" className="nav-cta">
+          <Link to="/roadmap" className="nav-cta hidden md:inline-flex">
             Get your roadmap <ArrowRight size={13} strokeWidth={1.6} />
           </Link>
 
           <button className="icon-btn" onClick={onOpenIndex} aria-label="Open index">
-            <Menu size={17} strokeWidth={1.5} />
+            <Menu size={18} strokeWidth={1.5} />
             <span className="nav-menu-label">INDEX</span>
           </button>
         </div>
       </div>
-
-      <Link to="/roadmap" className="nav-cta-bar no-print">
-        Get your roadmap <ArrowRight size={14} strokeWidth={1.6} />
-      </Link>
     </header>
   )
 }

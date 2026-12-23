@@ -32,14 +32,14 @@
 
 html[data-mode="yin"] {
   --bg: #09090b;
-  --fg: #fafafa;
+  --fg: #e4e4e7;
   --muted: #a1a1aa;
   --dim: #a1a1aa;
-  --line: rgba(255, 255, 255, 0.16);
-  --line-soft: rgba(255, 255, 255, 0.08);
+  --line: rgba(228, 228, 231, 0.16);
+  --line-soft: rgba(228, 228, 231, 0.08);
   --surface: #111114;
   --panel: #18181b;
-  --inv: #fafafa;
+  --inv: #e4e4e7;
   --font-active-body: "IBM Plex Sans", system-ui, sans-serif;
   --font-active-display: "Bebas Neue", "Arial Narrow", sans-serif;
   color-scheme: dark;
@@ -48,14 +48,14 @@ html[data-mode="yin"] {
 
 html[data-mode="yang"] {
   --bg: #f4f1ea;
-  --fg: #111111;
+  --fg: #1a1918;
   --muted: #4b4740;
   --dim: #57524a;
-  --line: rgba(17, 17, 17, 0.18);
-  --line-soft: rgba(17, 17, 17, 0.08);
+  --line: #ddd6c8;
+  --line-soft: rgba(26, 25, 24, 0.08);
   --surface: #eae6dc;
   --panel: #f9f7f2;
-  --inv: #111111;
+  --inv: #1a1918;
   --font-active-body: "IBM Plex Serif", Georgia, serif;
   --font-active-display: "Special Elite", "Courier New", monospace;
   color-scheme: light;
@@ -299,27 +299,35 @@ html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; 
 html[data-mode="yin"] .hero-balloon { background: #121215; border-radius: 0; font-family: "IBM Plex Sans", sans-serif; }
 html[data-mode="yang"] .hero-balloon { background: #f4f1ea; border-radius: 0; font-family: "IBM Plex Serif", Georgia, serif; }
 
-/* Light Mode (Vintage Paper): hand-drawn, organic minimalist ink edges */
+/* Light Mode (Vintage Paper): oval buttons/pills & organic hand-drawn card edges */
 html[data-mode="yang"] .btn,
 html[data-mode="yang"] .chip,
-html[data-mode="yang"] .soc-btn,
-html[data-mode="yang"] .hall-card {
-  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  border-color: rgba(17, 17, 17, 0.42);
+html[data-mode="yang"] .soc-btn {
+  border-radius: 9999px;
+  border-color: rgba(26, 25, 24, 0.42);
+  box-shadow: none;
+}
+html[data-mode="yang"] .hall-card,
+html[data-mode="yang"] .rounded-none {
+  border-radius: 18px 22px 20px 16px;
+  border-color: #ddd6c8;
   box-shadow: none;
 }
 html[data-mode="yang"] .rule {
-  border-top: 1px dashed rgba(17, 17, 17, 0.28);
+  border-top: 1px dashed rgba(26, 25, 24, 0.28);
   background: none;
 }
 
-/* Dark Mode (Modern UI): crisp geometric precision, zero clutter */
+/* Dark Mode (Modern UI): strict 0px sharp squares, 1px rules, flat surfaces */
 html[data-mode="yin"] .btn,
 html[data-mode="yin"] .chip,
 html[data-mode="yin"] .soc-btn,
-html[data-mode="yin"] .hall-card {
-  border-radius: 2px;
+html[data-mode="yin"] .hall-card,
+html[data-mode="yin"] article,
+html[data-mode="yin"] .panel {
+  border-radius: 0px;
   box-shadow: none;
+  background-image: none;
 }
 
 /* Smooth dual-mode transitions & guaranteed motion readiness */
