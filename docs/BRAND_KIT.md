@@ -1,31 +1,63 @@
-# D I S C R E E T · Brand Kit
+# D I S C R E E T · Finalized Brand Identity & Visual System
 
-**Status:** Active baseline (Logo & Don'ts assets pending user share)  
+**Version:** 2.0 (MD Baseline — ready for PDF export)  
+**Scope:** Local in Karachi · Online across all of Pakistan  
 **Credits:** Design by Afshan Sohrab · Logo by Afshan Sohrab & Noorie
 
-## Finalized Typography
-- **Display / Headings:** `Bebas Neue`
-- **Editorial / Serif Body:** `IBM Plex Serif`
-- **UI / Sans Body:** `IBM Plex Sans`
+---
 
-## Aesthetic Direction
-A deliberate **vintage + modern dichotomy**: disciplined editorial restraint, generous whitespace, reduced shapes/tables, and clear library-directory navigation so a visitor is never confused.
+## 01 · Strategic Evolution
+- **What we retire:** Excessive shapes, cluttered tables, unreadable polarity-inverted buttons, transparent bleeding headers, and noisy corporate filler.
+- **What we establish:** A simplified, minimalist, vintage-modern dichotomy organized like a calm **library directory / file system**.
+- **Signature polarity:** Light Mode (Yang) carries the symbol of **Fire**. Dark Mode (Yin) carries the symbol of **Water** with a **subtle glitch-effect animation**. Gray holds synthesis and competes directly against false flags, hollow promises, and deceptive disclaimers.
 
-## Polarity Symbols
-- **Light Mode (Yang):** **Fire** symbol — clarity, heat, forward momentum.
-- **Dark Mode (Yin):** **Water** symbol — depth, silence, fluid restraint. Includes a **subtle glitch-effect animation** layered gently over dark surfaces.
-- **Gray Mode:** Equilibrium between the two.
+---
 
-## Accent Palette (Used Sparingly to Make a Point)
-| Accent | Purpose |
-| :--- | :--- |
-| Bright Red | Urgent callouts, refusals, negative iterations |
-| Neon Yellow | High-signal highlights, key decisions |
-| Green / Emerald | Verified proof, completed steps, approved states |
-| Cyan / Teal | Technical links, systems, online Pakistan layer |
+## 02 · Official Logo Suite & Integrity Rules
+Three background-matched lockups (pending final logo files & don'ts from Afshan Sohrab & Noorie):
+1. **Light Surface Lockup (Fire / Paper):** Black ink mark on crisp paper white.
+2. **Dark Surface Lockup (Water / Ink):** White ink mark on deep ink black.
+3. **Accent Surface Lockup:** High-contrast mark reserved for emphasis plates.
 
-## Logo & Don'ts
-> Placeholder — update with the official logo files and explicit do/don't rules once shared.
-- Do keep generous clear space around the emblem.
-- Do preserve polarity contrast (never render black-on-black or white-on-white).
-- Don't distort, clip, or add unapproved drop shadows.
+**Clearance, Scale & Don'ts:**
+- Maintain generous clear space around all four sides of the emblem.
+- Never render below `24px` digital or `8mm` print.
+- Never place black-on-black or white-on-white; always respect polarity contrast.
+- Never clip, stretch, rotate arbitrarily, or add unapproved drop shadows.
+
+---
+
+## 03 · Finalized Typography
+- **Display / Headings:** `Bebas Neue` (uppercase, tight leading, architectural scale)
+- **Editorial / Serif Body:** `IBM Plex Serif` (calm reading rhythm, vintage print anchor)
+- **UI / Navigation / Sans:** `IBM Plex Sans` (crisp file-system clarity, modern anchor)
+
+---
+
+## 04 · Color System & Contrast Governance
+Primary monochrome foundation (`#0A0A0A` Ink Black / `#FAFAFA` Paper White) paired with **restrained high-signal accents** used only to make a point:
+
+| Token | Role | Contrast Rule |
+| :--- | :--- | :--- |
+| Ink Black `#0A0A0A` | Primary Dark (Water) / Text on Light | AAA on Paper White |
+| Paper White `#FAFAFA` | Primary Light (Fire) / Text on Dark | AAA on Ink Black |
+| Bright Red `#E11D48` | Refusals, negative iterations, critical alerts | AA on White / Dark check |
+| Neon Yellow `#FACC15` | High-signal callouts & key highlights | **Dark text only** (`#0A0A0A` on Yellow) |
+| Emerald Green `#10B981` | Verified proof, approved rooms, completed steps | Fill / badge or dark text |
+| Cyan / Teal `#06B6D4` / `#0D9488` | Links, systems, online Pakistan layer | AA check before small text |
+
+---
+
+## 05 · Digital & Navigation Architecture
+- **Header & Footer:** Opaque, spacious, structured like a library directory / file system.
+- **Index Drawer:** Handwritten-paper reference feel with clear route numbers and close button.
+- **Motion:** Deliberate page-scroll transitions that act as **psychological breaks** between ideas. Subtle glitch animation applies exclusively to Dark Mode (Water) surfaces without compromising legibility.
+- **Dual Framing:** Every page states both **what D I S C R E E T is** and **what it is not**.
+
+---
+
+## 06 · Interactive States & Semantic Alerts
+- **Default:** Clean hairline border, crisp monochrome contrast.
+- **Hover / Active:** Instant polarity inversion (`Fire` ↔ `Water`).
+- **Focus:** Solid `2px` high-contrast focus ring (never invisible).
+- **Alerts:** Emerald (Approved / Saved), Neon Yellow + Black ink (Tentative / Pending), Bright Red (Refused / Error).
