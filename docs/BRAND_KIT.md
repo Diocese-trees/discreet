@@ -14,9 +14,9 @@
 ---
 
 ## 02 · Official Logo Suite & Integrity Rules
-Three background-matched lockups (pending final logo files & don'ts from Afshan Sohrab & Noorie):
-1. **Light Surface Lockup (Fire / Paper):** Black ink mark on crisp paper white.
-2. **Dark Surface Lockup (Water / Ink):** White ink mark on deep ink black.
+Official background-matched lockups (stored in `public/brand/`):
+1. **Light Surface Lockup (Fire / Paper):** `public/brand/discreet-mark-light.jpg` — amber halftone clasped hands inside a crisp black circular ring, bold condensed `DISCREET` wordmark beneath, signed by Afshan.
+2. **Dark Surface Lockup (Water / Ink):** `public/brand/discreet-mark-dark.jpg` — monochrome halftone clasped hands inside a crisp white circular ring, white `DISCREET` wordmark beneath, signed by Afshan.
 3. **Accent Surface Lockup:** High-contrast mark reserved for emphasis plates.
 
 **Clearance, Scale & Don'ts:**

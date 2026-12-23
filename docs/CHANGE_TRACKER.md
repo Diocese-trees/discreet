@@ -31,6 +31,7 @@
 | 15 | `6f6a8e8` | Major | **P2** | Add Brand Kit, Personality, Roadmap & 3D Sitemap | Created foundational `.md` docs reflecting Bebas Neue, IBM Plex Serif/Sans, Fire/Water polarity, and library-directory structure. | — | **Added:** `docs/BRAND_KIT.md`, `docs/BRAND_PERSONALITY.md`, `docs/SITE_ROADMAP.md`, `docs/SITEMAP_3D.md` |
 | 16 | `405f698` | Major | **P2** | Upgrade Brand Kit & Personality to v2.0 | Rebuilt both docs modeled on the Advegen v2.0 deck/guide architecture, tailored strictly to D I S C R E E T. | `docs/BRAND_KIT.md`, `docs/BRAND_PERSONALITY.md` | — |
 | 17 | `d3d23c5` | Major | **P1** | Generate 15-page Multi-Screen Audit PDF | Captured 48 live uncropped screenshots (Desktop + Mobile, Light + Dark) with real DOM telemetry and unbiased findings. | — | **Added:** `docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf` |
+| 18 | *(next)* | Major | **P1** | Add official Light & Dark brand marks | Stored official amber (Light/Fire) and monochrome (Dark/Water) clasped-hands marks in `public/brand/` and updated Brand Kit v2.0. | `docs/BRAND_KIT.md`, `docs/CHANGE_TRACKER.md` | **Added:** `public/brand/discreet-mark-light.jpg`, `public/brand/discreet-mark-dark.jpg` |
 
 ---
 
