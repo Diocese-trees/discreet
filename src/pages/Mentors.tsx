@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine } from '../components/UI'
 import { mentorsRoster, vacatedSeats } from '../data/mentors'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Dices } from 'lucide-react'
 
 const code = [
   {
@@ -22,6 +23,15 @@ const code = [
 ]
 
 export default function Mentors() {
+  const [shuffled, setShuffled] = useState(mentorsRoster)
+  function rollDice() {
+    const next = [...shuffled]
+    for (let i = next.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[next[i], next[j]] = [next[j], next[i]]
+    }
+    setShuffled(next)
+  }
   return (
     <>
       <PageHead
@@ -69,15 +79,20 @@ export default function Mentors() {
 
       <section className="section" style={{ background: 'var(--surface)' }}>
         <div className="wrap">
-          <SectionHead
-            index="01"
-            label="THE COUNCIL"
-            title="THE TABLE."
-            aside="Practitioners who lend an honest line."
-          />
+          <div className="flex flex-wrap items-end justify-between gap-4" style={{ marginBottom: 16 }}>
+            <SectionHead
+              index="01"
+              label="THE COUNCIL"
+              title="THE TABLE."
+              aside="Practitioners who lend an honest line."
+            />
+            <button type="button" className="btn btn--sm" onClick={rollDice} aria-label="Shuffle mentors order">
+              <Dices size={15} strokeWidth={1.6} /> ROLL DICE
+            </button>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {mentorsRoster.map((m, i) => (
+            {shuffled.map((m, i) => (
               <Reveal key={m.id} delay={(i % 3) * 0.05}>
                 <article
                   className="hall-card"
@@ -113,6 +128,24 @@ export default function Mentors() {
                 </article>
               </Reveal>
             ))}
+          </div>
+
+          {/* Merged Vacated / Uncommitted Seats */}
+          <div style={{ marginTop: 48, borderTop: '1px solid var(--line)', paddingTop: 28 }}>
+            <div className="mono-label faint" style={{ marginBottom: 14 }}>
+              VACATED SEATS / {vacatedSeats.length} (?) · RESERVED AS A REMINDER FOR COMMITMENT NOT MET
+            </div>
+            <div className="grid sm:grid-cols-3 gap-6">
+              {vacatedSeats.map((s, i) => (
+                <article
+                  key={s.id}
+                  style={{ border: '1px solid var(--line)', background: 'var(--bg)', padding: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+                >
+                  <span className="display hero-emblem" style={{ fontSize: '2.4rem', opacity: 0.75 }}>{s.plate}</span>
+                  <span className="mono-label faint">V0{i + 1} · UNCOMMITTED</span>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>

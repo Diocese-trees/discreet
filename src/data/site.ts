@@ -15,6 +15,9 @@ export const pages: PageMeta[] = [
   { n: '10', path: '/partners-brands', label: 'Partners', desc: 'Partners & Ecosystem Brands' },
   { n: '11', path: '/projects-impact', label: 'Projects', desc: 'Projects & Our Impact' },
   { n: '12', path: '/roadmap', label: 'Roadmap', desc: 'Get Your Roadmap' },
+  { n: '13', path: '/ikigai', label: 'Ikigai', desc: '4-Pillar Direction Instrument' },
+  { n: '14', path: '/you', label: 'You', desc: 'Your Blank Scratchpad' },
+  { n: '15', path: '/thank-you', label: 'Thank You', desc: 'Archival Gratitude Letter' },
 ]
 
 export const arenas = [
