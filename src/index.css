@@ -230,29 +230,36 @@ img { display: block; max-width: 100%; }
   height: var(--s);
   flex: none;
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
   box-sizing: border-box;
   border-radius: 50%;
   background: #fff;
-  color: #000;
-  border: 1px solid rgba(0, 0, 0, .72);
-  padding: calc(var(--s) * .045) calc(var(--s) * .05) calc(var(--s) * .04);
+  padding: 0;
   overflow: hidden;
+  border: none;
 }
-.logo-fist { display: block; width: 96%; height: auto; max-height: 76%; object-fit: contain; }
-.logo--mark .logo-fist { width: 104%; max-height: 88%; }
+.logo-fist { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); }
 .logo-fist--ink { display: none; }
-.logo-word { font-family: "Bebas Neue", sans-serif; font-size: calc(var(--s) * .165); line-height: .8; letter-spacing: .02em; margin-top: calc(var(--s) * .004); }
-.logo--ink { background: #000; color: #fff; border-color: rgba(255, 255, 255, .75); }
+.logo--ink { background: #000; }
 .logo--ink .logo-fist--color { display: none; }
 .logo--ink .logo-fist--ink { display: block; }
-.logo--paper { background: #fff; color: #000; border-color: rgba(0, 0, 0, .72); }
-html[data-mode="yin"] .logo:not(.logo--paper) { background: #000; color: #fff; border-color: rgba(255, 255, 255, .75); }
+.logo--paper { background: #fff; }
+html[data-mode="yin"] .logo:not(.logo--paper) { background: #000; }
 html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--color { display: none; }
 html[data-mode="yin"] .logo:not(.logo--paper) .logo-fist--ink { display: block; }
+
+/* Subtle dark-mode (Water) glitch accent */
+@keyframes yin-glitch {
+  0%, 96%, 100% { filter: none; }
+  97% { filter: drop-shadow(-1px 0 0 rgba(6, 182, 212, 0.35)) drop-shadow(1px 0 0 rgba(225, 29, 72, 0.25)); }
+  98% { filter: none; }
+  99% { filter: drop-shadow(1px 0 0 rgba(6, 182, 212, 0.28)); }
+}
+html[data-mode="yin"] .wordmark-split,
+html[data-mode="yin"] .logo:not(.logo--paper) {
+  animation: yin-glitch 8s steps(2, end) infinite;
+}
 
 /* ---------- nav ---------- */
 .nav {
