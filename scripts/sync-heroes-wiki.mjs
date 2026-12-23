@@ -2,21 +2,27 @@
 // Run manually: node scripts/sync-heroes-wiki.mjs
 
 const slugs = [
-  'Noor_Jehan',
+  'Jamshed_Nusserwanjee_Mehta',
   'Nazia_Hassan',
+  'Aitzaz_Hasan',
+  'Noor_Jehan',
   'Abida_Parveen',
   'Mai_Dhai',
   'Shehzad_Roy',
   'Hadiqa_Kiani',
-  'Ali_Gul_Pir',
-  'Shah_Abdul_Latif_Bhittai',
-  'Bulleh_Shah',
-  'Sachal_Sarmast',
+  'Sadequain',
+  'Saadat_Hasan_Manto',
+  'Mir_Taqi_Mir',
+  'Ghalib',
+  'Hafeez_Jalandhari',
+  'Satya_Prakash_Singha',
   'Iqbal_Masih',
   'Abdul_Ghaffar_Khan',
   'Salman_Taseer',
-  'Aitzaz_Hasan',
   'Nergis_Mavalvala',
+  'Shah_Abdul_Latif_Bhittai',
+  'Bulleh_Shah',
+  'Sachal_Sarmast',
 ]
 
 const results = []
