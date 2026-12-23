@@ -308,6 +308,7 @@ html[data-mode="yang"] .soc-btn {
   box-shadow: none;
 }
 html[data-mode="yang"] .hall-card,
+html[data-mode="yang"] .split-diagram > div,
 html[data-mode="yang"] .rounded-none {
   border-radius: 18px 22px 20px 16px;
   border-color: #ddd6c8;

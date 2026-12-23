@@ -71,7 +71,8 @@
 | 11 | `/roadmap` | Roadmap |
 | 12 | `/team` | Team |
 
-Plus `/team/:slug` for each of the twenty-eight members, and a 404 that lists all twelve doors.
+- **Routes:** **15 listed routes (`01-15`)** plus **1 unlisted footer-only route (`/notepad`)** and a 404 page.
+- **Polarity:** **Sun (Light / Vintage Paper `#F4F1EA`)** with `IBM Plex Serif` + organic oval/hand-drawn shapes vs. **Moon (Dark / Modern Obsidian `#09090B`)** with `IBM Plex Sans` + crisp `0px` sharp squares.
 
 ---
 
