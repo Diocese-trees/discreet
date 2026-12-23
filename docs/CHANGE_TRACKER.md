@@ -32,7 +32,10 @@
 | 16 | `405f698` | Major | **P2** | Upgrade Brand Kit & Personality to v2.0 | Rebuilt both docs modeled on the Advegen v2.0 deck/guide architecture, tailored strictly to D I S C R E E T. | `docs/BRAND_KIT.md`, `docs/BRAND_PERSONALITY.md` | — |
 | 17 | `d3d23c5` | Major | **P1** | Generate 15-page Multi-Screen Audit PDF | Captured 48 live uncropped screenshots (Desktop + Mobile, Light + Dark) with real DOM telemetry and unbiased findings. | — | **Added:** `docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf` |
 | 18 | `bf83495` | Major | **P1** | Add official Light & Dark brand marks | Stored official amber (Light/Fire) and monochrome (Dark/Water) clasped-hands marks in `public/brand/` and updated Brand Kit v2.0. | `docs/BRAND_KIT.md`, `docs/CHANGE_TRACKER.md` | **Added:** `public/brand/discreet-mark-light.jpg`, `public/brand/discreet-mark-dark.jpg` |
-| 19 | *(next)* | Major | **P1** | Deploy official marks + dark-mode glitch | Wired `discreet-mark-light.jpg` and `discreet-mark-dark.jpg` into `Logo.tsx`, removed duplicate clipped wordmark, added subtle Water dark-mode glitch animation. | `src/components/Logo.tsx`, `src/index.css`, `docs/CHANGE_TRACKER.md` | — |
+| 19 | `dc35529` | Major | **P1** | Deploy official marks + dark-mode glitch | Wired `discreet-mark-light.jpg` and `discreet-mark-dark.jpg` into `Logo.tsx`, removed duplicate clipped wordmark, added subtle Water dark-mode glitch animation. | `src/components/Logo.tsx`, `src/index.css`, `docs/CHANGE_TRACKER.md` | — |
+| 20 | *(next)* | Major | **P0** | Archival Paper / Obsidian surfaces + IBM Plex split | Switched Light Mode to `#F4F1EA` archival paper (`IBM Plex Serif`), Dark Mode to `#09090B` obsidian (`IBM Plex Sans`), installed `@fontsource/ibm-plex-serif` & `ibm-plex-sans`. | `src/index.css`, `src/main.tsx`, `package.json`, `package-lock.json` | — |
+| 21 | *(next)* | Fine-tune | **P1** | Collapse mobile header to 58px & show polarity toggle | Hid wrapped `.nav-cta-bar` on mobile so header stays one crisp `58px` row; kept `.pol-toggle` permanently visible on mobile. | `src/index.css` | — |
+| 22 | *(next)* | Fine-tune | **P1** | Scope glitch to chrome & add `MotionConfig` | Scoped `yin-glitch` strictly to decorative chrome (never body text); wrapped app in `<MotionConfig reducedMotion="user">`. | `src/index.css`, `src/App.tsx`, `docs/CHANGE_TRACKER.md` | — |
 
 ---
 

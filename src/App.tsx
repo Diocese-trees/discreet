@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
 
 /* Each room ships as its own chunk: a first visit downloads the shell,
@@ -28,6 +29,7 @@ function RoutePending() {
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <Suspense fallback={<RoutePending />}>
       <Routes>
         <Route element={<Layout />}>
@@ -47,5 +49,6 @@ export default function App() {
         </Route>
       </Routes>
     </Suspense>
+    </MotionConfig>
   )
 }

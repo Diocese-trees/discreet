@@ -4,3 +4,4 @@ dist-pages/
 dist-offline/
 *.tsbuildinfo
 .DS_Store
+.vercel
