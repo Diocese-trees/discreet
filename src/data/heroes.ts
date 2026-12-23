@@ -21,10 +21,9 @@ export const foundations: Seat[] = [
     feat: 'First Pakistani Nobel laureate in science; unified two of nature’s forces.',
   },
   {
-    n: 'F2', tag: 'THE SOCIAL WORKER', name: 'ABDUL SATTAR EDHI', years: '1928 to 2016',
-    photo: asset('/plates/hero-edhi.jpg'),
-    alt: 'Abdul Sattar Edhi, founder of the Edhi Foundation',
-    feat: 'Built the world’s largest volunteer ambulance network from one room in Karachi.',
+    n: 'F2', tag: 'THE HUMANITARIAN', name: 'ANSAR BURNEY',
+    plate: 'AB',
+    feat: 'Human rights advocate and founder of the Ansar Burney Trust; champion for prisoners and missing persons.',
   },
   {
     n: 'F3', tag: 'THE INNOVATOR', name: 'ASMA JAHANGIR', years: '1952 to 2018',
