@@ -1,40 +1,63 @@
-# D I S C R E E T
+<p align="center">
+  <a href="https://diocese-trees.github.io/discreet/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Diocese-trees/Diocese-trees/main/assets/discreet-logo-dark.jpg">
+      <img src="https://raw.githubusercontent.com/Diocese-trees/Diocese-trees/main/assets/discreet-logo-light.jpg" alt="D I S C R E E T" width="160">
+    </picture>
+  </a>
+</p>
 
-**A career-building initiative. From learner, by learners.**
-Operating across schools, colleges, online spaces and ongoing projects.
+<h1 align="center">D I S C R E E T</h1>
 
-Live site → **https://diocese-trees.github.io/discreet/**
-Documentation → https://diocese-trees.github.io/discreet-documentation/
-Resources → https://diocese-trees.github.io/discreet-resources/
+<h3 align="center">Career advice is not the problem. Direction is.</h3>
+
+<p align="center">
+  A career-building passion project, from learner, by learners. Operating across schools, colleges, online spaces, and ongoing projects. Built with a closed-off team of Dream 11 (aka the Dream Team). The live website is up and needs an update as the work evolves.
+</p>
+
+<p align="center">
+  <a href="https://diocese-trees.github.io/discreet/"><img src="https://img.shields.io/badge/Live%20Site-D%20I%20S%20C%20R%20E%20E%20T-111827?style=flat-square&logo=githubpages&logoColor=white" alt="D I S C R E E T Live"></a>
+  <a href="https://diocese-trees.github.io/discreet-documentation/"><img src="https://img.shields.io/badge/Documentation-Read-374151?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation"></a>
+  <a href="https://diocese-trees.github.io/discreet-resources/"><img src="https://img.shields.io/badge/Resources-Open%20Kit-4b5563?style=flat-square&logo=figma&logoColor=white" alt="Resources"></a>
+</p>
 
 ---
 
-## What this is
+## Live Deployments & Ecosystem Repositories
 
-A twelve-page application built as a single argument: career advice is not the problem,
-direction is. The site is a room, not a brochure — it reads like a dossier, moves like a
-record player, and asks the visitor to choose a polarity before it speaks.
+| Surface | Role | Live URL | GitHub Repository |
+| :--- | :--- | :--- | :--- |
+| **D I S C R E E T Main Site** | 12-page React 19 app, 28 member dossiers, roadmap engine | [diocese-trees.github.io/discreet](https://diocese-trees.github.io/discreet/) | [`Diocese-trees/discreet`](https://github.com/Diocese-trees/discreet) |
+| **Documentation** | Executive Report, Tool Stack, Why D I S C R E E T, architecture | [diocese-trees.github.io/discreet-documentation](https://diocese-trees.github.io/discreet-documentation/) | [`Diocese-trees/discreet-documentation`](https://github.com/Diocese-trees/discreet-documentation) |
+| **Resources** | SVG marks, fillable A4 dossier, press plates, WOFF2 fonts | [diocese-trees.github.io/discreet-resources](https://diocese-trees.github.io/discreet-resources/) | [`Diocese-trees/discreet-resources`](https://github.com/Diocese-trees/discreet-resources) |
 
-Twenty-eight people hold the collective: six masters, eight mentors, fourteen
-creative and operations members. Every one of them has an embedded drawer preview on
-the Team page and a standalone landing page of their own.
+---
+
+## The 60-second tour
+
+- **What it is.** A twelve-page application built as a single argument: career advice is not the problem, direction is. The site is a room, not a brochure. It reads like a dossier, moves like a record player, and asks the visitor to choose a polarity before it speaks.
+- **Who holds it.** Twenty-eight people hold the collective: six masters, eight mentors, fourteen creative and operations members. Every one of them has an embedded drawer preview on the Team page and a standalone landing page of their own.
+- **Current state.** Passion project being built with a closed-off team of Dream 11 (aka the Dream Team). Live website is deployed on GitHub Pages and needs an update.
+- **House rules.** No component library. No gradients. No border radius. One-pixel rules only. No em dashes.
+
+---
 
 ## Stack
 
 - React 19 + TypeScript 5.7
 - Vite 6 (three build profiles: dev, Pages, offline)
 - Tailwind CSS v4 plus a hand-written design system in `src/index.css`
-- Framer Motion (scroll-linked In'yō rotation, shared layout, `AnimatePresence`)
+- Framer Motion (scroll-linked In'yo rotation, shared layout, `AnimatePresence`)
 - React Router 7 (history mode on a server, hash mode on static hosts)
 - Self-hosted `@fontsource` families: Bebas Neue, Special Elite, Pinyon Script, Cormorant Garamond
 - lucide-react icons and hand-authored SVG geometry in `src/components/Graphics.tsx`
 
-No component library. No gradients. No border radius. One-pixel rules only.
+---
 
 ## The twelve pages
 
 | # | Route | Page |
-|---|-------|------|
+| :--- | :--- | :--- |
 | 01 | `/` | Home |
 | 02 | `/why-discreet` | Why D I S C R E E T / Unlearn |
 | 03 | `/mission-vision-goal` | Mission · Vision · Goal |
@@ -50,44 +73,46 @@ No component library. No gradients. No border radius. One-pixel rules only.
 
 Plus `/team/:slug` for each of the twenty-eight members, and a 404 that lists all twelve doors.
 
+---
+
 ## Polarity system
 
 A global toggle sets `data-mode` on the document root:
 
-- **Yin** — black field, white ink
-- **Yang** — white field, black ink
-- **Gray Equilibrium** — alternating split sections, driven by a CSS `:nth-child(even)` rule
+- **Yin**: black field, white ink
+- **Yang**: white field, black ink
+- **Gray Equilibrium**: alternating split sections, driven by a CSS `:nth-child(even)` rule
 
-The choice persists in `localStorage`. An SVG In'yō mark rotates with scroll progress and
-inverts with the mode. Cards invert on magnetic hover over `0.35s cubic-bezier(0.22,1,0.36,1)`.
+The choice persists in `localStorage`. An SVG In'yo mark rotates with scroll progress and inverts with the mode. Cards invert on magnetic hover over `0.35s cubic-bezier(0.22,1,0.36,1)`.
+
+---
 
 ## Member dossier system
 
-`src/data/team.ts` is the single source of truth for the roster. Each member record feeds
-two surfaces:
+`src/data/team.ts` is the single source of truth for the roster. Each member record feeds two surfaces:
 
-1. **Embedded preview** — a split drawer inside `/team` that preserves page scroll, shows
-   polarity badge, typewriter quote, domain, capability list and a link out.
-2. **Standalone page** — `/team/:slug` with monogram hero, monumental name, role,
-   signature philosophy, balance meter, proof, and a typewriter inquiry form.
+1. **Embedded preview**: a split drawer inside `/team` that preserves page scroll, shows polarity badge, typewriter quote, domain, capability list, and a link out.
+2. **Standalone page**: `/team/:slug` with monogram hero, monumental name, role, signature philosophy, balance meter, proof, and a typewriter inquiry form.
 
 Adding a member means adding one object to `team` and nothing else.
 
+---
+
 ## Roadmap engine
 
-A four-step instrument — arena, unlearn checklist, skills audit, polarity calibration —
-that ends in a monochrome typewriter dossier: a 30/60/90 day plan, recommended guides,
-and a venue sequence. The dossier prints to A4 and downloads as a self-contained HTML file.
+A four-step instrument (arena, unlearn checklist, skills audit, polarity calibration) that ends in a monochrome typewriter dossier: a 30/60/90 day plan, recommended guides, and a venue sequence. The dossier prints to A4 and downloads as a self-contained HTML file.
+
+---
 
 ## Scripts
 
 ```bash
 npm install
 npm run dev            # local development
-npm run build          # server build → dist/
+npm run build          # server build -> dist/
 npm run preview        # preview the build on :4173
-npm run build:pages    # GitHub Pages build → dist-pages/ (hash routing, relative base)
-npm run build:offline  # single-file IIFE build → dist-offline/ (opens from file://)
+npm run build:pages    # GitHub Pages build -> dist-pages/ (hash routing, relative base)
+npm run build:offline  # single-file IIFE build -> dist-offline/ (opens from file://)
 ```
 
 ## Deployment
@@ -98,22 +123,3 @@ The live site is served from the `gh-pages` branch by GitHub Pages.
 npm run build:pages
 # publish the contents of dist-pages/ to gh-pages
 ```
-
-`scripts/finish-pages.mjs` rewrites the base tag to `./` so the bundle works at a
-repository sub-path, and `VITE_ROUTER=hash` keeps deep links alive without a 404 fallback.
-
-## Design rules
-
-- UI is restricted to `#000`, `#fff`, `#141414`, `#2B2B2B`, `#6E6E6E`, `#C4C4C4`, `#F4F4F4`.
-- Dark plates (`#4A040E` oxblood, `#0A1628` abyss, `#1E1326` aubergine) are used only inside visual frames.
-- Bebas Neue for display, Special Elite for typewriter metadata, Pinyon Script for signatures, Cormorant Garamond italic for poetic notes.
-- Borders are 1px. Radius is 0. Shadows are not used.
-
-## Attribution
-
-Designed by **Afshan Sohrab** — Master of Yin. The attribution is permanent and appears in
-the footer of every page.
-
----
-
-Built between Karachi and the internet. `growth.discreet@gmail.com`
