@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:clean": "node scripts/clean-cache.mjs && vite",
+    "clean": "node scripts/clean-cache.mjs",
     "build": "tsc -b && vite build",
+    "build:clean": "node scripts/clean-cache.mjs && tsc -b && vite build",
     "build:pages": "tsc -b && VITE_ROUTER=hash vite build --outDir dist-pages && node scripts/finish-pages.mjs",
     "build:offline": "vite build --config vite.offline.config.ts && node scripts/finish-offline.mjs",
     "preview": "vite preview",
