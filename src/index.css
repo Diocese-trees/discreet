@@ -1057,3 +1057,13 @@ footer nav,
 footer .flex-wrap {
   gap: 10px 18px;
 }
+
+/* Clean un-underlined, aligned footer links */
+footer a,
+footer button {
+  text-decoration: none !important;
+  line-height: 1.4;
+}
+footer .flex-wrap {
+  align-items: center;
+}
