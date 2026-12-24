@@ -18,6 +18,7 @@ const MentorsUncommitted = lazy(() => import('./pages/MentorsUncommitted'))
 const ThankYou = lazy(() => import('./pages/ThankYou'))
 const Ikigai = lazy(() => import('./pages/Ikigai'))
 const Notepad = lazy(() => import('./pages/Notepad'))
+const Docs = lazy(() => import('./pages/Docs'))
 const Partners = lazy(() => import('./pages/Partners'))
 const Projects = lazy(() => import('./pages/Projects'))
 const Roadmap = lazy(() => import('./pages/Roadmap'))
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/ikigai" element={<Ikigai />} />
           <Route path="/you" element={<Notepad />} />
           <Route path="/notepad" element={<Notepad />} />
+          <Route path="/docs" element={<Docs />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
