@@ -57,14 +57,9 @@ export default function Heroes() {
     <>
       <PageHead
         n="05"
-        kicker="THE HALL OF HEROES / THE BAR WE INTEND TO MATCH"
-        title={<>THE<br />HEROES.</>}
-        lede={
-          <>
-            DISCREET’s major goal is parity: to achieve the feats once achieved by heroes. Twenty seats stand in this hall. Fifteen are held. Four are still open. One, in the center, is reserved for you.
-          </>
-        }
-        ghost="THE FEAT IS THE STANDARD."
+        kicker=""
+        title="THE HEROES."
+        lede="Parity with the feats of Pakistan's heroes. One seat is reserved for you."
       />
 
       {/* the foundations: the four the goal is named after */}
@@ -78,6 +73,9 @@ export default function Heroes() {
             <div className="hall-grid hall-grid--4">
               {foundations.map((s) => <HallCard key={s.n} s={s} />)}
             </div>
+            <p className="mono-label faint" style={{ marginTop: 22 }}>
+              THE HALL OF HEROES / THE BAR WE INTEND TO MATCH
+            </p>
           </Reveal>
         </div>
       </section>
