@@ -29,9 +29,6 @@
   },
   "devDependencies": {
     "@fontsource/bebas-neue": "^5.1.0",
-    "@fontsource/cormorant-garamond": "^5.1.0",
-    "@fontsource/pinyon-script": "^5.1.0",
-    "@fontsource/special-elite": "^5.1.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
