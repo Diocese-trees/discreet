@@ -699,7 +699,7 @@ html[data-mode="yin"] .logo:not(.logo--paper) {
   padding-inline: 18px;
   color: var(--fg);
 }
-.marquee span em { font-family: "Cormorant Garamond", serif; font-style: italic; text-transform: none; letter-spacing: 0; }
+.marquee span em { font-family: "IBM Plex Serif", serif; font-style: italic; text-transform: none; letter-spacing: 0; }
 .marquee .sep { color: var(--dim); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -829,9 +829,9 @@ html[data-mode="yin"] .logo:not(.logo--paper) {
 /* ---------- footer ---------- */
 .footer { border-top: 1px solid var(--line); background: var(--bg); color: var(--fg); padding-top: clamp(72px, 8vw, 120px); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: clamp(40px, 5vw, 72px); padding-bottom: clamp(56px, 6vw, 88px); }
-.footer-link { font-family: "Cormorant Garamond", Georgia, serif; font-size: .98rem; letter-spacing: .02em; color: var(--muted); display: flex; align-items: center; min-height: 36px; padding-block: 6px; transition: color .2s, transform .2s; }
+.footer-link { font-family: "IBM Plex Serif", serif; font-size: .98rem; letter-spacing: .02em; color: var(--muted); display: flex; align-items: center; min-height: 36px; padding-block: 6px; transition: color .2s, transform .2s; }
 .footer-link:hover { color: var(--fg); transform: translateX(4px); }
-.signature { font-family: "Pinyon Script", cursive; font-size: clamp(2.1rem, 3vw, 2.8rem); line-height: .95; }
+.signature { font-family: "IBM Plex Serif", serif; font-style: italic; font-size: clamp(2.1rem, 3vw, 2.8rem); line-height: .95; }
 .footer-connect { border-top: 1px solid var(--line); padding-block: clamp(28px, 3.2vw, 40px); display: flex; justify-content: space-between; gap: 36px; flex-wrap: wrap; align-items: flex-start; }
 .footer-connect-group { display: flex; flex-direction: column; gap: 14px; }
 .footer-mini { font-family: "IBM Plex Serif", serif; font-size: .95rem; letter-spacing: .02em; color: var(--muted); border: 0; text-decoration: none; transition: color .2s ease; }
@@ -842,7 +842,7 @@ html[data-mode="yin"] .logo:not(.logo--paper) {
 .soc-btn--pending:hover { background: transparent; color: var(--muted); border-color: var(--line); }
 .footer-credit { border-top: 1px solid var(--line); padding-block: clamp(28px, 3.2vw, 40px); display: flex; align-items: center; gap: clamp(18px, 2.5vw, 32px); flex-wrap: wrap; }
 .footer-signature { font-size: clamp(1.9rem, 2.5vw, 2.4rem); flex: none; }
-.footer-credit-text { font-family: "Cormorant Garamond", Georgia, serif; font-size: .96rem; line-height: 1.55; color: var(--muted); max-width: 64ch; }
+.footer-credit-text { font-family: "IBM Plex Serif", serif; font-size: .96rem; line-height: 1.55; color: var(--muted); max-width: 64ch; }
 .footer-base {
   border-top: 1px solid var(--line);
   padding-block: 26px 32px;
@@ -925,7 +925,7 @@ html[data-mode="yin"] .logo:not(.logo--paper) {
 .hall-you .hall-plate { border: 1px solid rgba(255,255,255,.4); }
 .hall-you .hall-plate--you .display { font-size: clamp(2.6rem, 5vw, 4.2rem); opacity: 1; }
 .hall-you .hall-feat { opacity: .88; }
-.hall-you .hall-years { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; text-transform: none; font-size: 1rem; letter-spacing: 0; }
+.hall-you .hall-years { font-family: "IBM Plex Serif", serif; font-style: italic; text-transform: none; font-size: 1rem; letter-spacing: 0; }
 
 /* ---------- command palette ---------- */
 .nav-search { width: auto; padding-inline: 9px; gap: 4px; }

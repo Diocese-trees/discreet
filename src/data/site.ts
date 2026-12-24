@@ -18,6 +18,11 @@ export const pages: PageMeta[] = [
   { n: '13', path: '/ikigai', label: 'Ikigai', desc: '4-Pillar Direction Instrument' },
   { n: '14', path: '/you', label: 'You', desc: 'Your Blank Scratchpad' },
   { n: '15', path: '/thank-you', label: 'Thank You', desc: 'Archival Gratitude Letter' },
+  { n: '16', path: '/partners', label: 'Partners', desc: 'Official Ecosystem Partners' },
+  { n: '17', path: '/brands', label: 'Brands', desc: 'Allied Brands & Wings' },
+  { n: '18', path: '/contact', label: 'Dial Us', desc: 'Meeting with Master of Gray' },
+  { n: '19', path: '/notepad', label: 'Take Notes', desc: 'Offline Local Scratchpad' },
+  { n: '20', path: '/docs', label: 'Docs', desc: 'Documentation Library' },
 ]
 
 export const arenas = [
