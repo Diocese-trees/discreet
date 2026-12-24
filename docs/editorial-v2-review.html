@@ -7,25 +7,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 <style>
   :root[data-mode="sun"] {
-    --bg: #f4f1ea; --surface: #faf8f4; --fg: #1a1918; --muted: #5b5750; --line: #ddd6c8; --radius: 16px;
+    --frame: #ffffff;
+    --bg: #f4f1ea;
+    --surface: #f4f1ea;
+    --fg: #1a1918;
+    --muted: #5b5750;
+    --line: #ddd6c8;
+    --radius: 16px;
+    --scroll-thumb: #c8bfb0;
     --quote-bg: rgba(26, 25, 24, 0.04);
     --font-body: "IBM Plex Serif", Georgia, serif;
   }
   :root[data-mode="moon"] {
-    --bg: #09090b; --surface: #111114; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --radius: 0px;
+    --frame: #000000;
+    --bg: #09090b;
+    --surface: #09090b;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --line: #27272a;
+    --radius: 0px;
+    --scroll-thumb: #3f3f46;
     --quote-bg: rgba(255, 255, 255, 0.05);
     --font-body: "IBM Plex Sans", system-ui, sans-serif;
   }
+
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  html, body { margin: 0; height: 100%; background: var(--frame); color: var(--fg); font-family: var(--font-body); transition: background-color 0.25s ease, color 0.25s ease; }
   body { display: flex; overflow: hidden; }
 
   aside {
     width: 270px; flex-shrink: 0; border-right: 1px solid var(--line);
     padding: 20px 18px; height: 100vh; overflow-y: auto;
-    background: var(--bg); font-family: "IBM Plex Sans", sans-serif;
+    background: var(--frame); font-family: "IBM Plex Sans", sans-serif;
     display: flex; flex-direction: column;
-    transition: width 0.2s ease, padding 0.2s ease, opacity 0.15s ease;
+    transition: width 0.22s ease, padding 0.22s ease, opacity 0.18s ease, background-color 0.25s ease;
     scrollbar-width: none;
   }
   aside::-webkit-scrollbar { display: none; }
@@ -37,8 +52,11 @@
     background: transparent; color: var(--fg); border: 1px solid var(--line);
     border-radius: var(--radius); width: 32px; height: 32px; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
-  .icon-btn:hover { background: var(--fg); color: var(--bg); }
+  .icon-btn:hover { background: var(--fg); color: var(--frame); }
+  .icon-btn:active { transform: scale(0.94); }
+
   .index-label { font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; min-width: 220px; }
   nav { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
   .nav-item {
@@ -46,51 +64,74 @@
     color: var(--muted); border: 1px solid transparent; border-radius: var(--radius);
     font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 500;
     letter-spacing: 0.08em; cursor: pointer; line-height: 1.3;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
   .nav-item:hover { color: var(--fg); border-color: var(--line); }
   .nav-item.active { color: var(--fg); background: var(--surface); border-color: var(--line); font-weight: 700; }
 
-  .workspace { flex: 1; display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+  .workspace { flex: 1; display: flex; flex-direction: column; height: 100vh; min-width: 0; background: var(--frame); }
   .toolbar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 12px 24px; border-bottom: 1px solid var(--line);
-    background: var(--bg); flex-shrink: 0; font-family: "IBM Plex Sans", sans-serif;
+    background: var(--frame); flex-shrink: 0; font-family: "IBM Plex Sans", sans-serif;
+    transition: background-color 0.25s ease;
   }
   .toolbar-group { display: flex; align-items: center; gap: 8px; }
   .zoom-readout { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); min-width: 42px; text-align: center; }
 
-  main { flex: 1; overflow-y: auto; overflow-x: auto; padding: 32px 40px 64px; }
-  .stage { max-width: 860px; margin: 0 auto; transform-origin: top center; transition: zoom 0.12s ease; }
+  /* Theme-matched custom scrollbar on reading window */
+  main {
+    flex: 1; overflow-y: auto; overflow-x: auto; padding: 36px 40px 72px;
+    background: var(--frame);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+    transition: background-color 0.25s ease;
+  }
+  main::-webkit-scrollbar { width: 8px; height: 8px; }
+  main::-webkit-scrollbar-track { background: transparent; }
+  main::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: var(--radius); }
+  main::-webkit-scrollbar-thumb:hover { background: var(--muted); }
 
+  .stage { max-width: 840px; margin: 0 auto; transition: zoom 0.12s ease; }
+
+  @keyframes docIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .doc-card {
     display: none; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 34px 38px;
+    border-radius: var(--radius); padding: 36px 40px;
+    transition: background-color 0.25s ease, border-radius 0.2s ease;
   }
-  .doc-card.active { display: block; }
+  .doc-card.active { display: block; animation: docIn 0.22s ease both; }
+
   h1, h2, h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; color: var(--fg); }
   h1 { font-size: 40px; letter-spacing: 0.08em; margin: 0 0 6px; line-height: 1; }
-  h2 { font-size: 22px; letter-spacing: 0.08em; margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); line-height: 1.1; }
+  h2 { font-size: 22px; letter-spacing: 0.08em; margin: 30px 0 10px; line-height: 1.1; }
   h3 { font-size: 17px; letter-spacing: 0.06em; margin: 18px 0 6px; line-height: 1.15; }
   .doc-subtitle { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
   .doc-tag {
     font-family: "IBM Plex Sans", sans-serif; font-size: 10px; font-weight: 700;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-    margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    margin: 0 0 24px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
   }
-  p, li { font-size: 14px; line-height: 1.68; color: var(--fg); }
+  p, li { font-size: 14px; line-height: 1.7; color: var(--fg); }
   ul, ol { padding-left: 20px; }
   code { font-family: monospace; font-size: 12px; padding: 1px 5px; border: 1px solid var(--line); }
   blockquote {
-    margin: 16px 0; padding: 14px 18px;
+    margin: 18px 0; padding: 14px 18px;
     border-left: 3px solid var(--fg);
     background: var(--quote-bg);
     color: var(--fg);
   }
   blockquote p { margin: 0; color: var(--fg); }
-  hr { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
   table { width: 100%; border-collapse: collapse; margin: 14px 0; font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; }
   th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--fg); }
   th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -100,8 +141,7 @@
     <button type="button" class="icon-btn" id="modeBtn" title="Toggle Sun / Moon" aria-label="Toggle theme" onclick="toggleMode()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
   </div>
   <div class="index-label">INDEX (12 DOCUMENTS)</div>
-  <nav>
-    <button type="button" class="nav-item active" data-idx="0" onclick="showDoc(0)">01 BRAND KIT</button>
+  <nav><button type="button" class="nav-item active" data-idx="0" onclick="showDoc(0)">01 BRAND KIT</button>
 <button type="button" class="nav-item" data-idx="1" onclick="showDoc(1)">02 BRAND PERSONALITY</button>
 <button type="button" class="nav-item" data-idx="2" onclick="showDoc(2)">03 CONTENT STRATEGY</button>
 <button type="button" class="nav-item" data-idx="3" onclick="showDoc(3)">04 CONTENT PILLARS</button>
@@ -112,8 +152,7 @@
 <button type="button" class="nav-item" data-idx="8" onclick="showDoc(8)">09 PRIVACY POLICY</button>
 <button type="button" class="nav-item" data-idx="9" onclick="showDoc(9)">10 TERMS AND CONDITIONS</button>
 <button type="button" class="nav-item" data-idx="10" onclick="showDoc(10)">11 GOVERNANCE</button>
-<button type="button" class="nav-item" data-idx="11" onclick="showDoc(11)">12 EDITORIAL ESSAYS</button>
-  </nav>
+<button type="button" class="nav-item" data-idx="11" onclick="showDoc(11)">12 EDITORIAL ESSAYS</button></nav>
 </aside>
 <div class="workspace">
   <header class="toolbar">
@@ -128,15 +167,13 @@
     </div>
   </header>
   <main id="reader">
-    <div class="stage" id="stage">
-      <article class="doc-card active" id="01_BRAND_KIT" data-idx="0">
+    <div class="stage" id="stage"><article class="doc-card active" id="01_BRAND_KIT" data-idx="0">
   <h1>D I S C R E E T</h1>
 <p class="doc-subtitle">Finalized Brand Identity &amp; Visual System</p>
 <div class="doc-tag">FILE 01 / 12 · 01_BRAND_KIT.md</div>
 <p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
 <p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
 <p><strong>Credits:</strong> Design by Afshan Sohrab · Logo by Afshan Sohrab &amp; Noorie</p>
-<hr />
 <h2>01 · Strategic Evolution</h2>
 <ul>
 <li><strong>What we retire:</strong> Excessive shapes, cluttered tables, unreadable polarity-inverted buttons, transparent bleeding headers, <code>Special Elite</code>, <code>Pinyon Script</code>, <code>Cormorant Garamond</code>, <code>Discreet-Brand-Kit.pdf</code> (v1.0), and noisy corporate filler.</li>
@@ -146,7 +183,6 @@
 <li><strong>Moon (<code>yin</code> / Dark / Modern Obsidian):</strong> <code>#09090B</code> ground, <code>#E4E4E7</code> ink, <code>#27272A</code> hairlines, <code>Bebas Neue</code> + <code>IBM Plex Sans</code>, strict <code>0px</code> sharp squares, flat <code>1px</code> rules, crisp geometric Yin/Yang emblem. Carries the symbol of <strong>Water</strong> with a subtle scoped glitch animation.</li>
 <li><strong>Gray:</strong> Holds synthesis and competes directly against false flags, hollow promises, and deceptive disclaimers.</li>
 </ul>
-<hr />
 <h2>02 · Official Logo Suite &amp; Integrity Rules</h2>
 <p>Official background-matched lockups (stored in <code>public/brand/</code>):</p>
 <ol>
@@ -162,14 +198,12 @@
 <li>Do not clip, stretch, rotate arbitrarily, or add unapproved drop shadows.</li>
 <li>On formal blank/stationery document templates, omit the logo mark, gray eyebrow lip, and background blob so documents stay clean and print-ready.</li>
 </ul>
-<hr />
 <h2>03 · Finalized Typography</h2>
 <ul>
 <li><strong>Display / Headings:</strong> <code>Bebas Neue</code> (uppercase, tight leading, architectural scale)</li>
 <li><strong>Editorial / Serif Body:</strong> <code>IBM Plex Serif</code> (calm reading rhythm, vintage print anchor, weights <code>400/500/600/700</code> + italics)</li>
 <li><strong>UI / Navigation / Sans:</strong> <code>IBM Plex Sans</code> (crisp file-system clarity, modern anchor, weights <code>400/500/600/700</code> + italics)</li>
 </ul>
-<hr />
 <h2>04 · Color System &amp; Contrast Governance</h2>
 <p>Primary monochrome foundation paired with <strong>restrained high-signal accents</strong> used only to make a point:</p>
 <table><thead><tr><th>Token</th><th>Role</th><th>Contrast Rule</th></tr></thead><tbody>
@@ -180,7 +214,6 @@
 <tr><td>Emerald Green <code>#10B981</code></td><td>Verified proof, approved rooms, completed steps</td><td>Fill / badge or dark text</td></tr>
 <tr><td>Cyan / Teal <code>#06B6D4</code> / <code>#0D9488</code></td><td>Links, systems, online Pakistan layer</td><td>AA check before small text</td></tr>
 </tbody></table>
-<hr />
 <h2>05 · Digital &amp; Navigation Architecture</h2>
 <ul>
 <li><strong>Header &amp; Footer:</strong> Opaque, spacious, structured like a library directory / file system.</li>
@@ -188,7 +221,6 @@
 <li><strong>Audio:</strong> Opt-in ambient sound toggle (<code>Volume2</code> / <code>VolumeX</code>, persisted as <code>discreet-sound</code> in <code>localStorage</code> inside <code>try/catch</code>), streaming lazily from <code>/api/audio</code>.</li>
 <li><strong>Dual Framing:</strong> Every page states both <strong>what D I S C R E E T is</strong> and <strong>what it is not</strong>.</li>
 </ul>
-<hr />
 <h2>06 · Interactive States &amp; Semantic Alerts</h2>
 <ul>
 <li><strong>Default:</strong> Clean hairline border, crisp monochrome contrast.</li>
@@ -204,7 +236,6 @@
 <p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
 <p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
 <p><strong>Credits:</strong> Design by Afshan Sohrab · Logo by Afshan Sohrab &amp; Noorie</p>
-<hr />
 <h2>01 / The Foundation</h2>
 <p>D I S C R E E T is a career-building initiative from learner, by learners. Career advice is not the problem. Direction is.</p>
 <p>Its personality is expressed through three connected dimensions:</p>
@@ -215,7 +246,6 @@
 </tbody></table>
 <p><strong>Brand Signature:</strong> <em>from learner, by learners</em></p>
 <p><strong>Guiding Philosophy:</strong> <em>Unlearn. Add less. Subtract more.</em></p>
-<hr />
 <h2>02 / Six Defining Traits</h2>
 <table><thead><tr><th>Trait</th><th>Definition</th><th>Observable Behaviour</th></tr></thead><tbody>
 <tr><td><strong>Clear</strong></td><td>Reduces confusion during navigation or reading.</td><td>Uses file-system clarity, plain language, and direct CTAs.</td></tr>
@@ -227,7 +257,6 @@
 </tbody></table>
 <p><strong>The Balance:</strong></p>
 <p>Minimalist, not empty; direct, not cold; ambitious, not delusional; vintage in discipline, modern in execution.</p>
-<hr />
 <h2>03 / Verbal Personality</h2>
 <table><thead><tr><th>Voice Quality</th><th>Do</th><th>Avoid</th></tr></thead><tbody>
 <tr><td><strong>Direct</strong></td><td>Lead with the conclusion, then the breakdown, then the caveat.</td><td>Throat-clearing, buzzwords, or fake warmth.</td></tr>
@@ -240,7 +269,6 @@
 <li><strong>Generic:</strong> "We empower ambitious youth to unlock their limitless potential through transformative mentorship."</li>
 <li><strong>D I S C R E E T:</strong> "Career advice is not the problem. Direction is. Strip the borrowed script, ship one piece of proof, and show up to a room that expects work."</li>
 </ul>
-<hr />
 <h2>04 / Visual &amp; Behavioural Expression</h2>
 <ul>
 <li><strong>Typography:</strong> <code>Bebas Neue</code> (display), <code>IBM Plex Serif</code> (editorial body), <code>IBM Plex Sans</code> (UI/navigation).</li>
@@ -248,7 +276,6 @@
 <li><strong>Accents:</strong> Use bright red, neon yellow, emerald green, and cyan/teal sparingly to punctuate decisions, refusals, and status.</li>
 <li><strong>Navigation:</strong> Always behave like a calm, readable library directory.</li>
 </ul>
-<hr />
 <h2>05 / Decision Filter</h2>
 <p>Before publishing any page, post, dossier, or partnership:</p>
 <ol>
@@ -267,7 +294,6 @@
 <p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
 <p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
 <p><strong>Status:</strong> Active baseline for web copy, social posts, workshops, and printed dossiers.</p>
-<hr />
 <h2>Core Thesis</h2>
 <p>Career advice is not the problem. Direction is.</p>
 <p>D I S C R E E T is a learner-built initiative that removes borrowed scripts, replaces passive consumption with proof of work, and holds space for people willing to build.</p>
@@ -300,7 +326,6 @@
 <div class="doc-tag">FILE 04 / 12 · 04_CONTENT_PILLARS.md</div>
 <p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
 <p>Five repeatable pillars keep every page, post, workshop, and dossier aligned with the same voice.</p>
-<hr />
 <h2>1. The Unlearn Doctrine</h2>
 <ul>
 <li>What it covers: Dismantling herd-mentality career myths, certificate chasing, and permission-seeking.</li>
@@ -359,7 +384,6 @@
 <div class="doc-tag">FILE 06 / 12 · 06_HEROES_BREAKDOWN.md</div>
 <p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
 <p><strong>Route:</strong> <code>/heroes</code> (<code>https://growth-discreet.vercel.app/heroes</code>)</p>
-<hr />
 <h2>01 · The 4 Foundations (Above the Fold)</h2>
 <table><thead><tr><th>Seat</th><th>Archetype Rule</th><th>Hero</th><th>Gender</th></tr></thead><tbody>
 <tr><td><strong>F1</strong></td><td><strong>Birth of Pakistan</strong></td><td><strong>Jamshed Nusserwanjee Mehta</strong> ("Jamshed Bhai")</td><td>Male</td></tr>
@@ -370,7 +394,6 @@
 <blockquote>
 <p><strong>Charter Plaque Note:</strong> Formally acknowledges the <strong>Khawaja Sira</strong> community as state-recognized citizens of Pakistan alongside the 50/50 core balance.</p>
 </blockquote>
-<hr />
 <h2>02 · The Domain Directory (<code>D-01</code> to <code>D-11</code>)</h2>
 <ul>
 <li><strong><code>D-01</code> Music:</strong> Noor Jehan, Abida Parveen, Mai Dhai, Shehzad Roy, Hadiqa Kiani, Ali Gul Pir</li>
@@ -385,7 +408,6 @@
 <li><strong><code>D-10</code> Leadership:</strong> SP Singha <em>(cross-tagged)</em>, Khan Abdul Ghaffar Khan <em>(cross-tagged)</em></li>
 <li><strong><code>D-11</code> Market Leaders:</strong> Salman Taseer <em>(cross-tagged)</em> + open verified slot</li>
 </ul>
-<hr />
 <h2>03 · Legacy Mentions (<code>L1</code> to <code>L10</code>)</h2>
 <p>Siddhartha, Marcus Aurelius, Socrates, Diogenes, Albert Camus, Al-Khwarizmi, Ibn Sina, Ibn Battuta, Alexander the Great, Sun Tzu.</p>
 </article>
@@ -395,7 +417,6 @@
 <div class="doc-tag">FILE 07 / 12 · 07_OMISSIONS_POLICY.md</div>
 <p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
 <p><strong>Scope:</strong> Hall of Heroes (<code>/heroes</code>) and Domain Directory (<code>D-01</code> to <code>D-11</code>)</p>
-<hr />
 <h2>Policy Purpose</h2>
 <p>This policy defines who is omitted or removed from the D I S C R E E T Hall of Heroes to preserve clarity, non-controversial public trust, and editorial discipline.</p>
 <h2>Omitted / Removed Names</h2>
@@ -420,7 +441,6 @@
 <div class="doc-tag">FILE 08 / 12 · 08_COUNCIL_POLICY.md</div>
 <p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
 <p><strong>Scope:</strong> Dream Team, Masters Council (<code>/master-of-gray</code>, <code>/master-of-yin</code>, <code>/master-of-yang</code>), and Mentors Council (<code>/mentors</code>, <code>/mentors/uncommitted</code>)</p>
-<hr />
 <h2>01 · Structure of the Council</h2>
 <ul>
 <li><strong>Master of Gray (Synthesis &amp; Direction):</strong> Holds operating thesis, editorial standard, partnerships, and final lock authority across documents and active rosters.</li>
@@ -456,7 +476,6 @@
 <p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
 <p>This document is a draft acknowledged in the website footer. Final legal review is required before full public launch on a custom domain.</p>
 </blockquote>
-<hr />
 <h2>01 · Data Handled Today</h2>
 <ul>
 <li><strong>Client-side <code>localStorage</code> only:</strong> Theme polarity (<code>data-mode</code>), ambient sound preference (<code>discreet-sound</code>), and Roadmap Engine answers stay in the visitor's browser.</li>
@@ -485,7 +504,6 @@
 <p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
 <p>This document is a draft acknowledged in the website footer. Final legal review is required before production launch on a custom domain.</p>
 </blockquote>
-<hr />
 <h2>01 · Scope of D I S C R E E T</h2>
 <p>D I S C R E E T is a learner-built career-building and community initiative operating locally in Karachi and online across Pakistan.</p>
 <h2>02 · Intellectual Property &amp; Credits</h2>
@@ -515,7 +533,6 @@
 <p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
 <p>This document is a draft acknowledged in the website footer. Final governance text is pending review by the core team.</p>
 </blockquote>
-<hr />
 <h2>01 · Stewardship &amp; Authority</h2>
 <ul>
 <li>Mission stewardship, editorial standards, and council seats follow <strong><code>docs/COUNCIL_POLICY.md</code> (v1.0)</strong>.</li>
@@ -539,7 +556,6 @@
 <p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
 <p><strong>Typography:</strong> <code>Bebas Neue</code> (display), <code>IBM Plex Serif</code> (essay body), <code>IBM Plex Sans</code> (metadata &amp; notes)</p>
 <p><strong>Rule:</strong> Zero em-dashes. Short, direct sentences. No filler or corporate clichés.</p>
-<hr />
 <h2>Essay 01 · Career Advice Is Not the Problem. Direction Is.</h2>
 <p>Most students and early-career builders do not lack advice. They are buried in it. Every feed repeats the same recycled checklists: pick a niche, optimize your bio, chase a trending stack, post daily.</p>
 <p>The real gap is subtraction. Without clearing borrowed assumptions, new advice only adds weight to a broken frame. D I S C R E E T exists to slow the room down long enough to ask what you are actually building and why.</p>
@@ -549,8 +565,7 @@
 <h2>Essay 03 · Proof Over Performance</h2>
 <p>A loud profile without proof collapses under one real question. A quiet builder with shipped work does not need hype to hold a room.</p>
 <p>Every page, dossier, and hall entry in D I S C R E E T separates what is verified from what is tentative. If a seat is open, it stays marked open. If a metric is unconfirmed, it stays off the page.</p>
-</article>
-    </div>
+</article></div>
   </main>
 </div>
 <script>
@@ -561,8 +576,13 @@
 
   function showDoc(i) {
     if (i < 0 || i >= total) return;
-    document.querySelectorAll('.doc-card').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
+    document.querySelectorAll('.doc-card').forEach(el => {
+      const isActive = Number(el.dataset.idx) === i;
+      el.classList.toggle('active', isActive);
+    });
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', Number(el.dataset.idx) === i);
+    });
     document.getElementById('reader').scrollTo({ top: 0, behavior: 'smooth' });
   }
   function toggleMode() {
