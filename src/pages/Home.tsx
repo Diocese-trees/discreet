@@ -1,10 +1,15 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, EASE } from '../components/UI'
-import { Logo } from '../components/Logo'
 import { usePolarity } from '../components/Layout'
+
+const HERO_HOOKS = [
+  'Are you still not able to look yourself in the mirror?',
+  'Career counselling, not admission counselling!',
+  'Mentorship is all about ownership.',
+]
 
 const arenaLinks = [
   { n: '01', label: 'Schools', to: '/who-is-it-for' },
@@ -16,21 +21,28 @@ const arenaLinks = [
 export default function Home() {
   const { mode } = usePolarity()
   const [stripMoving, setStripMoving] = useState(true)
+  const hook = useMemo(() => HERO_HOOKS[Math.floor(Math.random() * HERO_HOOKS.length)], [])
 
   return (
     <>
       <section className="hero">
         <div className="wrap" style={{ width: '100%' }}>
-          <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
-            <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">· KARACHI / ONLINE PAKISTAN</span></span>
-            <span className="mono-label faint hidden sm:block">FILE 01 / 15</span>
+          <div style={{ marginTop: 'clamp(16px, 3vw, 36px)', marginBottom: 'clamp(28px, 4.5vw, 48px)' }}>
+            <p
+              className="em-serif"
+              style={{
+                fontSize: 'clamp(1.05rem, 1.5vw, 1.35rem)',
+                fontStyle: 'italic',
+                color: 'var(--muted)',
+                margin: 0,
+              }}
+            >
+              {hook}
+            </p>
           </div>
 
           <div className="hero-grid">
             <div>
-              <div style={{ marginBottom: 'clamp(18px, 2.4vw, 28px)' }}>
-                <Logo size={72} />
-              </div>
               <motion.h1
                 className="wordmark-split"
                 initial={{ opacity: 0, y: 30 }}
