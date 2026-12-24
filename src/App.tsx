@@ -56,6 +56,7 @@ export default function App() {
           <Route path="/you" element={<Notepad />} />
           <Route path="/notepad" element={<Notepad />} />
           <Route path="/docs" element={<Docs />} />
+          <Route path="/docs/:slug" element={<Docs />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

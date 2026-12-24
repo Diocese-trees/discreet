@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import { PanelLeft, ZoomIn, ZoomOut, Maximize2, ExternalLink } from 'lucide-react'
 
 const DOCS_SITE_URL = 'https://diocese-trees.github.io/discreet-documentation/'
@@ -12,10 +12,15 @@ const rawModules = import.meta.glob<string>('../../docs/editorial-v2/*.md', {
 
 interface DocEntry {
   id: string
+  slug: string
   filename: string
   title: string
   subtitle: string
   body: string[]
+}
+
+function toSlug(id: string): string {
+  return id.replace(/^\d+_/, '').toLowerCase().replace(/_/g, '-')
 }
 
 function splitHeader(raw: string): { title: string; subtitle: string } {
@@ -46,11 +51,12 @@ function parseDoc(filename: string, md: string): DocEntry {
     }
     body.push(line)
   }
-  return { id, filename, title, subtitle, body }
+  return { id, slug: toSlug(id), filename, title, subtitle, body }
 }
 
 export default function Docs() {
-  const [params, setParams] = useSearchParams()
+  const { slug } = useParams()
+  const navigate = useNavigate()
   const [collapsed, setCollapsed] = useState(false)
   const [zoom, setZoom] = useState(1)
 
@@ -63,12 +69,11 @@ export default function Docs() {
       .sort((a, b) => a.filename.localeCompare(b.filename))
   }, [])
 
-  const activeId = params.get('doc') || docs[0]?.id || ''
-  const activeIndex = Math.max(0, docs.findIndex((d) => d.id === activeId))
+  const activeIndex = Math.max(0, slug ? docs.findIndex((d) => d.slug === slug) : 0)
   const active = docs[activeIndex]
 
-  const selectDoc = (id: string) => {
-    setParams({ doc: id })
+  const selectDoc = (nextSlug: string) => {
+    navigate(`/docs/${nextSlug}`)
   }
 
   return (
@@ -97,7 +102,7 @@ export default function Docs() {
                 <button
                   key={d.id}
                   type="button"
-                  onClick={() => selectDoc(d.id)}
+                  onClick={() => selectDoc(d.slug)}
                   className={`w-full cursor-pointer border px-3 py-2 text-left text-[11px] tracking-[0.08em] transition ${
                     isActive ? 'font-bold' : 'opacity-70 hover:opacity-100'
                   }`}
@@ -119,14 +124,14 @@ export default function Docs() {
           >
             <button
               type="button"
-              onClick={() => selectDoc('09_PRIVACY_POLICY')}
+              onClick={() => selectDoc('privacy-policy')}
               className="cursor-pointer text-left underline underline-offset-4 opacity-80 hover:opacity-100"
             >
               Privacy Policy
             </button>
             <button
               type="button"
-              onClick={() => selectDoc('10_TERMS_AND_CONDITIONS')}
+              onClick={() => selectDoc('terms-and-conditions')}
               className="cursor-pointer text-left underline underline-offset-4 opacity-80 hover:opacity-100"
             >
               Terms &amp; Conditions
