@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" data-mode="sun">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D I S C R E E T - Documentation Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root[data-mode="sun"] {
+    --bg: #f4f1ea; --surface: #faf8f4; --fg: #1a1918; --muted: #5b5750; --line: #ddd6c8; --radius: 16px;
+    --quote-bg: rgba(26, 25, 24, 0.04);
+    --font-body: "IBM Plex Serif", Georgia, serif;
+  }
+  :root[data-mode="moon"] {
+    --bg: #09090b; --surface: #111114; --fg: #f4f4f5; --muted: #a1a1aa; --line: #27272a; --radius: 0px;
+    --quote-bg: rgba(255, 255, 255, 0.05);
+    --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
+  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  body { display: flex; min-height: 100vh; }
+
+  aside {
+    width: 270px; flex-shrink: 0; border-right: 1px solid var(--line);
+    padding: 24px 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--bg); font-family: "IBM Plex Sans", sans-serif;
+    display: flex; flex-direction: column;
+  }
+  .aside-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .brand { font-family: "Bebas Neue", sans-serif; font-size: 26px; letter-spacing: 0.2em; line-height: 1; }
+  .mode-btn {
+    background: transparent; color: var(--fg); border: 1px solid var(--line);
+    border-radius: var(--radius); width: 34px; height: 34px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .mode-btn:hover { background: var(--fg); color: var(--bg); }
+  .index-label { font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; }
+  nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav-item {
+    text-align: left; width: 100%; padding: 10px 12px; background: transparent;
+    color: var(--muted); border: 1px solid transparent; border-radius: var(--radius);
+    font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; cursor: pointer; line-height: 1.3;
+  }
+  .nav-item:hover { color: var(--fg); border-color: var(--line); }
+  .nav-item.active { color: var(--fg); background: var(--surface); border-color: var(--line); font-weight: 700; }
+
+  main { flex: 1; padding: 36px 48px; max-width: 920px; }
+  .doc-card {
+    display: none; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 34px 38px;
+  }
+  .doc-card.active { display: block; }
+  h1, h2, h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; color: var(--fg); }
+  h1 { font-size: 40px; letter-spacing: 0.08em; margin: 0 0 6px; line-height: 1; }
+  h2 { font-size: 22px; letter-spacing: 0.08em; margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); line-height: 1.1; }
+  h3 { font-size: 17px; letter-spacing: 0.06em; margin: 18px 0 6px; line-height: 1.15; }
+  .doc-subtitle { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 8px; line-height: 1.45; }
+  .doc-tag {
+    font-family: "IBM Plex Sans", sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  p, li { font-size: 14px; line-height: 1.68; color: var(--fg); }
+  ul, ol { padding-left: 20px; }
+  code { font-family: monospace; font-size: 12px; padding: 1px 5px; border: 1px solid var(--line); }
+  blockquote {
+    margin: 16px 0; padding: 14px 18px;
+    border-left: 3px solid var(--fg);
+    background: var(--quote-bg);
+    color: var(--fg);
+  }
+  blockquote p { margin: 0; color: var(--fg); }
+  hr { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; }
+  th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--fg); }
+  th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+
+  .doc-nav {
+    display: flex; justify-content: space-between; margin-top: 32px;
+    padding-top: 18px; border-top: 1px solid var(--line);
+  }
+  .pager {
+    padding: 9px 16px; background: transparent; color: var(--fg);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  }
+  .pager:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+  .pager:disabled { opacity: 0.3; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<aside>
+  <div class="aside-top">
+    <div class="brand">DISCREET</div>
+    <button type="button" class="mode-btn" id="modeBtn" title="Toggle Sun / Moon" aria-label="Toggle theme" onclick="toggleMode()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+  </div>
+  <div class="index-label">INDEX (12 DOCUMENTS)</div>
+  <nav>
+    <button type="button" class="nav-item active" data-idx="0" onclick="showDoc(0)">01 BRAND KIT</button>
+<button type="button" class="nav-item" data-idx="1" onclick="showDoc(1)">02 BRAND PERSONALITY</button>
+<button type="button" class="nav-item" data-idx="2" onclick="showDoc(2)">03 CONTENT STRATEGY</button>
+<button type="button" class="nav-item" data-idx="3" onclick="showDoc(3)">04 CONTENT PILLARS</button>
+<button type="button" class="nav-item" data-idx="4" onclick="showDoc(4)">05 CONTENT MATRIX</button>
+<button type="button" class="nav-item" data-idx="5" onclick="showDoc(5)">06 HEROES BREAKDOWN</button>
+<button type="button" class="nav-item" data-idx="6" onclick="showDoc(6)">07 OMISSIONS POLICY</button>
+<button type="button" class="nav-item" data-idx="7" onclick="showDoc(7)">08 COUNCIL POLICY</button>
+<button type="button" class="nav-item" data-idx="8" onclick="showDoc(8)">09 PRIVACY POLICY</button>
+<button type="button" class="nav-item" data-idx="9" onclick="showDoc(9)">10 TERMS AND CONDITIONS</button>
+<button type="button" class="nav-item" data-idx="10" onclick="showDoc(10)">11 GOVERNANCE</button>
+<button type="button" class="nav-item" data-idx="11" onclick="showDoc(11)">12 EDITORIAL ESSAYS</button>
+  </nav>
+</aside>
+<main>
+  <article class="doc-card active" id="01_BRAND_KIT" data-idx="0">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Finalized Brand Identity &amp; Visual System</p>
+<div class="doc-tag">FILE 01 / 12 · 01_BRAND_KIT.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
+<p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
+<p><strong>Credits:</strong> Design by Afshan Sohrab · Logo by Afshan Sohrab &amp; Noorie</p>
+<hr />
+<h2>01 · Strategic Evolution</h2>
+<ul>
+<li><strong>What we retire:</strong> Excessive shapes, cluttered tables, unreadable polarity-inverted buttons, transparent bleeding headers, <code>Special Elite</code>, <code>Pinyon Script</code>, <code>Cormorant Garamond</code>, <code>Discreet-Brand-Kit.pdf</code> (v1.0), and noisy corporate filler.</li>
+<li><strong>What we establish:</strong> A simplified, minimalist, vintage-modern dichotomy organized like a calm <strong>library directory / file system</strong>.</li>
+<li><strong>Signature polarity:</strong></li>
+<li><strong>Sun (<code>yang</code> / Light / Vintage Paper):</strong> <code>#F4F1EA</code> ground, <code>#1A1918</code> ink, <code>#DDD6C8</code> hairlines, <code>IBM Plex Serif</code> + <code>IBM Plex Sans</code>, <code>9999px</code> pill buttons, <code>18px 22px 20px 16px</code> organic cards, dashed sketched Yin/Yang emblem. Carries the symbol of <strong>Fire</strong> (clarity, action).</li>
+<li><strong>Moon (<code>yin</code> / Dark / Modern Obsidian):</strong> <code>#09090B</code> ground, <code>#E4E4E7</code> ink, <code>#27272A</code> hairlines, <code>Bebas Neue</code> + <code>IBM Plex Sans</code>, strict <code>0px</code> sharp squares, flat <code>1px</code> rules, crisp geometric Yin/Yang emblem. Carries the symbol of <strong>Water</strong> with a subtle scoped glitch animation.</li>
+<li><strong>Gray:</strong> Holds synthesis and competes directly against false flags, hollow promises, and deceptive disclaimers.</li>
+</ul>
+<hr />
+<h2>02 · Official Logo Suite &amp; Integrity Rules</h2>
+<p>Official background-matched lockups (stored in <code>public/brand/</code>):</p>
+<ol>
+<li><strong>Light Surface Lockup (Fire / Paper):</strong> <code>public/brand/discreet-mark-light.jpg</code> (halftone clasped hands inside a crisp black circular ring, bold condensed <code>DISCREET</code> wordmark beneath, signed by Afshan).</li>
+<li><strong>Dark Surface Lockup (Water / Ink):</strong> <code>public/brand/discreet-mark-dark.jpg</code> (monochrome halftone clasped hands inside a crisp white circular ring, white <code>DISCREET</code> wordmark beneath, signed by Afshan).</li>
+<li><strong>Accent Surface Lockup:</strong> High-contrast mark reserved for emphasis plates.</li>
+</ol>
+<p><strong>Clearance, Scale &amp; Don'ts:</strong></p>
+<ul>
+<li>Maintain generous clear space around all four sides of the emblem.</li>
+<li>Do not render below <code>24px</code> digital or <code>8mm</code> print.</li>
+<li>Do not place black-on-black or white-on-white; respect polarity contrast.</li>
+<li>Do not clip, stretch, rotate arbitrarily, or add unapproved drop shadows.</li>
+<li>On formal blank/stationery document templates, omit the logo mark, gray eyebrow lip, and background blob so documents stay clean and print-ready.</li>
+</ul>
+<hr />
+<h2>03 · Finalized Typography</h2>
+<ul>
+<li><strong>Display / Headings:</strong> <code>Bebas Neue</code> (uppercase, tight leading, architectural scale)</li>
+<li><strong>Editorial / Serif Body:</strong> <code>IBM Plex Serif</code> (calm reading rhythm, vintage print anchor, weights <code>400/500/600/700</code> + italics)</li>
+<li><strong>UI / Navigation / Sans:</strong> <code>IBM Plex Sans</code> (crisp file-system clarity, modern anchor, weights <code>400/500/600/700</code> + italics)</li>
+</ul>
+<hr />
+<h2>04 · Color System &amp; Contrast Governance</h2>
+<p>Primary monochrome foundation paired with <strong>restrained high-signal accents</strong> used only to make a point:</p>
+<table><thead><tr><th>Token</th><th>Role</th><th>Contrast Rule</th></tr></thead><tbody>
+<tr><td>Sun Paper <code>#F4F1EA</code> / Ink <code>#1A1918</code></td><td>Primary Light (Fire / Vintage Paper)</td><td>AAA contrast pair</td></tr>
+<tr><td>Moon Obsidian <code>#09090B</code> / Ink <code>#E4E4E7</code></td><td>Primary Dark (Water / Obsidian)</td><td>AAA contrast pair</td></tr>
+<tr><td>Bright Red <code>#E11D48</code></td><td>Refusals, negative iterations, critical alerts</td><td>AA on White / Dark check</td></tr>
+<tr><td>Neon Yellow <code>#FACC15</code></td><td>High-signal callouts &amp; key highlights</td><td><strong>Dark text only</strong> (<code>#09090B</code> on Yellow)</td></tr>
+<tr><td>Emerald Green <code>#10B981</code></td><td>Verified proof, approved rooms, completed steps</td><td>Fill / badge or dark text</td></tr>
+<tr><td>Cyan / Teal <code>#06B6D4</code> / <code>#0D9488</code></td><td>Links, systems, online Pakistan layer</td><td>AA check before small text</td></tr>
+</tbody></table>
+<hr />
+<h2>05 · Digital &amp; Navigation Architecture</h2>
+<ul>
+<li><strong>Header &amp; Footer:</strong> Opaque, spacious, structured like a library directory / file system.</li>
+<li><strong>Motion:</strong> Yin/Yang emblem animates <strong>only on theme toggle</strong> (not on scroll) and respects <code>prefers-reduced-motion</code>. Subtle glitch animation applies exclusively to Moon Mode (Water) decorative chrome without compromising legibility.</li>
+<li><strong>Audio:</strong> Opt-in ambient sound toggle (<code>Volume2</code> / <code>VolumeX</code>, persisted as <code>discreet-sound</code> in <code>localStorage</code> inside <code>try/catch</code>), streaming lazily from <code>/api/audio</code>.</li>
+<li><strong>Dual Framing:</strong> Every page states both <strong>what D I S C R E E T is</strong> and <strong>what it is not</strong>.</li>
+</ul>
+<hr />
+<h2>06 · Interactive States &amp; Semantic Alerts</h2>
+<ul>
+<li><strong>Default:</strong> Clean hairline border, crisp monochrome contrast.</li>
+<li><strong>Hover / Active:</strong> Instant polarity inversion (<code>Fire</code> / <code>Water</code>).</li>
+<li><strong>Focus:</strong> Solid <code>2px</code> high-contrast focus ring.</li>
+<li><strong>Alerts:</strong> Emerald (Approved / Saved), Neon Yellow + Black ink (Tentative / Pending), Bright Red (Refused / Error).</li>
+</ul>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(-1)" disabled>Previous</button>
+    <button type="button" class="pager" onclick="showDoc(1)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="02_BRAND_PERSONALITY" data-idx="1">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Brand Personality</p>
+<div class="doc-tag">FILE 02 / 12 · 02_BRAND_PERSONALITY.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
+<p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
+<p><strong>Credits:</strong> Design by Afshan Sohrab · Logo by Afshan Sohrab &amp; Noorie</p>
+<hr />
+<h2>01 / The Foundation</h2>
+<p>D I S C R E E T is a career-building initiative from learner, by learners. Career advice is not the problem. Direction is.</p>
+<p>Its personality is expressed through three connected dimensions:</p>
+<table><thead><tr><th>Dimension</th><th>Role in the Brand</th><th>How It Shows Up</th></tr></thead><tbody>
+<tr><td><strong>The Unlearner (Yin / Water)</strong></td><td>Depth &amp; restraint</td><td>Strips inherited noise, borrowed scripts, and hollow metrics before building.</td></tr>
+<tr><td><strong>The Builder (Yang / Fire)</strong></td><td>Action &amp; momentum</td><td>Ships real proof of work inside libraries, parks, campuses, and online rooms.</td></tr>
+<tr><td><strong>The Judge (Gray)</strong></td><td>Synthesis &amp; standard</td><td>Holds two truths at once and competes directly against false flags, hollow promises, and deceptive disclaimers.</td></tr>
+</tbody></table>
+<p><strong>Brand Signature:</strong> <em>from learner, by learners</em></p>
+<p><strong>Guiding Philosophy:</strong> <em>Unlearn. Add less. Subtract more.</em></p>
+<hr />
+<h2>02 / Six Defining Traits</h2>
+<table><thead><tr><th>Trait</th><th>Definition</th><th>Observable Behaviour</th></tr></thead><tbody>
+<tr><td><strong>Clear</strong></td><td>Reduces confusion during navigation or reading.</td><td>Uses file-system clarity, plain language, and direct CTAs.</td></tr>
+<tr><td><strong>Minimalist</strong></td><td>Refuses decorative clutter and extra noise.</td><td>Removes unnecessary shapes, bloated tables, and redundant copy.</td></tr>
+<tr><td><strong>Honest</strong></td><td>Separates verified proof from tentative work.</td><td>Marks unconfirmed members and heroes clearly with <code>??</code> / <code>TENTATIVE</code>.</td></tr>
+<tr><td><strong>Composed</strong></td><td>Calm authority without theatrical urgency.</td><td>Uses measured pacing and scroll breaks instead of hype.</td></tr>
+<tr><td><strong>Disciplined</strong></td><td>Holds the standard on every surface.</td><td>Answers both what it is and what it is not on the same page.</td></tr>
+<tr><td><strong>Grounded</strong></td><td>Built for real learners in Pakistan.</td><td>Local rooms in Karachi; accessible online rooms across Pakistan.</td></tr>
+</tbody></table>
+<p><strong>The Balance:</strong></p>
+<p>Minimalist, not empty; direct, not cold; ambitious, not delusional; vintage in discipline, modern in execution.</p>
+<hr />
+<h2>03 / Verbal Personality</h2>
+<table><thead><tr><th>Voice Quality</th><th>Do</th><th>Avoid</th></tr></thead><tbody>
+<tr><td><strong>Direct</strong></td><td>Lead with the conclusion, then the breakdown, then the caveat.</td><td>Throat-clearing, buzzwords, or fake warmth.</td></tr>
+<tr><td><strong>Sharp</strong></td><td>Use short punchy lines alternated with measured analytical sentences.</td><td>Em-dashes, uniform cadence, or 3-bullet fluff triads.</td></tr>
+<tr><td><strong>Honest</strong></td><td>Name what is tentative, dormant, or still in progress.</td><td>Unverified vanity stats or fake completion claims.</td></tr>
+<tr><td><strong>Grounded</strong></td><td>Reference real rooms (libraries, parks, campuses, live online rooms).</td><td>Generic hustle slogans or Western corporate jargon.</td></tr>
+</tbody></table>
+<p><strong>Example: Generic vs. D I S C R E E T</strong></p>
+<ul>
+<li><strong>Generic:</strong> "We empower ambitious youth to unlock their limitless potential through transformative mentorship."</li>
+<li><strong>D I S C R E E T:</strong> "Career advice is not the problem. Direction is. Strip the borrowed script, ship one piece of proof, and show up to a room that expects work."</li>
+</ul>
+<hr />
+<h2>04 / Visual &amp; Behavioural Expression</h2>
+<ul>
+<li><strong>Typography:</strong> <code>Bebas Neue</code> (display), <code>IBM Plex Serif</code> (editorial body), <code>IBM Plex Sans</code> (UI/navigation).</li>
+<li><strong>Polarity:</strong> Sun / Light Mode = <strong>Fire</strong> (Vintage Paper <code>#F4F1EA</code>, clarity, action). Moon / Dark Mode = <strong>Water</strong> (Obsidian <code>#09090B</code>, silence, depth, subtle glitch).</li>
+<li><strong>Accents:</strong> Use bright red, neon yellow, emerald green, and cyan/teal sparingly to punctuate decisions, refusals, and status.</li>
+<li><strong>Navigation:</strong> Always behave like a calm, readable library directory.</li>
+</ul>
+<hr />
+<h2>05 / Decision Filter</h2>
+<p>Before publishing any page, post, dossier, or partnership:</p>
+<ol>
+<li>Is it minimalist and immediately clear?</li>
+<li>Does it avoid em-dashes and corporate fluff?</li>
+<li>Does it state both what it <em>is</em> and what it <em>is not</em>?</li>
+<li>Is every claim, name, and number verified or clearly marked tentative?</li>
+<li>Does it belong in a quiet library directory?</li>
+</ol>
+<p><strong>If the answer is no, revise it before it goes out.</strong></p>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(0)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(2)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="03_CONTENT_STRATEGY" data-idx="2">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Content Strategy</p>
+<div class="doc-tag">FILE 03 / 12 · 03_CONTENT_STRATEGY.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
+<p><strong>Scope:</strong> Local in Karachi · Online across all of Pakistan</p>
+<p><strong>Status:</strong> Active baseline for web copy, social posts, workshops, and printed dossiers.</p>
+<hr />
+<h2>Core Thesis</h2>
+<p>Career advice is not the problem. Direction is.</p>
+<p>D I S C R E E T is a learner-built initiative that removes borrowed scripts, replaces passive consumption with proof of work, and holds space for people willing to build.</p>
+<h2>Voice &amp; Tone Rules</h2>
+<ul>
+<li><strong>Conclusion first:</strong> Lead with the claim, then the proof, then the candid caveat.</li>
+<li><strong>No em-dashes:</strong> Use periods, commas, colons, or middots (<code>·</code>) instead.</li>
+<li><strong>No fluff or corporate clichés:</strong> Avoid generic motivational filler, fake urgency, and unverified metrics.</li>
+<li><strong>Dual framing (Positive + Negative):</strong> Whenever a page states what D I S C R E E T <em>is</em>, it also states what D I S C R E E T <em>is not</em>.</li>
+<li><strong>Regional grounding:</strong> Speak plainly for learners in Karachi (in-person libraries, parks, campuses) and online across Pakistan.</li>
+</ul>
+<h2>Strategic Stance</h2>
+<ul>
+<li><strong>D I S C R E E T does not compete.</strong> It builds a quiet room with a clear standard.</li>
+<li><strong>Master of Gray does compete</strong> with anyone operating on false flags, hollow promises, or deceptive disclaimers.</li>
+</ul>
+<h2>Typography &amp; Surface Alignment</h2>
+<ul>
+<li>Aligned with <code>docs/BRAND_KIT.md</code> (v2.0): <code>Bebas Neue</code> display, <code>IBM Plex Serif</code> editorial body, <code>IBM Plex Sans</code> UI/metadata.</li>
+</ul>
+<h2>Credits</h2>
+<ul>
+<li><strong>Design:</strong> Afshan Sohrab</li>
+<li><strong>Logo:</strong> Afshan Sohrab &amp; Noorie</li>
+</ul>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(1)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(3)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="04_CONTENT_PILLARS" data-idx="3">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Content Pillars</p>
+<div class="doc-tag">FILE 04 / 12 · 04_CONTENT_PILLARS.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
+<p>Five repeatable pillars keep every page, post, workshop, and dossier aligned with the same voice.</p>
+<hr />
+<h2>1. The Unlearn Doctrine</h2>
+<ul>
+<li>What it covers: Dismantling herd-mentality career myths, certificate chasing, and permission-seeking.</li>
+<li>Negative frame: Not anti-education. Anti-autopilot.</li>
+</ul>
+<h2>2. Proof of Work</h2>
+<ul>
+<li>What it covers: Shipped artifacts, live hackshops, portfolio teardowns, and public case studies.</li>
+<li>Negative frame: Not inspiration porn or attendance certificates.</li>
+</ul>
+<h2>3. Polarity &amp; Discipline (Yin · Yang · Gray)</h2>
+<ul>
+<li><strong>Yin (Water / Moon):</strong> Form, silence, craft, depth.</li>
+<li><strong>Yang (Fire / Sun):</strong> Action, ikigai, momentum, outreach.</li>
+<li><strong>Gray:</strong> Synthesis, judgement, law. Holds two truths at once and competes directly against false flags and hollow promises.</li>
+</ul>
+<h2>4. Rooms Over Stages</h2>
+<ul>
+<li>What it covers: Public libraries, open parks, campus circles in Karachi, and live online rooms across Pakistan.</li>
+<li>Negative frame: Not paid conferences, passive lecture halls, or hollow incubation theatre.</li>
+</ul>
+<h2>5. Tentative Heroes &amp; Legacy Thought</h2>
+<ul>
+<li>What it covers: Unanimously respected, non-controversial builders, scientists, athletes, and thinkers (4 Core Foundations + <code>D-01</code> to <code>D-11</code> directory), plus 10 legacy philosophical anchors (Siddhartha, Marcus Aurelius, Socrates, Diogenes, Albert Camus, Al-Khwarizmi, Ibn Sina, Ibn Battuta, Alexander the Great, Sun Tzu).</li>
+<li>Negative frame: Not celebrity worship or unexamined dogma.</li>
+</ul>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(2)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(4)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="05_CONTENT_MATRIX" data-idx="4">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Content Matrix</p>
+<div class="doc-tag">FILE 05 / 12 · 05_CONTENT_MATRIX.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline · Covers all 15 listed routes + unlisted <code>/notepad</code> + <code>/mentors/uncommitted</code>)</p>
+<table><thead><tr><th>#</th><th>Surface / Route</th><th>Primary Pillar</th><th>What It Is</th><th>What It Is Not</th><th>Primary CTA</th></tr></thead><tbody>
+<tr><td>01</td><td>Home (<code>/</code>)</td><td>Unlearn + Proof</td><td>A career-building initiative: local in Karachi, online across Pakistan</td><td>Not a coaching mill or motivational page</td><td>Start the Roadmap Engine</td></tr>
+<tr><td>02</td><td>Why (<code>/why-discreet</code>)</td><td>Unlearn Doctrine</td><td>A refusal of borrowed career scripts</td><td>Not cynicism or anti-degree dogma</td><td>Explore Mission</td></tr>
+<tr><td>03</td><td>Mission (<code>/mission-vision-goal</code>)</td><td>Proof of Work</td><td>Two lines each and one standard anchored to the 4 Foundations (<code>Jamshed</code>, <code>Nazia</code>, <code>Aitzaz</code>, <code>Arfa</code>)</td><td>Not a 10-page corporate deck</td><td>See Who It Is For</td></tr>
+<tr><td>04</td><td>Who (<code>/who-is-it-for</code>)</td><td>Rooms Over Stages</td><td>Four arenas: schools, campuses, online Pakistan, live projects</td><td>Not passive audiences waiting for instructions</td><td>Enter Hall of Heroes</td></tr>
+<tr><td>05</td><td>Heroes (<code>/heroes</code>)</td><td>Tentative Heroes</td><td>4 Core Foundations, Khawaja Sira charter plaque, <code>D-01</code> to <code>D-11</code> directory, 10 Legacy Mentions</td><td>Not a popularity poll or finalized hall of fame</td><td>Meet the Masters</td></tr>
+<tr><td>06</td><td>Master of Gray (<code>/master-of-gray</code>)</td><td>Polarity (Gray)</td><td>Synthesis, judgement, and competition against false flags &amp; promises</td><td>Not neutrality in the face of deception</td><td>Explore Yin</td></tr>
+<tr><td>07</td><td>Master of Yin (<code>/master-of-yin</code>)</td><td>Polarity (Yin)</td><td>Form, silence, depth, and durable craft</td><td>Not hiding forever behind perfectionism</td><td>Explore Yang</td></tr>
+<tr><td>08</td><td>Master of Yang (<code>/master-of-yang</code>)</td><td>Polarity (Yang)</td><td>Action, ikigai, and one shipped artifact</td><td>Not scattered hype with zero finished work</td><td>Meet the Mentors</td></tr>
+<tr><td>09</td><td>Mentors (<code>/mentors</code>)</td><td>Rooms Over Stages</td><td><code>THE TABLE.</code>: Finalized Dream Team &amp; mentor practitioners + <code>3 x ?</code> open plates + <code>ROLL DICE</code></td><td>Not stage speakers reading slides</td><td>View Partners</td></tr>
+<tr><td>10</td><td>Partners (<code>/partners-brands</code>)</td><td>Proof of Work</td><td>Verified community, brand, and ecosystem allies + validated <code>/api/contact</code> intake</td><td>Not logo walls without real rooms</td><td>View Projects</td></tr>
+<tr><td>11</td><td>Projects (<code>/projects-impact</code>)</td><td>Proof of Work</td><td>A ledger of rooms, sprints, and artifacts that happened</td><td>Not a portfolio of intentions</td><td>Build Your Roadmap</td></tr>
+<tr><td>12</td><td>Roadmap (<code>/roadmap</code>)</td><td>Polarity + Proof</td><td>A 4-step calibration producing a 30-60-90 day dossier (<code>/api/roadmap</code> ready)</td><td>Not a generic PDF template or personality quiz</td><td>Print / Share Dossier</td></tr>
+<tr><td>13</td><td>Ikigai (<code>/ikigai</code>)</td><td>Polarity (Yang)</td><td>Browser-local 4-pillar self-reflection stepper (zero outbound tracking)</td><td>Not a clinical diagnosis or cloud-stored quiz</td><td>Reflect &amp; Export</td></tr>
+<tr><td>14</td><td>You (<code>/you</code>)</td><td>Unlearn Doctrine</td><td>Browser-local blank scratchpad for honest notes (zero outbound tracking)</td><td>Not a social feed or public profile</td><td>Write Privately</td></tr>
+<tr><td>15</td><td>Thank You (<code>/thank-you</code>)</td><td>Proof of Work</td><td>Archival gratitude letter crediting builders and contributors</td><td>Not a sales upsell page</td><td>Return Home</td></tr>
+<tr><td>-</td><td>Notepad (<code>/notepad</code>, unlisted footer-only)</td><td>Unlearn Doctrine</td><td>Minimalist distraction-free browser scratchpad</td><td>Not exposed in primary navigation</td><td>Clear / Copy</td></tr>
+<tr><td>-</td><td>Uncommitted Mentors (<code>/mentors/uncommitted</code>)</td><td>Council Policy</td><td>Quiet archive record for vacated/uncommitted mentor seats</td><td>Not active endorsements</td><td>Return to Council</td></tr>
+</tbody></table>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(3)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(5)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="06_HEROES_BREAKDOWN" data-idx="5">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Heroes Breakdown &amp; Charter</p>
+<div class="doc-tag">FILE 06 / 12 · 06_HEROES_BREAKDOWN.md</div>
+<p><strong>Version:</strong> 2.0 (Locked Baseline)</p>
+<p><strong>Route:</strong> <code>/heroes</code> (<code>https://growth-discreet.vercel.app/heroes</code>)</p>
+<hr />
+<h2>01 · The 4 Foundations (Above the Fold)</h2>
+<table><thead><tr><th>Seat</th><th>Archetype Rule</th><th>Hero</th><th>Gender</th></tr></thead><tbody>
+<tr><td><strong>F1</strong></td><td><strong>Birth of Pakistan</strong></td><td><strong>Jamshed Nusserwanjee Mehta</strong> ("Jamshed Bhai")</td><td>Male</td></tr>
+<tr><td><strong>F2</strong></td><td><strong>Gen X</strong></td><td><strong>Nazia Hassan</strong></td><td>Female</td></tr>
+<tr><td><strong>F3</strong></td><td><strong>Gen Z</strong></td><td><strong>Aitzaz Hasan</strong></td><td>Male</td></tr>
+<tr><td><strong>F4</strong></td><td><strong>Undefiable Act</strong></td><td><strong>Arfa Karim</strong></td><td>Female</td></tr>
+</tbody></table>
+<blockquote>
+<p><strong>Charter Plaque Note:</strong> Formally acknowledges the <strong>Khawaja Sira</strong> community as state-recognized citizens of Pakistan alongside the 50/50 core balance.</p>
+</blockquote>
+<hr />
+<h2>02 · The Domain Directory (<code>D-01</code> to <code>D-11</code>)</h2>
+<ul>
+<li><strong><code>D-01</code> Music:</strong> Noor Jehan, Abida Parveen, Mai Dhai, Shehzad Roy, Hadiqa Kiani, Ali Gul Pir</li>
+<li><strong><code>D-02</code> Art:</strong> Sadequain, Gulabo <em>(pending Wikipedia match)</em>, Babar Mangi</li>
+<li><strong><code>D-03</code> Literature:</strong> Saadat Hasan Manto, Mir Taqi Mir, Asadullah Khan Ghalib, Hafiz Jalandhari, Shah Abdul Latif Bhittai, Bulleh Shah, Sachal Sarmast</li>
+<li><strong><code>D-04</code> Video:</strong> Open slot <em>(Erica Robinson pending exact profile link)</em></li>
+<li><strong><code>D-05</code> Imagery:</strong> Sadequain <em>(cross-tagged)</em> + open archival slot</li>
+<li><strong><code>D-06</code> Social Entrepreneurship:</strong> Shehzad Roy <em>(cross-tagged)</em>, Iqbal Masih</li>
+<li><strong><code>D-07</code> Change:</strong> Khan Abdul Ghaffar Khan (Bacha Khan), Salman Taseer, SP Singha</li>
+<li><strong><code>D-08</code> Resilience:</strong> Moin Khan, Iqbal Masih <em>(cross-tagged)</em></li>
+<li><strong><code>D-09</code> Tech:</strong> Nergis Mavalvala</li>
+<li><strong><code>D-10</code> Leadership:</strong> SP Singha <em>(cross-tagged)</em>, Khan Abdul Ghaffar Khan <em>(cross-tagged)</em></li>
+<li><strong><code>D-11</code> Market Leaders:</strong> Salman Taseer <em>(cross-tagged)</em> + open verified slot</li>
+</ul>
+<hr />
+<h2>03 · Legacy Mentions (<code>L1</code> to <code>L10</code>)</h2>
+<p>Siddhartha, Marcus Aurelius, Socrates, Diogenes, Albert Camus, Al-Khwarizmi, Ibn Sina, Ibn Battuta, Alexander the Great, Sun Tzu.</p>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(4)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(6)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="07_OMISSIONS_POLICY" data-idx="6">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Omissions Policy</p>
+<div class="doc-tag">FILE 07 / 12 · 07_OMISSIONS_POLICY.md</div>
+<p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
+<p><strong>Scope:</strong> Hall of Heroes (<code>/heroes</code>) and Domain Directory (<code>D-01</code> to <code>D-11</code>)</p>
+<hr />
+<h2>Policy Purpose</h2>
+<p>This policy defines who is omitted or removed from the D I S C R E E T Hall of Heroes to preserve clarity, non-controversial public trust, and editorial discipline.</p>
+<h2>Omitted / Removed Names</h2>
+<p>The following figures are omitted or removed from the active roster:</p>
+<ul>
+<li>Rahat Fateh Ali Khan</li>
+<li>Ali Zafar</li>
+<li>Meesha Shafi</li>
+<li>Hassan Raheem (also spelled Hasan Raheem)</li>
+<li>Asim Azhar</li>
+<li>Fatima Bhutto</li>
+<li>Mahira Khan</li>
+<li>Waseem Badami</li>
+</ul>
+<blockquote>
+<p><strong>Side Note:</strong> Master of Gray has political, philosophical, and general issues with some figures, which is why they are omitted.</p>
+</blockquote>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(5)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(7)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="08_COUNCIL_POLICY" data-idx="7">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Council Policy</p>
+<div class="doc-tag">FILE 08 / 12 · 08_COUNCIL_POLICY.md</div>
+<p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
+<p><strong>Scope:</strong> Dream Team, Masters Council (<code>/master-of-gray</code>, <code>/master-of-yin</code>, <code>/master-of-yang</code>), and Mentors Council (<code>/mentors</code>, <code>/mentors/uncommitted</code>)</p>
+<hr />
+<h2>01 · Structure of the Council</h2>
+<ul>
+<li><strong>Master of Gray (Synthesis &amp; Direction):</strong> Holds operating thesis, editorial standard, partnerships, and final lock authority across documents and active rosters.</li>
+<li><strong>Master of Yin (Water / Form &amp; Depth):</strong> Holds design discipline, restraint, and visual clarity.</li>
+<li><strong>Master of Yang (Fire / Action &amp; Momentum):</strong> Holds execution speed, energy, and room readiness.</li>
+<li><strong>Mentors Council (<code>THE TABLE.</code>):</strong> Practitioners offering direct, unscripted guidance in their domain without performative titles.</li>
+</ul>
+<h2>02 · Seat Integrity &amp; Status Rules</h2>
+<ul>
+<li><strong>Confirmed Seats:</strong> Named, verified, and actively contributing.</li>
+<li><strong>Tentative Seats (<code>??</code> / <code>TENTATIVE</code>):</strong> Held open deliberately until mutual fit, ethics, and domain alignment are verified.</li>
+<li><strong>Uncommitted / Vacated Seats (<code>/mentors/uncommitted</code>):</strong> Moved out of active <code>/mentors</code> cleanly without erasing history or drama. Active <code>3 x ?</code> plates remain open.</li>
+<li><strong>Archived Legacy Rosters:</strong> Previous 26-member records remain preserved in <code>archive/team-26-members-legacy.ts</code> and are not mixed into active UI counts.</li>
+</ul>
+<h2>03 · Onboarding &amp; Removal</h2>
+<ol>
+<li><strong>Invitation:</strong> No self-nomination theatre. Seats are extended based on observed proof of work.</li>
+<li><strong>Expectation:</strong> Show up to the room, speak plainly, and separate verified proof from opinion.</li>
+<li><strong>Removal / Step-Down:</strong> Any seat may be vacated if conduct conflicts with community trust, honesty, or non-commercial standards. Vacated seats are logged calmly in <code>docs/dormant.md</code>.</li>
+</ol>
+<h2>04 · Non-Endorsement &amp; Conflict Disclosure</h2>
+<ul>
+<li>Council affiliation does not constitute commercial endorsement of external products or paid coaching funnels.</li>
+<li>Any potential conflict of interest must be disclosed before partnering on a room, workshop, or dossier.</li>
+</ul>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(6)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(8)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="09_PRIVACY_POLICY" data-idx="8">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Privacy Policy</p>
+<div class="doc-tag">FILE 09 / 12 · 09_PRIVACY_POLICY.md</div>
+<p><strong>Version:</strong> 0.2 (Dormant Draft)</p>
+<blockquote>
+<p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
+<p>This document is a draft acknowledged in the website footer. Final legal review is required before full public launch on a custom domain.</p>
+</blockquote>
+<hr />
+<h2>01 · Data Handled Today</h2>
+<ul>
+<li><strong>Client-side <code>localStorage</code> only:</strong> Theme polarity (<code>data-mode</code>), ambient sound preference (<code>discreet-sound</code>), and Roadmap Engine answers stay in the visitor's browser.</li>
+<li><strong>Zero-data routes:</strong> <code>/ikigai</code>, <code>/you</code>, and unlisted <code>/notepad</code> run locally with no outbound tracking calls.</li>
+</ul>
+<h2>02 · Serverless Endpoints (Vercel)</h2>
+<ul>
+<li><strong><code>/api/contact</code>:</strong> Zod-validated partnership/contact intake routed via Resend (<code>growth.discreet@gmail.com</code> fallback). Safe dry-run JSON is returned when <code>RESEND_API_KEY</code> is unset.</li>
+<li><strong><code>/api/roadmap</code>:</strong> Optional shareable dossier ID endpoint backed by Neon Postgres once <code>DATABASE_URL</code> is configured.</li>
+<li><strong><code>/api/audio</code>:</strong> Opt-in ambient sound metadata endpoint; no autoplay and no tracking cookies.</li>
+</ul>
+<h2>03 · Pending Sections Before Final Publication</h2>
+<ol>
+<li>Exact data retention periods and deletion SLA (<code>growth.discreet@gmail.com</code>).</li>
+<li>Third-party processor disclosures (Vercel hosting, Neon Postgres, Resend email delivery).</li>
+<li>Minors and school student privacy safeguards.</li>
+<li>Effective date and governing jurisdiction confirmation.</li>
+</ol>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(7)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(9)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="10_TERMS_AND_CONDITIONS" data-idx="9">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Terms &amp; Conditions</p>
+<div class="doc-tag">FILE 10 / 12 · 10_TERMS_AND_CONDITIONS.md</div>
+<p><strong>Version:</strong> 0.2 (Dormant Draft)</p>
+<blockquote>
+<p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
+<p>This document is a draft acknowledged in the website footer. Final legal review is required before production launch on a custom domain.</p>
+</blockquote>
+<hr />
+<h2>01 · Scope of D I S C R E E T</h2>
+<p>D I S C R E E T is a learner-built career-building and community initiative operating locally in Karachi and online across Pakistan.</p>
+<h2>02 · Intellectual Property &amp; Credits</h2>
+<ul>
+<li>Brand design system and visual direction: <strong>Afshan Sohrab</strong>.</li>
+<li>Official logo marks: <strong>Afshan Sohrab &amp; Noorie</strong>.</li>
+<li>User-submitted drafts, Roadmap dossiers, and scratchpad notes remain owned by the visitor.</li>
+</ul>
+<h2>03 · Non-Accreditation &amp; Acceptable Use</h2>
+<ul>
+<li>D I S C R E E T provides direction, frameworks, and peer rooms, not guaranteed employment, legal advice, or accredited academic degrees.</li>
+<li>Abuse, spam against <code>/api/contact</code>, or misrepresenting affiliation with the Council is prohibited.</li>
+</ul>
+<h2>04 · Pending Sections Before Final Publication</h2>
+<ol>
+<li>External links and third-party partner responsibility language.</li>
+<li>Governing law, dispute resolution, and official registered contact details.</li>
+<li>Effective date and revision log.</li>
+</ol>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(8)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(10)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="11_GOVERNANCE" data-idx="10">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Governance</p>
+<div class="doc-tag">FILE 11 / 12 · 11_GOVERNANCE.md</div>
+<p><strong>Version:</strong> 0.2 (Dormant Draft)</p>
+<blockquote>
+<p><strong>Status: DORMANT (Final Legal Review Pending)</strong></p>
+<p>This document is a draft acknowledged in the website footer. Final governance text is pending review by the core team.</p>
+</blockquote>
+<hr />
+<h2>01 · Stewardship &amp; Authority</h2>
+<ul>
+<li>Mission stewardship, editorial standards, and council seats follow <strong><code>docs/COUNCIL_POLICY.md</code> (v1.0)</strong>.</li>
+<li><strong>Master of Gray</strong> holds final lock authority over canonical documentation, brand kit enforcement (<code>docs/BRAND_KIT.md</code> v2.0), and active roster status.</li>
+</ul>
+<h2>02 · Verification &amp; Tentative Seats</h2>
+<ul>
+<li>Confirmed entries, tentative seats (<code>??</code> / <code>TENTATIVE</code>), and vacated seats (<code>/mentors/uncommitted</code>) remain visibly separated.</li>
+<li>Hall of Heroes additions and omissions strictly follow <code>docs/HEROES_BREAKDOWN.md</code> (v2.0) and <code>docs/OMISSIONS_POLICY.md</code> (v1.0).</li>
+</ul>
+<h2>03 · Room Conduct &amp; Amendments</h2>
+<ul>
+<li>Applies across Karachi in-person rooms (public libraries, open parks, campus circles) and nationwide online rooms.</li>
+<li>Changes to locked documents increment the version number and are logged in <code>docs/CHANGE_TRACKER.md</code>.</li>
+</ul>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(9)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(11)">Next</button>
+  </div>
+</article>
+<article class="doc-card" id="12_EDITORIAL_ESSAYS" data-idx="11">
+  <h1>D I S C R E E T</h1>
+<p class="doc-subtitle">Editorial Essays</p>
+<div class="doc-tag">FILE 12 / 12 · 12_EDITORIAL_ESSAYS.md</div>
+<p><strong>Version:</strong> 1.0 (Locked Baseline)</p>
+<p><strong>Typography:</strong> <code>Bebas Neue</code> (display), <code>IBM Plex Serif</code> (essay body), <code>IBM Plex Sans</code> (metadata &amp; notes)</p>
+<p><strong>Rule:</strong> Zero em-dashes. Short, direct sentences. No filler or corporate clichés.</p>
+<hr />
+<h2>Essay 01 · Career Advice Is Not the Problem. Direction Is.</h2>
+<p>Most students and early-career builders do not lack advice. They are buried in it. Every feed repeats the same recycled checklists: pick a niche, optimize your bio, chase a trending stack, post daily.</p>
+<p>The real gap is subtraction. Without clearing borrowed assumptions, new advice only adds weight to a broken frame. D I S C R E E T exists to slow the room down long enough to ask what you are actually building and why.</p>
+<h2>Essay 02 · Unlearn. Add Less. Subtract More.</h2>
+<p>Adding tools feels like progress. Removing noise feels uncomfortable. Yet clarity rarely arrives when you stack another course or certificate on top of confusion.</p>
+<p>Start by emptying the cache: drop borrowed scripts, stop performing ambition for strangers, and build one verifiable piece of work in a quiet room.</p>
+<h2>Essay 03 · Proof Over Performance</h2>
+<p>A loud profile without proof collapses under one real question. A quiet builder with shipped work does not need hype to hold a room.</p>
+<p>Every page, dossier, and hall entry in D I S C R E E T separates what is verified from what is tentative. If a seat is open, it stays marked open. If a metric is unconfirmed, it stays off the page.</p>
+  <div class="doc-nav">
+    <button type="button" class="pager" onclick="showDoc(10)">Previous</button>
+    <button type="button" class="pager" onclick="showDoc(12)" disabled>Next</button>
+  </div>
+</article>
+</main>
+<script>
+  const total = 12;
+  const MOON_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const SUN_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  function showDoc(i) {
+    if (i < 0 || i >= total) return;
+    document.querySelectorAll('.doc-card').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function toggleMode() {
+    const r = document.documentElement;
+    const next = r.dataset.mode === 'sun' ? 'moon' : 'sun';
+    r.dataset.mode = next;
+    document.getElementById('modeBtn').innerHTML = next === 'sun' ? MOON_ICON : SUN_ICON;
+  }
+</script>
+</body>
+</html>
