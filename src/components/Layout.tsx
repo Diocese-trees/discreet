@@ -104,7 +104,7 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void; onOpenSearch?: () => vo
       <audio ref={audioRef} loop preload="none" aria-hidden="true" />
       <div className="wrap--wide nav-inner">
         <Link to="/" className="nav-wordmark" aria-label="D I S C R E E T home">
-          <Logo size={34} word={false} className="logo--mark" />
+          <Logo size={46} word={false} className="logo--mark" />
           DISCREET
         </Link>
 
@@ -230,9 +230,9 @@ function Footer() {
     ['Main', '/'],
     ['What is DISCREET', '/why-discreet'],
     ['When', '/projects-impact'],
-    ['Contact', '/partners-brands'],
-    ['Thank You', '/thank-you'],
-    ['Notepad', '/notepad'],
+    ['Dial Us', '/partners-brands'],
+    ['Take Notes', '/notepad'],
+    ['Thank You!', '/thank-you'],
   ]
   return (
     <footer className="footer no-print" style={{ paddingTop: 'clamp(40px, 5vw, 64px)' }}>
@@ -243,7 +243,7 @@ function Footer() {
           style={{ borderBottom: '1px solid var(--line)', paddingBottom: 24 }}
         >
           <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-            <Logo size={42} />
+            <Logo size={60} />
             <span className="display" style={{ fontSize: '1.25rem', letterSpacing: '.06em' }}>D I S C R E E T</span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
