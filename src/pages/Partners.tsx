@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee, CopyEmail } from '../components/UI'
 import { Seal } from '../components/Graphics'
+import DialUsForm from '../components/DialUsForm'
 import { officialPartners, alliedBrands, contactEmail } from '../data/site'
 
 export default function Partners() {
@@ -17,6 +18,8 @@ export default function Partners() {
         }
         ghost="PARTNERSHIP IS A PROMISE WITH A DELIVERABLE ATTACHED."
       />
+
+      <DialUsForm />
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
