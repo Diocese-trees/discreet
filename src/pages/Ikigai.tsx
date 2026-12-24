@@ -87,7 +87,7 @@ function IkigaiSvg({
   const strokeFor = (k: keyof Answers) => (activeKey === k ? 'var(--fg)' : colorFor(k))
 
   return (
-    <svg viewBox="0 0 360 360" className="mx-auto w-full max-w-[340px]" aria-label="Ikigai Venn diagram">
+    <svg viewBox="0 0 360 360" className="mx-auto w-full max-w-[560px]" aria-label="Ikigai Venn diagram">
       <circle cx="180" cy="126" r="82" fill={colorFor('energy')} fillOpacity={fillOpacityFor('energy')} stroke={strokeFor('energy')} strokeWidth={activeKey === 'energy' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
       <circle cx="126" cy="180" r="82" fill={colorFor('skill')} fillOpacity={fillOpacityFor('skill')} stroke={strokeFor('skill')} strokeWidth={activeKey === 'skill' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
       <circle cx="234" cy="180" r="82" fill={colorFor('need')} fillOpacity={fillOpacityFor('need')} stroke={strokeFor('need')} strokeWidth={activeKey === 'need' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
@@ -275,10 +275,10 @@ export default function Ikigai() {
               </div>
             </div>
 
-            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-              <div>
+            <div className="mx-auto flex max-w-4xl flex-col items-center gap-12">
+              <div className="w-full">
                 <IkigaiSvg answers={answers} activeKey={step.key} palette={palette} />
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Color mood picker">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Color mood picker">
                   {PALETTES.map((p) => {
                     const selected = p.id === palette.id
                     return (
@@ -286,7 +286,7 @@ export default function Ikigai() {
                         key={p.id}
                         type="button"
                         onClick={() => setPaletteId(p.id)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[10px] uppercase tracking-[0.1em]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-[10px] uppercase tracking-[0.1em]"
                         style={{
                           borderColor: selected ? 'var(--fg)' : 'var(--line)',
                           fontFamily: "'IBM Plex Sans', sans-serif",
@@ -303,7 +303,10 @@ export default function Ikigai() {
                     )
                   })}
                 </div>
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
+              </div>
+
+              <div className="w-full max-w-3xl border p-6 md:p-10" style={{ borderColor: 'var(--line)' }}>
+                <div className="mb-6 flex flex-wrap justify-center gap-2">
                   {STEPS.map((s, idx) => (
                     <button
                       key={s.key}
@@ -319,9 +322,6 @@ export default function Ikigai() {
                     </button>
                   ))}
                 </div>
-              </div>
-
-              <div className="border p-6 md:p-8" style={{ borderColor: 'var(--line)' }}>
                 <span className="mono-label faint">STEP 0{activeStep + 1} / 04 · {step.label}</span>
                 <h2 className="display mt-2 text-3xl leading-tight tracking-[0.04em]">
                   {step.prompt}
