@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://diocese-trees.github.io/discreet/">
+  <a href="https://growth-discreet.vercel.app">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Diocese-trees/Diocese-trees/main/assets/discreet-logo-dark.jpg">
-      <img src="https://raw.githubusercontent.com/Diocese-trees/Diocese-trees/main/assets/discreet-logo-light.jpg" alt="D I S C R E E T" width="160">
+      <source media="(prefers-color-scheme: dark)" srcset="public/brand/discreet-mark-dark.jpg">
+      <img src="public/brand/discreet-mark-light.jpg" alt="D I S C R E E T" width="160">
     </picture>
   </a>
 </p>
@@ -12,13 +12,14 @@
 <h3 align="center">Career advice is not the problem. Direction is.</h3>
 
 <p align="center">
-  A career-building passion project, from learner, by learners. Operating across schools, colleges, online spaces, and ongoing projects. Built with a closed-off team of Dream 11 (aka the Dream Team). The live website is up and needs an update as the work evolves.
+  A learner-built career initiative operating locally in Karachi and online across Pakistan. Minimalist, direct, and grounded in proof of work.
 </p>
 
 <p align="center">
-  <a href="https://diocese-trees.github.io/discreet/"><img src="https://img.shields.io/badge/Live%20Site-D%20I%20S%20C%20R%20E%20E%20T-111827?style=flat-square&logo=githubpages&logoColor=white" alt="D I S C R E E T Live"></a>
-  <a href="https://diocese-trees.github.io/discreet-documentation/"><img src="https://img.shields.io/badge/Documentation-Read-374151?style=flat-square&logo=readthedocs&logoColor=white" alt="Documentation"></a>
-  <a href="https://diocese-trees.github.io/discreet-resources/"><img src="https://img.shields.io/badge/Resources-Open%20Kit-4b5563?style=flat-square&logo=figma&logoColor=white" alt="Resources"></a>
+  <a href="https://growth-discreet.vercel.app"><img src="https://img.shields.io/badge/Vercel-Live-09090B?style=flat-square" alt="Vercel Live"></a>
+  <a href="https://diocese-trees.github.io/discreet/"><img src="https://img.shields.io/badge/GitHub%20Pages-Built-1A1918?style=flat-square" alt="GitHub Pages"></a>
+  <a href="docs/BRAND_KIT.md"><img src="https://img.shields.io/badge/Brand%20Kit-v2.0-F4F1EA?style=flat-square" alt="Brand Kit v2.0"></a>
+  <img src="https://img.shields.io/badge/Version-v2.0.0--rc1-10B981?style=flat-square" alt="Version v2.0.0-rc1">
 </p>
 
 ---
@@ -27,42 +28,76 @@
 
 | Surface | Role | Live URL | GitHub Repository |
 | :--- | :--- | :--- | :--- |
-| **D I S C R E E T Main Site** | 12-page React 19 app, 28 member dossiers, roadmap engine | [diocese-trees.github.io/discreet](https://diocese-trees.github.io/discreet/) | [`Diocese-trees/discreet`](https://github.com/Diocese-trees/discreet) |
-| **Documentation** | Executive Report, Tool Stack, Why D I S C R E E T, architecture | [diocese-trees.github.io/discreet-documentation](https://diocese-trees.github.io/discreet-documentation/) | [`Diocese-trees/discreet-documentation`](https://github.com/Diocese-trees/discreet-documentation) |
-| **Resources** | SVG marks, fillable A4 dossier, press plates, WOFF2 fonts | [diocese-trees.github.io/discreet-resources](https://diocese-trees.github.io/discreet-resources/) | [`Diocese-trees/discreet-resources`](https://github.com/Diocese-trees/discreet-resources) |
+| **Main Site** | 15 listed routes + 1 unlisted `/notepad` + APIs | [growth-discreet.vercel.app](https://growth-discreet.vercel.app) | [`Diocese-trees/discreet`](https://github.com/Diocese-trees/discreet) |
+| **GitHub Pages** | Hash-routed backup build | [diocese-trees.github.io/discreet](https://diocese-trees.github.io/discreet/) | [`Diocese-trees/discreet`](https://github.com/Diocese-trees/discreet) |
+| **Documentation** | Brand system and architecture reference | [diocese-trees.github.io/discreet-documentation](https://diocese-trees.github.io/discreet-documentation/) | [`Diocese-trees/discreet-documentation`](https://github.com/Diocese-trees/discreet-documentation) |
+| **Resources** | Marks, templates, print assets | [diocese-trees.github.io/discreet-resources](https://diocese-trees.github.io/discreet-resources/) | [`Diocese-trees/discreet-resources`](https://github.com/Diocese-trees/discreet-resources) |
+| **Shadow Mirrors** | Read-only backup mirrors | - | `discreet-shadow`, `discreet-shadow-site` |
 
 ---
 
-## The 60-second tour
+## Website Preview (Sun Light & Moon Dark)
 
-- **What it is.** A twelve-page application built as a single argument: career advice is not the problem, direction is. The site is a room, not a brochure. It reads like a dossier, moves like a record player, and asks the visitor to choose a polarity before it speaks.
-- **Who holds it.** Twenty-eight people hold the collective: six masters, eight mentors, fourteen creative and operations members. Every one of them has an embedded drawer preview on the Team page and a standalone landing page of their own.
-- **Current state.** Passion project being built with a closed-off team of Dream 11 (aka the Dream Team). Live website is deployed on GitHub Pages and needs an update.
-- **House rules.** No component library. No gradients. No border radius. One-pixel rules only. No em dashes.
+| Home (Sun / Light) | Home (Moon / Dark) |
+| :---: | :---: |
+| ![Home Light](docs/screenshots/home-light.png) | ![Home Dark](docs/screenshots/home-dark.png) |
 
----
+| Hall of Heroes (Sun / Light) | Hall of Heroes (Moon / Dark) |
+| :---: | :---: |
+| ![Heroes Light](docs/screenshots/heroes-light.png) | ![Heroes Dark](docs/screenshots/heroes-dark.png) |
 
-## Stack
-
-- React 19 + TypeScript 5.7
-- Vite 6 (three build profiles: dev, Pages, offline)
-- Tailwind CSS v4 plus a hand-written design system in `src/index.css`
-- Framer Motion (scroll-linked In'yo rotation, shared layout, `AnimatePresence`)
-- React Router 7 (history mode on a server, hash mode on static hosts)
-- Self-hosted `@fontsource` families: Bebas Neue, Special Elite, Pinyon Script, Cormorant Garamond
-- lucide-react icons and hand-authored SVG geometry in `src/components/Graphics.tsx`
+Full 15-page multi-screen audit PDF: [`docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf`](docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf)
 
 ---
 
-## The twelve pages
+## Core Features (Brand Kit v2.0)
 
-| # | Route | Page |
+- **Sun (`yang` - Light / Vintage Paper):** `#F4F1EA` ground, `#1A1918` ink, `#DDD6C8` hairlines, `IBM Plex Serif` + `IBM Plex Sans`, `9999px` pill buttons, `18px 22px 20px 16px` organic cards, and dashed sketched Yin/Yang emblem.
+- **Moon (`yin` - Dark / Modern Obsidian):** `#09090B` ground, `#E4E4E7` ink, `Bebas Neue` + `IBM Plex Sans`, strict `0px` sharp squares, flat `1px` rules, and crisp geometric Yin/Yang emblem.
+- **Motion & Audio:** Toggle-only Yin/Yang animation (never on scroll), `prefers-reduced-motion` support via `MotionConfig`, and opt-in `Volume2`/`VolumeX` ambient sound toggle (`discreet-sound` in `localStorage`) reading lazily from `/api/audio`.
+- **Hall of Heroes (`/heroes`):** 4 Core Foundations (`Jamshed Nusserwanjee Mehta`, `Nazia Hassan`, `Aitzaz Hasan`, `Arfa Karim`), Khawaja Sira state-recognized charter plaque, Domain Directory (`D-01` to `D-11`), and 10 Legacy Mentions.
+- **Mentors Council (`/mentors`):** Single-line `THE TABLE.` header, `aspect-square` cards with Hero quotes and LinkedIn links, merged `3 x ?` vacated plates, `ROLL DICE` shuffle, and `/mentors/uncommitted`.
+- **Zero-Data Tools:** `/ikigai` (4-pillar interactive stepper with printable worksheet), `/you` (quick scratchpad), and unlisted footer-only `/notepad` (cross-tab synced plain-text/Markdown editor).
+
+---
+
+## 3D Spatial Site Map & Routes
+
+Interactive/layered reference: [`docs/SITEMAP_3D.md`](docs/SITEMAP_3D.md)
+
+```mermaid
+flowchart TD
+  Root["/ (01 Home · Entrance Layer)"] --> Doctrine["Layer 1: Core Doctrine"]
+  Root --> Council["Layer 2: Council Wing"]
+  Root --> Tools["Layer 3: Zero-Data Tools & Ledger"]
+
+  Doctrine --> Why["/why-discreet (02)"]
+  Doctrine --> Mission["/mission-vision-goal (03)"]
+  Doctrine --> Who["/who-is-it-for (04)"]
+  Doctrine --> Heroes["/heroes (05)"]
+
+  Council --> Gray["/master-of-gray (06)"]
+  Council --> Yin["/master-of-yin (07 · Moon/Obsidian)"]
+  Council --> Yang["/master-of-yang (08 · Sun/Paper)"]
+  Council --> Mentors["/mentors (09 · THE TABLE.)"]
+  Mentors --> Uncommitted["/mentors/uncommitted"]
+
+  Tools --> Partners["/partners-brands (10)"]
+  Tools --> Projects["/projects-impact (11)"]
+  Tools --> Roadmap["/roadmap (12)"]
+  Tools --> Ikigai["/ikigai (13)"]
+  Tools --> You["/you (14)"]
+  Tools --> ThankYou["/thank-you (15)"]
+  Tools -.-> Notepad["/notepad (Unlisted Footer Link)"]
+```
+
+| # | Route | Purpose |
 | :--- | :--- | :--- |
 | 01 | `/` | Home |
 | 02 | `/why-discreet` | Why D I S C R E E T / Unlearn |
-| 03 | `/mission-vision-goal` | Mission · Vision · Goal |
+| 03 | `/mission-vision-goal` | Mission, Vision & Goal |
 | 04 | `/who-is-it-for` | Who Is It For |
-| 05 | `/heroes` | The Hall of Heroes |
+| 05 | `/heroes` | Hall of Heroes (Foundations, Directory, Legacy) |
 | 06 | `/master-of-gray` | Master of Gray |
 | 07 | `/master-of-yin` | Master of Yin |
 | 08 | `/master-of-yang` | Master of Yang |
@@ -73,121 +108,70 @@
 | 13 | `/ikigai` | Ikigai 4-Pillar Instrument |
 | 14 | `/you` | You (Blank Scratchpad) |
 | 15 | `/thank-you` | Archival Gratitude Letter |
-
-Plus **1 unlisted footer-only route (`/notepad`)** and a 404 page.
-
----
-
-## Polarity system
-
-A Sun/Moon toggle sets `data-mode` on the document root (persisted safely in `localStorage`):
-
-- **Sun (`yang` - Light / Vintage Paper):** `#F4F1EA` ground, `#1A1918` ink, `#DDD6C8` rules, `IBM Plex Serif` + `Special Elite`, `9999px` pill buttons and `18px 22px 20px 16px` hand-drawn card edges.
-- **Moon (`yin` - Dark / Modern Obsidian):** `#09090B` ground, `#E4E4E7` ink, `IBM Plex Sans` + `Bebas Neue`, strict `0px` sharp squares, flat `1px` rules, and scoped decorative chrome glitch.
-
-The Yin/Yang emblem animates **only when toggling themes** (never on scroll) and respects `prefers-reduced-motion`.
+| - | `/notepad` | Unlisted footer-only plain-text/Markdown scratchpad |
+| - | `/mentors/uncommitted` | Vacated seats accountability page (`?` plates) |
+| - | `*` | 404 fallback |
 
 ---
 
-## Serverless API Endpoints (Vercel)
+## Tool Stack & Technical Breakdown
 
-- `/api/audio`: Opt-in ambient sound metadata (lazy streaming from `<audio>` header toggle)
-- `/api/contact`: Zod-validated intake wired to Resend (`growth.discreet@gmail.com` recipient fallback)
-- `/api/roadmap`: Shareable dossier ID endpoint (persists to Neon Postgres once `DATABASE_URL` is wired)
+| Layer | Technology |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript 5.7, Vite 6, React Router 7 |
+| **Styling & Motion** | Tailwind CSS v4, custom polarity tokens, Framer Motion 11 (`MotionConfig`) |
+| **Typography** | Self-hosted `@fontsource`: `Bebas Neue`, `IBM Plex Serif`, `IBM Plex Sans` |
+| **Validation & Tooling** | Zod, Prettier, `tsc --noEmit` |
+| **Serverless APIs** | Vercel Functions (`/api/audio`, `/api/contact`, `/api/roadmap`) |
+| **Database & Email** | Neon Postgres (`DATABASE_URL`), Resend (`RESEND_API_KEY`) |
 
 ---
 
-## Roadmap engine
-
-A four-step instrument (arena, unlearn checklist, skills audit, polarity calibration) that ends in a monochrome typewriter dossier: a 30/60/90 day plan, recommended guides, and a venue sequence. The dossier prints to A4 and downloads as a self-contained HTML file.
-
----
-
-## Scripts
+## Scripts & Deployment
 
 ```bash
 npm install
 npm run dev            # local development
 npm run typecheck      # TypeScript check without emit
 npm run format         # Prettier format src/
-npm run build          # server build -> dist/
-npm run preview        # preview the build on :4173
-npm run build:pages    # GitHub Pages build -> dist-pages/ (hash routing, relative base)
-npm run build:offline  # single-file IIFE build -> dist-offline/ (opens from file://)
+npm run build          # production build -> dist/
+npm run preview        # preview build on :4173
+npm run build:pages    # GitHub Pages hash-router build -> dist-pages/
+npm run build:offline  # single-file offline build -> dist-offline/
+npm run sync:drive     # in-place Google Drive sync via gdrive
 ```
 
-## Strategy, Governance & Legal Docs
-
-- `docs/CONTENT_STRATEGY.md` · Voice, tone, dual framing, and credits
-- `docs/CONTENT_PILLARS.md` · Five core content pillars
-- `docs/CONTENT_MATRIX.md` · Page-by-page positive/negative matrix
-- `docs/FUTURE_ROADMAP.md` · Planned backend, leads, and dossier persistence
-- `docs/GOVERNANCE.md` · Dormant (content required)
-- `docs/PRIVACY_POLICY.md` · Dormant (content required)
-- `docs/TERMS_AND_CONDITIONS.md` · Dormant (content required)
-- `archive/team-26-members-legacy.ts` · Archived legacy 26-member roster
-
-## Deployment
-
-- **GitHub Pages:** Served from the `gh-pages` branch.
-- **Vercel:** Pre-configured with `vercel.json` SPA rewrites. Live at [growth-discreet.vercel.app](https://growth-discreet.vercel.app). SEO (`robots.txt`, `sitemap.xml`, OG/canonical tags) is intentionally disabled (`noindex,nofollow`) until a custom domain is attached.
-- **Credits:** Design by **Afshan Sohrab** · Logo by **Afshan Sohrab & Noorie**.
+SEO (`robots.txt`, `sitemap.xml`, OG/canonical tags) is intentionally paused (`noindex,nofollow`) until a custom domain is attached.
 
 ---
 
-## Versioning & Timestamp
+## Documentation
 
-- **Version:** `v2.0.0-rc1`
-- **Snapshot Timestamp:** `2026-12-23T22:15:00+05:00` (PKT)
-- **Live Vercel:** [growth-discreet.vercel.app](https://growth-discreet.vercel.app)
-- **GitHub Source:** [Diocese-trees/discreet](https://github.com/Diocese-trees/discreet)
-
-## Known Limitations & Implementation Notes
-
-- **Static SPA (no live backend yet):** Roadmap Engine dossiers persist only in browser `localStorage` and partnership/contact links use `mailto:`. *Implementation note:* Ready for Vercel Serverless Functions using the pre-built SQL schema (`docs/CONTENT_SCHEMA.sql`) and Zod validators (`src/lib/schema.ts`) once Postgres (Supabase/Neon) and Resend environment variables are configured.
-- **Portraits pending for expanded Heroes:** Foundations (`F1`–`F3`), Domain Directory entries, and Legacy Mentions (`L1`–`L10`) currently use clean monogram plates to avoid broken images. *Implementation note:* Drop approved images into `public/plates/` or run `node scripts/sync-heroes-wiki.mjs` to populate verified Wikipedia thumbnails.
-- **SEO intentionally paused:** `robots.txt`, `sitemap.xml`, and OG/canonical tags are disabled (`noindex,nofollow`) until a custom domain is attached.
-- **Dormant legal documents:** `GOVERNANCE.md`, `PRIVACY_POLICY.md`, and `TERMS_AND_CONDITIONS.md` are linked in the footer as drafts pending final review.
-- **Audio UX pending:** Vintage Light Mode sound cues are queued until final audio assets and mute controls are supplied.
-
----
-
-## Screenshots (Light & Dark Polarity)
-
-| Home (Light / Yang) | Home (Dark / Yin) |
-| :---: | :---: |
-| ![Home Light](docs/screenshots/home-light.png) | ![Home Dark](docs/screenshots/home-dark.png) |
-
-| Hall of Heroes (Light / Yang) | Hall of Heroes (Dark / Yin) |
-| :---: | :---: |
-| ![Heroes Light](docs/screenshots/heroes-light.png) | ![Heroes Dark](docs/screenshots/heroes-dark.png) |
-
-Full 15-page multi-screen audit PDF: [`docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf`](docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf)
+| File | Purpose |
+| :--- | :--- |
+| `docs/BRAND_KIT.md` | Canonical Brand Kit v2.0 (colors, fonts, polarity, marks) |
+| `docs/BRAND_PERSONALITY.md` | Voice, tone, traits, and decision filter |
+| `docs/CONTENT_STRATEGY.md` | Core thesis and editorial guidelines |
+| `docs/CONTENT_PILLARS.md` | Five repeatable content pillars |
+| `docs/CONTENT_MATRIX.md` | Page-by-page positive/negative framing |
+| `docs/FUTURE_ROADMAP.md` | Backend, leads, and dossier persistence plan |
+| `docs/CHANGE_TRACKER.md` | Master change log with commit SHAs and priorities |
+| `docs/GOVERNANCE.md` | Dormant legal draft |
+| `docs/PRIVACY_POLICY.md` | Dormant legal draft |
+| `docs/TERMS_AND_CONDITIONS.md` | Dormant legal draft |
+| `archive/team-26-members-legacy.ts` | Archived legacy 26-member roster |
 
 ---
 
-## Sitemap (Library Directory)
+## Known Limitations
 
-```text
-discreet/
-├── 01_home/                  (/)
-├── 02_why-discreet/          (/why-discreet)
-├── 03_mission-vision-goal/   (/mission-vision-goal)
-├── 04_who-is-it-for/         (/who-is-it-for)
-├── 05_heroes/                (/heroes · Foundations + Gen Z/Y/X + Legacy Mentions 10)
-├── 06_council/
-│   ├── master-of-gray/       (/master-of-gray)
-│   ├── master-of-yin/        (/master-of-yin · Water / Dark)
-│   ├── master-of-yang/       (/master-of-yang · Fire / Light)
-│   └── mentors/              (/mentors)
-├── 07_ledger/
-│   ├── partners-brands/      (/partners-brands)
-│   └── projects-impact/      (/projects-impact)
-├── 08_roadmap-engine/        (/roadmap)
-└── docs/                     (Brand Kit, Personality, Roadmap, Change Tracker, Audit PDF)
-```
+- Backend endpoints (`/api/audio`, `/api/contact`, `/api/roadmap`) are live with safe dry-run fallbacks when `DATABASE_URL` or `RESEND_API_KEY` are unset.
+- Pending portraits use clean monogram plates until approved image files are supplied.
+- SEO is intentionally paused (`noindex,nofollow`) pre-domain.
+- Legal documents remain v0.1 drafts pending final review.
 
-```bash
-npm run build:pages
-# publish the contents of dist-pages/ to gh-pages
-```
+---
+
+## Credits
+
+Design by **Afshan Sohrab** (Master of Yin). Official marks by **Afshan Sohrab & Noorie**.
