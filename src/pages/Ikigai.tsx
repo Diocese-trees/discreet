@@ -1,90 +1,229 @@
-import { useState } from 'react'
-import { Printer } from 'lucide-react'
-import { PageHead } from '../components/UI'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowLeft, Printer } from 'lucide-react'
 
-const PILLARS = [
-  { key: 'love', label: '01 / WHAT YOU LOVE', prompt: 'What work makes you lose track of time even when nobody is watching?' },
-  { key: 'good', label: '02 / WHAT YOU ARE GOOD AT', prompt: 'Which skill do people already ask you for help with?' },
-  { key: 'need', label: '03 / WHAT THE WORLD NEEDS', prompt: 'Which concrete problem in Karachi or online Pakistan frustrates you most?' },
-  { key: 'paid', label: '04 / WHAT YOU CAN BE PAID FOR', prompt: 'What real output would a team, client, or community fund today?' },
-] as const
+const STORAGE_KEY = 'discreet-ikigai-v2'
 
-export default function Ikigai() {
-  const [step, setStep] = useState(0)
-  const [answers, setAnswers] = useState<Record<string, string>>({})
-  const current = PILLARS[step]
+interface Answers {
+  energy: string
+  skill: string
+  need: string
+  sustain: string
+}
+
+const STEPS: { key: keyof Answers; label: string; prompt: string; hint: string }[] = [
+  {
+    key: 'energy',
+    label: 'WHAT GIVES YOU ENERGY',
+    prompt: 'What work makes you lose track of time even when nobody is watching?',
+    hint: 'Name one or two real activities, not vague ideals.',
+  },
+  {
+    key: 'skill',
+    label: 'WHAT YOU DO WELL',
+    prompt: 'What problem do people already trust you to untangle or build?',
+    hint: 'Look at past proof, not grades or titles.',
+  },
+  {
+    key: 'need',
+    label: 'WHAT YOUR ROOM NEEDS',
+    prompt: 'What friction around you in Karachi or online deserves a simpler fix?',
+    hint: 'Keep it concrete and close enough to act on this month.',
+  },
+  {
+    key: 'sustain',
+    label: 'WHAT SUSTAINS YOU',
+    prompt: 'How could this work earn dignity, trust, or income without selling out?',
+    hint: 'A sustainable craft lasts longer than a hype cycle.',
+  },
+]
+
+function loadAnswers(): Answers {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) return JSON.parse(raw)
+  } catch {
+    // ignore corrupt storage
+  }
+  return { energy: '', skill: '', need: '', sustain: '' }
+}
+
+function IkigaiSvg({ answers, activeKey }: { answers: Answers; activeKey: keyof Answers | null }) {
+  const fillFor = (k: keyof Answers) =>
+    activeKey === k ? 'var(--fg)' : answers[k].trim() ? 'rgba(128,128,128,0.22)' : 'transparent'
+  const strokeFor = (k: keyof Answers) => (activeKey === k ? 'var(--fg)' : 'var(--line)')
 
   return (
-    <>
-      <PageHead
-        n="14"
-        kicker="ZERO-DATA INSTRUMENT / IKIGAI"
-        title="IKIGAI."
-        lede="Four honest pillars. Stored only in your browser. Print it and finish it by hand if you prefer paper."
-        ghost="DIRECTION OVER ADVICE."
-      />
+    <svg viewBox="0 0 360 360" className="mx-auto w-full max-w-[340px]" aria-label="Ikigai Venn diagram">
+      <circle cx="180" cy="126" r="82" fill={fillFor('energy')} fillOpacity="0.16" stroke={strokeFor('energy')} strokeWidth="1.5" />
+      <circle cx="126" cy="180" r="82" fill={fillFor('skill')} fillOpacity="0.16" stroke={strokeFor('skill')} strokeWidth="1.5" />
+      <circle cx="234" cy="180" r="82" fill={fillFor('need')} fillOpacity="0.16" stroke={strokeFor('need')} strokeWidth="1.5" />
+      <circle cx="180" cy="234" r="82" fill={fillFor('sustain')} fillOpacity="0.16" stroke={strokeFor('sustain')} strokeWidth="1.5" />
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ maxWidth: 820 }}>
-          <div className="flex flex-wrap gap-2" style={{ marginBottom: 24 }}>
-            {PILLARS.map((p, i) => (
-              <button
-                key={p.key}
-                type="button"
-                className="chip"
-                data-active={step === i}
-                onClick={() => setStep(i)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
+      <text x="180" y="76" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">ENERGY</text>
+      <text x="72" y="183" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">SKILL</text>
+      <text x="288" y="183" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">NEED</text>
+      <text x="180" y="294" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">SUSTAIN</text>
 
-          <div style={{ border: '1px solid var(--line)', background: 'var(--surface)', padding: 'clamp(24px, 4vw, 40px)' }}>
-            <div className="mono-label faint">{current.label}</div>
-            <h2 className="display" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', marginTop: 10 }}>
-              {current.prompt}
-            </h2>
-            <textarea
-              value={answers[current.key] ?? ''}
-              onChange={(e) => setAnswers((prev) => ({ ...prev, [current.key]: e.target.value }))}
-              rows={5}
-              placeholder="Write plainly. No one else sees this..."
-              style={{
-                width: '100%',
-                marginTop: 18,
-                padding: 14,
-                border: '1px solid var(--line)',
-                background: 'var(--bg)',
-                color: 'var(--fg)',
-                fontSize: '0.98rem',
-                lineHeight: 1.6,
-              }}
+      <text x="180" y="184" textAnchor="middle" fill="var(--fg)" fontSize="14" fontFamily="'Bebas Neue', sans-serif" letterSpacing="2">IKIGAI</text>
+    </svg>
+  )
+}
+
+export default function Ikigai() {
+  const [doorsOpen, setDoorsOpen] = useState(false)
+  const [view, setView] = useState<'choice' | 'tbd' | 'actual'>('choice')
+  const [activeStep, setActiveStep] = useState(0)
+  const [answers, setAnswers] = useState<Answers>(loadAnswers)
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setDoorsOpen(true), 220)
+    return () => window.clearTimeout(t)
+  }, [])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers))
+    } catch {
+      // ignore storage errors
+    }
+  }, [answers])
+
+  const step = STEPS[activeStep]
+
+  return (
+    <section
+      className="relative min-h-[calc(100vh-72px)] w-full overflow-hidden"
+      style={{ background: 'var(--bg)', color: 'var(--fg)' }}
+    >
+      {/* Door-opening entrance animation */}
+      <AnimatePresence>
+        {!doorsOpen && (
+          <div className="pointer-events-none fixed inset-0 z-50 flex" aria-hidden="true">
+            <motion.div
+              className="h-full w-1/2 border-r"
+              style={{ background: 'var(--fg)', borderColor: 'var(--bg)' }}
+              initial={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             />
+            <motion.div
+              className="h-full w-1/2 border-l"
+              style={{ background: 'var(--fg)', borderColor: 'var(--bg)' }}
+              initial={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
+        )}
+      </AnimatePresence>
 
-            <div className="flex flex-wrap items-center justify-between gap-3" style={{ marginTop: 20 }}>
-              <div className="flex gap-2">
-                <button type="button" className="btn btn--sm" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
-                  PREV
-                </button>
-                <button type="button" className="btn btn--sm btn--solid" disabled={step === PILLARS.length - 1} onClick={() => setStep((s) => Math.min(PILLARS.length - 1, s + 1))}>
-                  NEXT
-                </button>
-              </div>
-              <button type="button" className="btn btn--sm" onClick={() => window.print()}>
-                <Printer size={14} strokeWidth={1.6} /> PRINT WORKSHEET
+      <div className="wrap py-16 md:py-24">
+        {view === 'choice' && (
+          <div className="mx-auto max-w-2xl text-center">
+            <h1
+              className="display"
+              style={{ fontSize: 'clamp(3rem, 7vw, 5.2rem)', lineHeight: 0.95, marginBottom: 14 }}
+            >
+              IKIGAI.
+            </h1>
+            <p className="lede mx-auto mb-10" style={{ maxWidth: 460 }}>
+              Choose your path. Everything runs privately inside your browser.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button type="button" className="btn cursor-pointer" onClick={() => setView('tbd')}>
+                MASTER OF GRAY&apos;S VARIANT
+              </button>
+              <button type="button" className="btn btn--solid cursor-pointer" onClick={() => setView('actual')}>
+                ACTUAL VERSION
               </button>
             </div>
           </div>
+        )}
 
-          <div style={{ marginTop: 28, border: '1px dashed var(--line)', padding: 20 }}>
-            <div className="mono-label faint">RESERVED MEDIA SLOT</div>
-            <p className="dim" style={{ fontSize: '.88rem', margin: '6px 0 0' }}>
-              Recorded Ikigai video explainer series will be placed here in a future release.
+        {view === 'tbd' && (
+          <div className="mx-auto max-w-xl border p-10 text-center" style={{ borderColor: 'var(--line)' }}>
+            <h2 className="display text-4xl tracking-[0.06em]">MASTER OF GRAY&apos;S VARIANT</h2>
+            <p className="mono-label faint mt-3">STATUS: TBD</p>
+            <p className="lede mx-auto mt-4">
+              Reserved for the custom D I S C R E E T edition currently in drafting.
             </p>
+            <button type="button" className="btn mt-8 cursor-pointer" onClick={() => setView('choice')}>
+              <ArrowLeft size={14} strokeWidth={1.6} /> BACK
+            </button>
           </div>
-        </div>
-      </section>
-    </>
+        )}
+
+        {view === 'actual' && (
+          <div>
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+              <button type="button" className="btn btn--sm cursor-pointer" onClick={() => setView('choice')}>
+                <ArrowLeft size={14} strokeWidth={1.6} /> BACK
+              </button>
+              <button type="button" className="btn btn--sm cursor-pointer" onClick={() => window.print()}>
+                <Printer size={14} strokeWidth={1.6} /> PRINT WORKSHEET
+              </button>
+            </div>
+
+            <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+              <div>
+                <IkigaiSvg answers={answers} activeKey={step.key} />
+                <div className="mt-6 flex flex-wrap justify-center gap-2">
+                  {STEPS.map((s, idx) => (
+                    <button
+                      key={s.key}
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      className="btn btn--sm cursor-pointer"
+                      style={{
+                        borderColor: idx === activeStep ? 'var(--fg)' : 'var(--line)',
+                        opacity: idx === activeStep ? 1 : 0.65,
+                      }}
+                    >
+                      0{idx + 1} · {s.key.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border p-6 md:p-8" style={{ borderColor: 'var(--line)' }}>
+                <span className="mono-label faint">STEP 0{activeStep + 1} / 04 · {step.label}</span>
+                <h2 className="display mt-2 text-3xl leading-tight tracking-[0.04em]">
+                  {step.prompt}
+                </h2>
+                <p className="mt-2 text-sm opacity-70">{step.hint}</p>
+                <textarea
+                  rows={6}
+                  value={answers[step.key]}
+                  onChange={(e) => setAnswers((prev) => ({ ...prev, [step.key]: e.target.value }))}
+                  placeholder="Write plainly..."
+                  aria-label={step.label}
+                  className="mt-5 w-full resize-y border bg-transparent p-3 text-sm outline-none"
+                  style={{ borderColor: 'var(--line)', color: 'var(--fg)' }}
+                />
+                <div className="mt-5 flex justify-between">
+                  <button
+                    type="button"
+                    className="btn btn--sm cursor-pointer"
+                    disabled={activeStep === 0}
+                    onClick={() => setActiveStep((i) => Math.max(0, i - 1))}
+                  >
+                    PREVIOUS
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn--sm cursor-pointer"
+                    disabled={activeStep === STEPS.length - 1}
+                    onClick={() => setActiveStep((i) => Math.min(STEPS.length - 1, i + 1))}
+                  >
+                    NEXT
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   )
 }
