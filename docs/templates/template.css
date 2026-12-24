@@ -1,0 +1,216 @@
+/* D I S C R E E T - Shared Document Template Stylesheet
+ * Readable modern body fonts + Brand Kit v2.0 headers, marks & shapes.
+ * Zero em-dashes. Relaxed document styling (not strictly bound to website polarity).
+ */
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 18mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #1a1918;
+  font-family: "IBM Plex Sans", "Inter", system-ui, -apple-system, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.62;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.doc-page {
+  page-break-after: always;
+  break-after: page;
+  min-height: 256mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* Brand Kit v2.0 Header */
+.doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #1a1918;
+  margin-bottom: 26px;
+}
+
+.doc-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doc-brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.doc-brand-name {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 19pt;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.doc-meta {
+  text-align: right;
+  font-size: 7pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #666159;
+  line-height: 1.5;
+}
+
+/* Display Titles & Headings */
+h1 {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 34pt;
+  letter-spacing: 0.04em;
+  line-height: 0.98;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.doc-subtitle {
+  font-size: 11pt;
+  color: #524d46;
+  margin: 0 0 26px;
+}
+
+h2 {
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-size: 15pt;
+  letter-spacing: 0.06em;
+  margin: 24px 0 8px;
+  color: #1a1918;
+}
+
+p {
+  margin: 0 0 12px;
+  max-width: 66ch;
+}
+
+ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+/* Brand Kit Special Shapes (minimal use) */
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  border: 1px solid #1a1918;
+  font-size: 6.8pt;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.plate {
+  padding: 12px 16px;
+  border: 1px solid #ddd6c8;
+  border-radius: 0px;
+  background: #f4f1ea;
+  margin: 14px 0;
+}
+
+.plate-organic {
+  padding: 12px 16px;
+  border: 1px solid #ddd6c8;
+  border-radius: 14px 18px 16px 12px;
+  background: #f4f1ea;
+  margin: 14px 0;
+}
+
+/* Clean Borderless Tables */
+table.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+  margin: 8px 0 16px;
+}
+
+table.doc-table th {
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #666159;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid #1a1918;
+}
+
+table.doc-table td {
+  padding: 7px 10px 7px 0;
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+table.doc-table td.label {
+  width: 125px;
+  font-size: 7.4pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #666159;
+}
+
+/* Image Grid */
+.img-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.img-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  background: #f4f1ea;
+  display: block;
+}
+
+.img-cap {
+  font-size: 6.8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666159;
+  margin-bottom: 5px;
+}
+
+/* Footer */
+.doc-footer {
+  margin-top: auto;
+  border-top: 1px solid #ddd6c8;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.6pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c857a;
+}

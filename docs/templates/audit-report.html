@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>D I S C R E E T - Screenshot Audit Template</title>
+  <link rel="stylesheet" href="template.css" />
+</head>
+<body>
+  <section class="doc-page">
+    <div class="doc-header">
+      <div class="doc-brand">
+        <img src="../../public/brand/discreet-mark-light.jpg" alt="DISCREET" />
+        <div class="doc-brand-name">DISCREET</div>
+      </div>
+      <div class="doc-meta">
+        VISUAL AUDIT · {{VIEWPORT}}<br />
+        {{DATE}}
+      </div>
+    </div>
+
+    <h1>{{ROUTE_NAME}}</h1>
+    <p class="doc-subtitle">{{ONE_LINE_FIX_REASONING}}</p>
+
+    <div class="img-grid-2">
+      <div class="img-card">
+        <div class="img-cap">Sun (Light / Vintage Paper)</div>
+        <img src="{{LIGHT_IMAGE_PATH}}" alt="Light mode" />
+      </div>
+      <div class="img-card">
+        <div class="img-cap">Moon (Dark / Obsidian)</div>
+        <img src="{{DARK_IMAGE_PATH}}" alt="Dark mode" />
+      </div>
+    </div>
+
+    <div class="plate">
+      <table class="doc-table" style="margin:0;">
+        <tr><td class="label">Issue</td><td>{{ISSUE_DESCRIPTION}}</td></tr>
+        <tr><td class="label">Fix</td><td>{{FIX_APPLIED}}</td></tr>
+        <tr><td class="label">Logic</td><td>{{WHY_IT_MATTERS}}</td></tr>
+      </table>
+    </div>
+
+    <div class="doc-footer">
+      <span>UNLEARN · ADD LESS · SUBTRACT MORE</span>
+      <span>{{ROUTE_PATH}}</span>
+    </div>
+  </section>
+</body>
+</html>
