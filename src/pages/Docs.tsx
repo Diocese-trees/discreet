@@ -57,7 +57,9 @@ function parseDoc(filename: string, md: string): DocEntry {
 export default function Docs() {
   const { slug } = useParams()
   const navigate = useNavigate()
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  )
   const [zoom, setZoom] = useState(1)
 
   const docs = useMemo<DocEntry[]>(() => {
