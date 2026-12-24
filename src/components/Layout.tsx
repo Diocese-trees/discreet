@@ -253,6 +253,8 @@ function Footer() {
                 to={to}
                 className="footer-mini"
                 aria-current={pathname === to ? 'page' : undefined}
+                target={to === '/notepad' ? '_blank' : undefined}
+                rel={to === '/notepad' ? 'noopener noreferrer' : undefined}
               >
                 {label}
               </Link>
