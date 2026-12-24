@@ -84,7 +84,7 @@ export const domainDirectory: DomainGroup[] = [
   },
   {
     code: 'D-02',
-    domain: 'ART & IMAGERY',
+    domain: 'ART',
     members: [
       { n: 'A1', tag: 'ART', name: 'SADEQUAIN', plate: 'SQ', feat: 'Master calligrapher and muralist whose monumental works define modern Pakistani art.' },
       { n: 'A2', tag: 'ART', name: 'BABAR MANGI', plate: 'BM', feat: 'Independent Sindhi hip-hop artist and visual storyteller fusing language and imagery.' },

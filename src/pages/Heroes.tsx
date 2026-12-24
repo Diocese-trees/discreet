@@ -1,27 +1,44 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronRight, Maximize2, Minimize2 } from 'lucide-react'
 import { PageHead, Reveal, SmartImg } from '../components/UI'
 import { foundations, domainDirectory, type Seat } from '../data/heroes'
 
-function HallCard({
-  s,
-  showMove,
-  canLeft,
-  canRight,
-  onMoveLeft,
-  onMoveRight,
-}: {
-  s: Seat
-  showMove?: boolean
-  canLeft?: boolean
-  canRight?: boolean
-  onMoveLeft?: () => void
-  onMoveRight?: () => void
-}) {
+function HallCard({ s }: { s: Seat }) {
+  const [tipOpen, setTipOpen] = useState(false)
+  const timerRef = useRef<number | null>(null)
+
+  const openTip = () => {
+    setTipOpen(true)
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    timerRef.current = window.setTimeout(() => setTipOpen(false), 3500)
+  }
+
+  const closeTip = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    setTipOpen(false)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current)
+    }
+  }, [])
+
   return (
-    <article className="hall-card hero-balloon-host" tabIndex={0}>
-      <div className="hero-balloon" role="tooltip">
+    <article
+      className="hall-card hero-balloon-host"
+      tabIndex={0}
+      onMouseEnter={openTip}
+      onMouseLeave={closeTip}
+      onFocus={openTip}
+      onBlur={closeTip}
+    >
+      <div
+        className="hero-balloon"
+        role="tooltip"
+        style={tipOpen ? { opacity: 1, visibility: 'visible', transform: 'translateY(0)' } : { opacity: 0, visibility: 'hidden' }}
+      >
         <span className="hero-balloon-label">{s.tag}</span>
         <p>{s.feat}</p>
       </div>
@@ -43,53 +60,31 @@ function HallCard({
         {s.years && <div className="hall-years">{s.years}</div>}
       </div>
       <p className="hall-feat">{s.feat}</p>
-      {showMove && (
-        <div className="mt-2 flex items-center justify-end gap-1.5">
-          <button
-            type="button"
-            className="btn btn--sm"
-            disabled={!canLeft}
-            onClick={onMoveLeft}
-            aria-label={`Move ${s.name} left`}
-          >
-            <ArrowLeft size={12} strokeWidth={1.6} />
-          </button>
-          <button
-            type="button"
-            className="btn btn--sm"
-            disabled={!canRight}
-            onClick={onMoveRight}
-            aria-label={`Move ${s.name} right`}
-          >
-            <ArrowRight size={12} strokeWidth={1.6} />
-          </button>
-        </div>
-      )}
+    </article>
+  )
+}
+
+function EmptySlot({ id }: { id: string }) {
+  return (
+    <article className="hall-card opacity-45" aria-hidden="true">
+      <div className="hall-plate">
+        <span className="display">+</span>
+      </div>
+      <div>
+        <span className="mono-label faint">{id}</span>
+        <h3 className="display hall-name">OPEN</h3>
+      </div>
     </article>
   )
 }
 
 export default function Heroes() {
-  const [openDomains, setOpenDomains] = useState<Record<string, boolean>>({})
-  const [domains, setDomains] = useState(() =>
-    domainDirectory.map((g) => ({ ...g, members: [...g.members] }))
-  )
+  const [expanded, setExpanded] = useState(false)
+  const railRefs = useRef<Record<string, HTMLDivElement | null>>({})
 
-  const toggleDomain = (code: string) => {
-    setOpenDomains((prev) => ({ ...prev, [code]: !prev[code] }))
-  }
-
-  const moveMember = (code: string, index: number, delta: number) => {
-    setDomains((prev) =>
-      prev.map((g) => {
-        if (g.code !== code) return g
-        const next = [...g.members]
-        const target = index + delta
-        if (target < 0 || target >= next.length) return g
-        ;[next[index], next[target]] = [next[target], next[index]]
-        return { ...g, members: next }
-      })
-    )
+  const scrollDomain = (code: string) => {
+    const el = railRefs.current[code]
+    if (el) el.scrollBy({ left: 320, behavior: 'smooth' })
   }
 
   return (
@@ -119,39 +114,61 @@ export default function Heroes() {
         </div>
       </section>
 
-      {/* domain directory: per-domain dropdown + reorder controls when expanded */}
+      {/* domain directory: small global expand icon on MUSIC + empty frames + per-domain scroll button */}
       <section className="section" style={{ background: 'var(--surface)' }}>
         <div className="wrap" style={{ display: 'grid', gap: 'clamp(28px, 4vw, 44px)' }}>
-          {domains.map((g) => {
-            const isOpen = !!openDomains[g.code]
-            const visible = isOpen ? g.members : g.members.slice(0, 5)
+          {domainDirectory.map((g, gIdx) => {
+            const totalSlots = expanded ? Math.max(10, Math.ceil(g.members.length / 5) * 5) : 5
+            const emptyCount = Math.max(0, totalSlots - g.members.length)
             return (
               <div key={g.code}>
-                <div className="flex flex-wrap items-center justify-between gap-3" style={{ marginBottom: 16 }}>
-                  <div>
-                    <span className="mono-label">{g.code} · {g.domain} / {String(g.members.length).padStart(2, '0')}</span>
+                <div className="flex items-center justify-between gap-3" style={{ marginBottom: 16 }}>
+                  <div className="flex items-center gap-2.5">
+                    <span className="mono-label">{g.domain}</span>
+                    {gIdx === 0 && (
+                      <button
+                        type="button"
+                        className="icon-btn"
+                        style={{ width: 26, height: 26 }}
+                        onClick={() => setExpanded((v) => !v)}
+                        aria-expanded={expanded}
+                        title={expanded ? 'Collapse all domains' : 'Expand all domains'}
+                        aria-label={expanded ? 'Collapse all domains' : 'Expand all domains'}
+                      >
+                        {expanded ? <Minimize2 size={13} strokeWidth={1.8} /> : <Maximize2 size={13} strokeWidth={1.8} />}
+                      </button>
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    className="btn btn--sm"
-                    onClick={() => toggleDomain(g.code)}
-                    aria-expanded={isOpen}
-                  >
-                    {isOpen ? 'COLLAPSE' : 'EXPAND ROSTER'}
-                    {isOpen ? <ChevronUp size={14} strokeWidth={1.6} /> : <ChevronDown size={14} strokeWidth={1.6} />}
-                  </button>
+                  {expanded && (
+                    <button
+                      type="button"
+                      className="icon-btn"
+                      style={{ width: 26, height: 26 }}
+                      onClick={() => scrollDomain(g.code)}
+                      title={`Scroll ${g.domain}`}
+                      aria-label={`Scroll ${g.domain}`}
+                    >
+                      <ChevronRight size={14} strokeWidth={1.8} />
+                    </button>
+                  )}
                 </div>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                  {visible.map((s, idx) => (
-                    <HallCard
-                      key={s.n}
-                      s={s}
-                      showMove={isOpen}
-                      canLeft={idx > 0}
-                      canRight={idx < visible.length - 1}
-                      onMoveLeft={() => moveMember(g.code, idx, -1)}
-                      onMoveRight={() => moveMember(g.code, idx, 1)}
-                    />
+                <div
+                  ref={(el) => { railRefs.current[g.code] = el }}
+                  className={
+                    expanded
+                      ? 'flex gap-4 overflow-x-auto pb-2'
+                      : 'grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5'
+                  }
+                >
+                  {(expanded ? g.members : g.members.slice(0, 5)).map((s) => (
+                    <div key={s.n} className={expanded ? 'w-[220px] shrink-0' : undefined}>
+                      <HallCard s={s} />
+                    </div>
+                  ))}
+                  {Array.from({ length: emptyCount }).map((_, idx) => (
+                    <div key={`${g.code}-empty-${idx}`} className={expanded ? 'w-[220px] shrink-0' : undefined}>
+                      <EmptySlot id={`OPEN`} />
+                    </div>
                   ))}
                 </div>
               </div>
