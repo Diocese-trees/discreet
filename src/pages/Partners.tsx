@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { PageHead, SectionHead, ArrowLink, Reveal, MaskLine, Marquee, CopyEmail } from '../components/UI'
 import { Seal } from '../components/Graphics'
-import DialUsForm from '../components/DialUsForm'
+import { Link } from 'react-router-dom'
 import { officialPartners, alliedBrands, contactEmail } from '../data/site'
 
 export default function Partners() {
@@ -19,7 +19,12 @@ export default function Partners() {
         ghost="PARTNERSHIP IS A PROMISE WITH A DELIVERABLE ATTACHED."
       />
 
-      <DialUsForm />
+      <div className="wrap pb-4">
+        <div className="flex flex-wrap gap-3">
+          <Link to="/brands" className="btn btn--sm">VIEW ALLIED BRANDS</Link>
+          <Link to="/contact" className="btn btn--sm">DIAL US</Link>
+        </div>
+      </div>
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">

@@ -39,13 +39,21 @@ const STEPS: { key: keyof Answers; label: string; prompt: string; hint: string }
 ]
 
 function loadAnswers(): Answers {
+  const empty: Answers = { energy: '', skill: '', need: '', sustain: '' }
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
+    if (!raw) return empty
+    const parsed = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return empty
+    return {
+      energy: typeof parsed.energy === 'string' ? parsed.energy : '',
+      skill: typeof parsed.skill === 'string' ? parsed.skill : '',
+      need: typeof parsed.need === 'string' ? parsed.need : '',
+      sustain: typeof parsed.sustain === 'string' ? parsed.sustain : '',
+    }
   } catch {
-    // ignore corrupt storage
+    return empty
   }
-  return { energy: '', skill: '', need: '', sustain: '' }
 }
 
 function IkigaiSvg({ answers, activeKey }: { answers: Answers; activeKey: keyof Answers | null }) {

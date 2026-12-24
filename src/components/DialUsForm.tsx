@@ -26,6 +26,12 @@ export default function DialUsForm() {
       message: cleanText(message).slice(0, 1000),
     }
 
+    if (!payload.name || !payload.email || !payload.message) {
+      setStatus('error')
+      setFeedback('Please enter valid plain text in name, email, and message.')
+      return
+    }
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',

@@ -230,7 +230,7 @@ function Footer() {
     ['Main', '/'],
     ['What is DISCREET', '/why-discreet'],
     ['When', '/projects-impact'],
-    ['Dial Us', '/partners-brands'],
+    ['Dial Us', '/contact'],
     ['Take Notes', '/notepad'],
     ['Thank You!', '/thank-you'],
   ]
