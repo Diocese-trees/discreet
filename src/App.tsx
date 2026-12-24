@@ -29,37 +29,48 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 function RoutePending() {
   return (
     <div
-      className="route-pending flex min-h-screen flex-col items-center justify-center gap-3"
+      className="route-pending fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3"
       role="status"
       aria-live="polite"
-      style={{ animation: 'discreetThemeFlash 0.55s steps(2, end) infinite' }}
+      style={{
+        background: '#09090b',
+        color: '#f4f1ea',
+        animation: 'discreetBeatBg 1.4s ease forwards',
+      }}
     >
       <style>{`
-        @keyframes discreetGlitch {
-          0%, 100% { transform: translate(0); opacity: 1; }
-          20% { transform: translate(-2px, 1px); opacity: 0.85; }
-          40% { transform: translate(2px, -1px); opacity: 1; }
-          60% { transform: translate(-1px, -1px); opacity: 0.78; }
-          80% { transform: translate(1px, 1px); opacity: 0.92; }
+        @keyframes discreetBeatBg {
+          0%, 32% { background: #09090b; color: #f4f1ea; transform: translateY(0); }
+          50% { background: #f4f1ea; color: #09090b; transform: translateY(0); }
+          68% { background: var(--bg); color: var(--fg); transform: translateY(0); }
+          100% { background: var(--bg); color: var(--fg); transform: translateY(-100%); }
         }
-        @keyframes discreetThemeFlash {
-          0%, 100% { background: var(--bg); color: var(--fg); }
-          50% { background: var(--fg); color: var(--bg); }
+        @keyframes discreetGlitch {
+          0%, 30%, 72%, 100% { transform: translate(0); opacity: 1; }
+          38% { transform: translate(-3px, 1px); opacity: 0.85; }
+          46% { transform: translate(3px, -1px); opacity: 0.95; }
+          54% { transform: translate(-2px, -1px); opacity: 0.8; }
+          62% { transform: translate(2px, 1px); opacity: 1; }
         }
         @media (prefers-reduced-motion: reduce) {
           .discreet-glitch-word, .route-pending { animation: none !important; }
         }
       `}</style>
       <span
-        className="discreet-glitch-word text-5xl tracking-[0.28em]"
+        className="discreet-glitch-word text-5xl md:text-6xl tracking-[0.28em]"
         style={{
           fontFamily: "'Bebas Neue', sans-serif",
-          animation: 'discreetGlitch 0.28s infinite',
+          animation: 'discreetGlitch 1.4s ease both',
         }}
       >
         D I S C R E E T
       </span>
-      <span className="mono-label faint text-[10px] tracking-[0.2em]">LOADING FILE</span>
+      <span
+        className="mono-label text-[10px] tracking-[0.22em] opacity-60"
+        style={{ fontFamily: "'IBM Plex Sans', sans-serif" }}
+      >
+        UNLEARN · ADD LESS · SUBTRACT MORE
+      </span>
     </div>
   )
 }
@@ -114,7 +125,7 @@ export default function App() {
         // ignore storage errors
       }
       setBooting(false)
-    }, 1300)
+    }, 1420)
     return () => window.clearTimeout(timer)
   }, [booting])
 
