@@ -28,6 +28,7 @@
 - `amediem.com/en/test_ikigai/` and `ikigai-test.online/` - **structural UX reference only**; all D I S C R E E T copy and UI are original.
 - Watercolor Ikigai diagram provided by user - **visual reference only**; removed from `public/` and not shipped as-is.
 - Mark Winn's four-circle Ikigai Venn concept - credited as conceptual inspiration only.
+- `selfgrowth.org` (*My ikigai reflection* worksheet) - credited for worksheet structure; rebuilt from scratch in D I S C R E E T Sun & Moon themes with Karachi & Pakistan support lines (`public/worksheets/`).
 
 ## 05 - Media & Audio
 - Ambient audio credits tracked in `public/audio/CREDITS.md` (royalty-free / licensed assets only).

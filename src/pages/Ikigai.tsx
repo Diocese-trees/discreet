@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Printer, RotateCcw } from 'lucide-react'
+import { usePolarity } from '../components/Layout'
 
 const STORAGE_KEY = 'discreet-ikigai-v2'
 const PALETTE_KEY = 'discreet-ikigai-palette'
@@ -103,7 +104,16 @@ function IkigaiSvg({
 }
 
 export default function Ikigai() {
+  const { mode } = usePolarity()
   const [doorsOpen, setDoorsOpen] = useState(false)
+  const worksheetPdf =
+    mode === 'yin'
+      ? '/worksheets/discreet-ikigai-worksheet-moon.pdf'
+      : '/worksheets/discreet-ikigai-worksheet-sun.pdf'
+  const altWorksheetPdf =
+    mode === 'yin'
+      ? '/worksheets/discreet-ikigai-worksheet-sun.pdf'
+      : '/worksheets/discreet-ikigai-worksheet-moon.pdf'
   const [view, setView] = useState<'choice' | 'tbd' | 'actual'>('choice')
   const [activeStep, setActiveStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>(loadAnswers)
@@ -244,9 +254,25 @@ export default function Ikigai() {
               <button type="button" className="btn btn--sm cursor-pointer" onClick={() => setView('choice')}>
                 <ArrowLeft size={14} strokeWidth={1.6} /> BACK
               </button>
-              <button type="button" className="btn btn--sm cursor-pointer" onClick={() => window.print()}>
-                <Printer size={14} strokeWidth={1.6} /> PRINT WORKSHEET
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href={worksheetPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn--sm"
+                >
+                  <Printer size={14} strokeWidth={1.6} /> PRINT WORKSHEET ({mode === 'yin' ? 'MOON' : 'SUN'})
+                </a>
+                <a
+                  href={altWorksheetPdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mono-label faint"
+                  style={{ textDecoration: 'underline', textUnderlineOffset: 4 }}
+                >
+                  {mode === 'yin' ? 'SUN PDF' : 'MOON PDF'}
+                </a>
+              </div>
             </div>
 
             <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
