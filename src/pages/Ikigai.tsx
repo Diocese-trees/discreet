@@ -3,6 +3,20 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, Printer, RotateCcw } from 'lucide-react'
 
 const STORAGE_KEY = 'discreet-ikigai-v2'
+const PALETTE_KEY = 'discreet-ikigai-palette'
+
+interface Palette {
+  id: string
+  name: string
+  colors: [string, string, string, string]
+}
+
+const PALETTES: Palette[] = [
+  { id: 'ink', name: 'Archival Ink', colors: ['#71717a', '#52525b', '#a1a1aa', '#3f3f46'] },
+  { id: 'moss', name: 'Moss & Clay', colors: ['#4d7c5f', '#789b7e', '#d98a6c', '#b86b52'] },
+  { id: 'indigo', name: 'Indigo & Sand', colors: ['#3b5998', '#64748b', '#c2a878', '#8c7853'] },
+  { id: 'ember', name: 'Ember & Charcoal', colors: ['#d97706', '#b45309', '#78716c', '#44403c'] },
+]
 
 interface Answers {
   energy: string
@@ -56,17 +70,27 @@ function loadAnswers(): Answers {
   }
 }
 
-function IkigaiSvg({ answers, activeKey }: { answers: Answers; activeKey: keyof Answers | null }) {
-  const fillFor = (k: keyof Answers) =>
-    activeKey === k ? 'var(--fg)' : answers[k].trim() ? 'rgba(128,128,128,0.22)' : 'transparent'
-  const strokeFor = (k: keyof Answers) => (activeKey === k ? 'var(--fg)' : 'var(--line)')
+function IkigaiSvg({
+  answers,
+  activeKey,
+  palette,
+}: {
+  answers: Answers
+  activeKey: keyof Answers | null
+  palette: Palette
+}) {
+  const keys: (keyof Answers)[] = ['energy', 'skill', 'need', 'sustain']
+  const colorFor = (k: keyof Answers) => palette.colors[keys.indexOf(k)]
+  const fillOpacityFor = (k: keyof Answers) =>
+    activeKey === k ? 0.34 : answers[k].trim() ? 0.22 : 0.12
+  const strokeFor = (k: keyof Answers) => (activeKey === k ? 'var(--fg)' : colorFor(k))
 
   return (
     <svg viewBox="0 0 360 360" className="mx-auto w-full max-w-[340px]" aria-label="Ikigai Venn diagram">
-      <circle cx="180" cy="126" r="82" fill={fillFor('energy')} fillOpacity="0.16" stroke={strokeFor('energy')} strokeWidth="1.5" />
-      <circle cx="126" cy="180" r="82" fill={fillFor('skill')} fillOpacity="0.16" stroke={strokeFor('skill')} strokeWidth="1.5" />
-      <circle cx="234" cy="180" r="82" fill={fillFor('need')} fillOpacity="0.16" stroke={strokeFor('need')} strokeWidth="1.5" />
-      <circle cx="180" cy="234" r="82" fill={fillFor('sustain')} fillOpacity="0.16" stroke={strokeFor('sustain')} strokeWidth="1.5" />
+      <circle cx="180" cy="126" r="82" fill={colorFor('energy')} fillOpacity={fillOpacityFor('energy')} stroke={strokeFor('energy')} strokeWidth={activeKey === 'energy' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
+      <circle cx="126" cy="180" r="82" fill={colorFor('skill')} fillOpacity={fillOpacityFor('skill')} stroke={strokeFor('skill')} strokeWidth={activeKey === 'skill' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
+      <circle cx="234" cy="180" r="82" fill={colorFor('need')} fillOpacity={fillOpacityFor('need')} stroke={strokeFor('need')} strokeWidth={activeKey === 'need' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
+      <circle cx="180" cy="234" r="82" fill={colorFor('sustain')} fillOpacity={fillOpacityFor('sustain')} stroke={strokeFor('sustain')} strokeWidth={activeKey === 'sustain' ? 2 : 1.5} style={{ transition: 'fill 0.3s ease, fill-opacity 0.3s ease, stroke 0.3s ease' }} />
 
       <text x="180" y="76" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">ENERGY</text>
       <text x="72" y="183" textAnchor="middle" fill="var(--fg)" fontSize="9" fontFamily="'IBM Plex Sans', sans-serif" letterSpacing="1.4">SKILL</text>
@@ -83,6 +107,23 @@ export default function Ikigai() {
   const [view, setView] = useState<'choice' | 'tbd' | 'actual'>('choice')
   const [activeStep, setActiveStep] = useState(0)
   const [answers, setAnswers] = useState<Answers>(loadAnswers)
+  const [paletteId, setPaletteId] = useState<string>(() => {
+    try {
+      return localStorage.getItem(PALETTE_KEY) || 'moss'
+    } catch {
+      return 'moss'
+    }
+  })
+
+  const palette = PALETTES.find((p) => p.id === paletteId) || PALETTES[1]
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PALETTE_KEY, paletteId)
+    } catch {
+      // ignore
+    }
+  }, [paletteId])
 
   useEffect(() => {
     if (doorsOpen) return
@@ -210,7 +251,32 @@ export default function Ikigai() {
 
             <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
-                <IkigaiSvg answers={answers} activeKey={step.key} />
+                <IkigaiSvg answers={answers} activeKey={step.key} palette={palette} />
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Color mood picker">
+                  {PALETTES.map((p) => {
+                    const selected = p.id === palette.id
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setPaletteId(p.id)}
+                        className="inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[10px] uppercase tracking-[0.1em]"
+                        style={{
+                          borderColor: selected ? 'var(--fg)' : 'var(--line)',
+                          fontFamily: "'IBM Plex Sans', sans-serif",
+                          opacity: selected ? 1 : 0.72,
+                        }}
+                      >
+                        <span className="flex gap-0.5" aria-hidden="true">
+                          {p.colors.slice(0, 2).map((c) => (
+                            <span key={c} style={{ width: 8, height: 8, background: c, display: 'inline-block' }} />
+                          ))}
+                        </span>
+                        {p.name}
+                      </button>
+                    )
+                  })}
+                </div>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   {STEPS.map((s, idx) => (
                     <button
