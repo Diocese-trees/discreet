@@ -177,6 +177,61 @@ export default function Heroes() {
         </div>
       </section>
 
+      {/* you can be a hero: formula + open row (4 ? seats + YOU) */}
+      <section className="section">
+        <div className="wrap">
+          <Reveal>
+            <div style={{ marginBottom: 28 }}>
+              <h2
+                className="display"
+                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.6rem)', lineHeight: 0.96, marginBottom: 10 }}
+              >
+                YOU CAN BE A HERO.
+              </h2>
+              <p
+                className="mono-label"
+                style={{ fontSize: 'clamp(0.75rem, 1.1vw, 0.92rem)', letterSpacing: '0.14em' }}
+              >
+                DREAM + PURPOSE × ROADMAP / WILL = HERO
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+              {['01', '02'].map((n) => (
+                <article key={n} className="hall-card hall-q">
+                  <div className="hall-plate hall-plate--q" aria-hidden="true">
+                    <span className="display">?</span>
+                  </div>
+                  <div>
+                    <span className="mono-label faint">{n}</span>
+                    <h3 className="display hall-name">UNWRITTEN</h3>
+                  </div>
+                </article>
+              ))}
+              <article className="hall-card hall-you">
+                <div className="hall-plate hall-plate--you" aria-hidden="true">
+                  <span className="display">YOU</span>
+                </div>
+                <div>
+                  <span className="mono-label">CENTER</span>
+                  <h3 className="display hall-name">YOUR SEAT.</h3>
+                </div>
+              </article>
+              {['04', '05'].map((n) => (
+                <article key={n} className="hall-card hall-q">
+                  <div className="hall-plate hall-plate--q" aria-hidden="true">
+                    <span className="display">?</span>
+                  </div>
+                  <div>
+                    <span className="mono-label faint">{n}</span>
+                    <h3 className="display hall-name">UNWRITTEN</h3>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* minimal footer: omissions policy & breakdown */}
       <section className="section" style={{ paddingBlock: 'clamp(28px, 4vw, 44px)' }}>
         <div className="wrap flex flex-wrap items-center justify-between gap-4" style={{ borderTop: '1px solid var(--line)', paddingTop: 20 }}>
