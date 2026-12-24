@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
@@ -63,6 +63,29 @@ function RoutePending() {
 }
 
 export default function App() {
+  const [booting, setBooting] = useState(() => {
+    try {
+      return sessionStorage.getItem('discreet-boot-seen') !== '1'
+    } catch {
+      return false
+    }
+  })
+
+  useEffect(() => {
+    if (!booting) return
+    const timer = window.setTimeout(() => {
+      try {
+        sessionStorage.setItem('discreet-boot-seen', '1')
+      } catch {
+        // ignore storage errors
+      }
+      setBooting(false)
+    }, 1300)
+    return () => window.clearTimeout(timer)
+  }, [booting])
+
+  if (booting) return <RoutePending />
+
   return (
     <MotionConfig reducedMotion="user">
     <Suspense fallback={<RoutePending />}>

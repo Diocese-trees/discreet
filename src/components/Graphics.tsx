@@ -69,8 +69,8 @@ export function InyoMark({ className = '', id }: { className?: string; id?: stri
       </g>
 
       {/* kanji + annotation */}
-      <text x="356" y="210" fontFamily="'Cormorant Garamond', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陰</text>
-      <text x="44" y="210" fontFamily="'Cormorant Garamond', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陽</text>
+      <text x="356" y="210" fontFamily="'IBM Plex Serif', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陰</text>
+      <text x="44" y="210" fontFamily="'IBM Plex Serif', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陽</text>
       <text x="200" y="388" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="7.4" letterSpacing="2.4" fill="currentColor" opacity="0.5" textAnchor="middle">IN’YŌ / DYNAMIC EQUILIBRIUM</text>
       {id ? <title>{id}</title> : null}
     </svg>
@@ -123,7 +123,7 @@ export function Seal({ className = '' }: { className?: string }) {
       <text x="150" y="226" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="30" letterSpacing="7" fill="currentColor">DISCREET</text>
       <line x1="96" y1="235" x2="204" y2="235" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.55" />
       <text x="150" y="254" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="6.4" letterSpacing="2" fill="currentColor" opacity="0.7">PEER SOLIDARITY · MENTORSHIP TRUST</text>
-      <text x="212" y="278" textAnchor="end" fontFamily="'Pinyon Script', cursive" fontSize="19" fill="currentColor">Afshan</text>
+      <text x="212" y="278" textAnchor="end" fontFamily="'IBM Plex Serif', serif" fontSize="19" fill="currentColor">Afshan</text>
       <text x="212" y="289" textAnchor="end" fontFamily="'Bebas Neue', sans-serif" fontSize="6.6" letterSpacing="1.8" fill="currentColor" opacity="0.8">DESIGNED BY</text>
       <text x="88" y="282" textAnchor="start" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="5.6" letterSpacing="1.2" fill="currentColor" opacity="0.6">EST. KHI 2026</text>
     </svg>

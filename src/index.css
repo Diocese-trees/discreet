@@ -9,8 +9,8 @@
 @theme {
   --font-display: "Bebas Neue", "Arial Narrow", sans-serif;
   --font-ink: "IBM Plex Sans", system-ui, sans-serif;
-  --font-script: "Pinyon Script", cursive;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-script: "IBM Plex Serif", serif;
+  --font-serif: "IBM Plex Serif", serif;
 }
 
 :root {
@@ -135,7 +135,7 @@ img { display: block; max-width: 100%; }
 /* copy-email micro control beside every direct line */
 .copy-email {
   display: inline-flex; align-items: center; gap: 6px;
-  font-family: 'IBM Plex Sans', 'Courier New', monospace;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: .58rem; letter-spacing: .16em; text-transform: uppercase;
   border: 1px dashed var(--line); padding: 5px 8px; margin-left: 10px;
   vertical-align: middle; color: var(--dim);
@@ -168,8 +168,8 @@ img { display: block; max-width: 100%; }
 .h3 { font-size: clamp(1.75rem, 2.6vw, 2.6rem); line-height: 0.95; }
 .h4 { font-size: clamp(1.25rem, 1.7vw, 1.7rem); letter-spacing: 0.03em; }
 .ink { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 400; }
-.script { font-family: "Pinyon Script", cursive; }
-.em-serif { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400; }
+.script { font-family: "IBM Plex Serif", serif; font-style: italic; }
+.em-serif { font-family: "IBM Plex Serif", serif; font-style: italic; font-weight: 400; }
 .mono-label {
   font-family: "IBM Plex Sans", system-ui, sans-serif;
   font-size: max(11px, 0.66rem);

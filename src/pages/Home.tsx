@@ -83,14 +83,14 @@ export default function Home() {
                   aria-label="Yin and Yang emblem"
                 >
                   {mode === 'yang' ? (
-                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[260px]" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[400px]" aria-hidden="true">
                       <circle cx="60" cy="60" r="54" fill="#f4f1ea" stroke="#1a1918" strokeWidth="2.5" strokeDasharray="4 2" />
                       <path d="M60 6 A54 54 0 0 1 60 114 A27 27 0 0 1 60 60 A27 27 0 0 0 60 6 Z" fill="#1a1918" />
                       <circle cx="60" cy="33" r="8" fill="#1a1918" />
                       <circle cx="60" cy="87" r="8" fill="#f59e0b" />
                     </svg>
                   ) : (
-                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[260px]" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" className="w-full h-full max-w-[400px]" aria-hidden="true">
                       <circle cx="60" cy="60" r="54" fill="#09090b" stroke="#e4e4e7" strokeWidth="1.5" />
                       <path d="M60 6 A54 54 0 0 1 60 114 A27 27 0 0 1 60 60 A27 27 0 0 0 60 6 Z" fill="#e4e4e7" />
                       <circle cx="60" cy="33" r="7" fill="#e4e4e7" />
