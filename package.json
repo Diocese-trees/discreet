@@ -10,7 +10,8 @@
     "build:offline": "vite build --config vite.offline.config.ts && node scripts/finish-offline.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write src"
+    "format": "prettier --write src",
+    "sync:drive": "pwsh -File scripts/sync-drive.ps1"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
