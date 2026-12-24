@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>D I S C R E E T - Editorial Essay Template (B&amp;W Print)</title>
+  <style>
+    @page { size: A4 portrait; margin: 14mm 16mm; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #fff; color: #000;
+      font-family: "IBM Plex Mono", "Courier New", monospace;
+      font-size: 9.5pt; line-height: 1.65;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .page { page-break-after: always; break-after: page; min-height: 264mm; display: flex; flex-direction: column; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    /* Cover Frame */
+    .cover-frame {
+      border: 2.5px solid #000;
+      padding: 20px 24px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .archive-bar {
+      display: flex; justify-content: space-between;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase;
+      padding-bottom: 10px; border-bottom: 1px solid #000;
+    }
+    .kicker {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 7.5pt; letter-spacing: 0.22em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: "IBM Plex Sans", "Arial Black", sans-serif;
+      font-size: 32pt; font-weight: 800; line-height: 1.02;
+      text-transform: uppercase; letter-spacing: 0.02em;
+      border-left: 4px solid #000; padding-left: 16px;
+      margin: 0 0 14px;
+    }
+    .hero-sub {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .question-box {
+      border-top: 1.5px solid #000; border-bottom: 1.5px solid #000;
+      padding: 16px 0;
+    }
+    .question-box q {
+      display: block; font-style: italic; font-size: 10pt; line-height: 1.6; quotes: none;
+    }
+    .meta-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px;
+      border-top: 1.5px solid #000; border-bottom: 1px solid #000;
+      padding: 14px 0; font-size: 8.5pt;
+    }
+    .meta-lbl {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 6.8pt; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #444; margin-bottom: 3px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      text-align: center;
+      border-top: 2px solid #000; border-bottom: 1.5px solid #000;
+      padding: 12px 0; margin-bottom: 22px;
+    }
+    .sec-title {
+      font-family: "IBM Plex Sans", "Arial Black", sans-serif;
+      font-size: 24pt; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; margin: 4px 0;
+    }
+    .sec-sub {
+      display: flex; justify-content: space-between;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+
+    /* Body & Statements */
+    p { margin: 0 0 13px; max-width: 66ch; }
+    .statement {
+      border-left: 3px solid #000;
+      padding: 2px 0 2px 14px;
+      margin: 0 0 16px;
+      font-size: 9pt; line-height: 1.55;
+    }
+    .ref-card {
+      border: 1px solid #000;
+      padding: 10px 14px;
+      margin: 0 0 12px;
+      font-size: 8.8pt; line-height: 1.5;
+    }
+    .ref-num {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 700; padding-right: 8px; border-right: 1px solid #000; margin-right: 8px;
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: auto;
+      border-top: 1px solid #000; padding-top: 8px;
+      display: flex; justify-content: space-between;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 6.8pt; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: COVER -->
+  <section class="page">
+    <div class="cover-frame">
+      <div class="archive-bar">
+        <span>ARCHIVE ID: {{ID}}</span>
+        <span>KARACHI, PAKISTAN</span>
+        <span>EDITION: B&amp;W PRINT</span>
+      </div>
+      <div>
+        <div class="kicker">{{CATEGORY_LABEL}}</div>
+        <h1 class="hero-title">{{TITLE}}</h1>
+        <div class="hero-sub">{{TAGLINE_LINE}}</div>
+      </div>
+      <div class="question-box">
+        <div class="kicker">THE BURNING QUESTION</div>
+        <q>"{{BURNING_QUESTION}}"</q>
+      </div>
+      <div class="meta-grid">
+        <div><div class="meta-lbl">DOCUMENT NAME</div>{{DOC_NAME}}</div>
+        <div><div class="meta-lbl">AUTHOR</div>{{AUTHOR}}</div>
+        <div><div class="meta-lbl">DATE &amp; TIMESTAMP</div>{{DATE_TIMESTAMP}}</div>
+        <div><div class="meta-lbl">FORMAT</div>A4 Print · Black &amp; White</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>{{SHORT_TITLE}} · {{ID}}</span>
+      <span>PAGE 1 OF {{TOTAL}}</span>
+    </div>
+  </section>
+
+  <!-- PAGE 2: BODY + STATEMENTS -->
+  <section class="page">
+    <div class="sec-head">
+      <div class="kicker" style="margin:0;">{{CATEGORY_LABEL}} · KARACHI, PAKISTAN</div>
+      <div class="sec-title">{{SECTION_TITLE}}</div>
+      <div class="sec-sub"><span>{{SHORT_TITLE}}</span><span>{{ID}} · {{DATE}}</span></div>
+    </div>
+
+    <p>{{BODY_PARAGRAPH_1}}</p>
+    <p>{{BODY_PARAGRAPH_2}}</p>
+
+    <div class="statement">
+      <strong>{{STATEMENT_LABEL}}:</strong> {{STATEMENT_TEXT}}
+    </div>
+
+    <div class="ref-card">
+      <span class="ref-num">01</span><strong>{{SOURCE_TITLE}}</strong> - {{SOURCE_CITATION}}
+    </div>
+
+    <div class="foot">
+      <span>{{SHORT_TITLE}} · {{ID}}</span>
+      <span>PAGE 2 OF {{TOTAL}}</span>
+    </div>
+  </section>
+</body>
+</html>

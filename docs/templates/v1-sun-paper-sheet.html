@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D I S C R E E T - Sun Mode (Light / Vintage Paper) Document Template v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f4f1ea; --surface: #ece7dc; --fg: #1a1918; --muted: #5b5750; --line: #ddd6c8; --line-strong: #1a1918; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 0; }
+    body { background: #e5dfd3; color: var(--fg); font-family: 'IBM Plex Serif', Georgia, serif; -webkit-font-smoothing: antialiased; padding: 32px 16px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .sheet { width: 210mm; min-height: 297mm; background: var(--bg); color: var(--fg); padding: 20mm 18mm 18mm; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 1px solid var(--line); border-radius: 18px 22px 20px 16px; page-break-after: always; }
+    .doc-header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1.5px solid var(--line-strong); font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .doc-wordmark { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-size: 24px; letter-spacing: 0.28em; color: var(--fg); line-height: 1; }
+    .doc-header-meta { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .doc-title-block { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .doc-title { font-family: 'Bebas Neue', 'Arial Narrow', sans-serif; font-size: 40px; letter-spacing: 0.04em; line-height: 0.96; color: var(--fg); text-transform: uppercase; }
+    .doc-subtitle { margin-top: 6px; font-size: 13.5px; font-style: italic; color: var(--muted); }
+    .meta-grid { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .meta-cell { padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px 16px 14px 10px; background: rgba(255, 255, 255, 0.35); }
+    .meta-label { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .meta-value { display: block; font-size: 11px; font-weight: 600; color: var(--fg); min-height: 14px; }
+    .canvas { flex: 1; margin: 18px 0; border: 1px solid var(--line); border-radius: 18px 22px 20px 16px; padding: 16px 20px; position: relative; display: flex; flex-direction: column; }
+    .canvas--ruled { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #ddd6c8 27px, #ddd6c8 28px); background-position: 0 18px; }
+    .canvas-note { font-size: 13px; line-height: 1.65; color: var(--fg); }
+    .corner-tick { position: absolute; right: 14px; bottom: 14px; width: 10px; height: 10px; border-right: 1px solid var(--fg); border-bottom: 1px solid var(--fg); opacity: 0.45; }
+    .doc-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--line); font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .doc-footer strong { color: var(--fg); }
+    @media print { body { background: var(--bg); padding: 0; gap: 0; } .sheet { border: none; border-radius: 0; margin: 0; } }
+  </style>
+</head>
+<body>
+  <section class="sheet">
+    <div>
+      <header class="doc-header">
+        <span class="doc-wordmark">DISCREET</span>
+        <span class="doc-header-meta">SUN MODE · VINTAGE PAPER · RULED SHEET</span>
+      </header>
+      <div class="doc-title-block">
+        <h1 class="doc-title">Document Title Goes Here</h1>
+        <p class="doc-subtitle">From learner, by learners - archival editorial template ready for body copy.</p>
+        <div class="meta-grid">
+          <div class="meta-cell"><span class="meta-label">Reference ID</span><span class="meta-value">DSC-____</span></div>
+          <div class="meta-cell"><span class="meta-label">Author / Lead</span><span class="meta-value">&nbsp;</span></div>
+          <div class="meta-cell"><span class="meta-label">Date</span><span class="meta-value">&nbsp;</span></div>
+        </div>
+      </div>
+    </div>
+    <main class="canvas canvas--ruled" contenteditable="true"><p class="canvas-note"><strong>Body copy area.</strong></p><div class="corner-tick"></div></main>
+    <footer class="doc-footer"><span><strong>D I S C R E E T</strong> · Karachi &amp; Online Pakistan</span><span>Page 01 / 02</span></footer>
+  </section>
+  <section class="sheet">
+    <header class="doc-header"><span class="doc-wordmark">DISCREET</span><span class="doc-header-meta">SUN MODE · VINTAGE PAPER · OPEN SHEET</span></header>
+    <main class="canvas" contenteditable="true"><div class="corner-tick"></div></main>
+    <footer class="doc-footer"><span><strong>D I S C R E E T</strong> · Karachi &amp; Online Pakistan</span><span>Page 02 / 02</span></footer>
+  </section>
+</body>
+</html>
