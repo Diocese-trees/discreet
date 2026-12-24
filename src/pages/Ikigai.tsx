@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, Printer } from 'lucide-react'
+import { ArrowLeft, Printer, RotateCcw } from 'lucide-react'
 
 const STORAGE_KEY = 'discreet-ikigai-v2'
 
@@ -85,9 +85,14 @@ export default function Ikigai() {
   const [answers, setAnswers] = useState<Answers>(loadAnswers)
 
   useEffect(() => {
-    const t = window.setTimeout(() => setDoorsOpen(true), 220)
+    if (doorsOpen) return
+    const t = window.setTimeout(() => setDoorsOpen(true), 450)
     return () => window.clearTimeout(t)
-  }, [])
+  }, [doorsOpen])
+
+  const replayIntro = () => {
+    setDoorsOpen(false)
+  }
 
   useEffect(() => {
     try {
@@ -104,7 +109,7 @@ export default function Ikigai() {
       className="relative min-h-[calc(100vh-72px)] w-full overflow-hidden"
       style={{ background: 'var(--bg)', color: 'var(--fg)' }}
     >
-      {/* Door-opening entrance animation */}
+      {/* Door-opening entrance animation with centered Venn seam */}
       <AnimatePresence>
         {!doorsOpen && (
           <div className="pointer-events-none fixed inset-0 z-50 flex" aria-hidden="true">
@@ -113,20 +118,50 @@ export default function Ikigai() {
               style={{ background: 'var(--fg)', borderColor: 'var(--bg)' }}
               initial={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             />
             <motion.div
               className="h-full w-1/2 border-l"
               style={{ background: 'var(--fg)', borderColor: 'var(--bg)' }}
               initial={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
             />
+            <motion.div
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3"
+              initial={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 1.08 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+            >
+              <svg viewBox="0 0 120 120" width="84" height="84" fill="none" stroke="var(--bg)" strokeWidth="1.5">
+                <circle cx="60" cy="42" r="26" />
+                <circle cx="42" cy="60" r="26" />
+                <circle cx="78" cy="60" r="26" />
+                <circle cx="60" cy="78" r="26" />
+              </svg>
+              <span
+                className="text-2xl tracking-[0.28em]"
+                style={{ color: 'var(--bg)', fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                IKIGAI
+              </span>
+            </motion.div>
           </div>
         )}
       </AnimatePresence>
 
       <div className="wrap py-16 md:py-24">
+        <div className="mb-6 flex justify-end">
+          <button
+            type="button"
+            onClick={replayIntro}
+            className="btn btn--sm cursor-pointer"
+            title="Replay door intro"
+            aria-label="Replay door intro"
+          >
+            <RotateCcw size={13} strokeWidth={1.6} /> REPLAY
+          </button>
+        </div>
         {view === 'choice' && (
           <div className="mx-auto max-w-2xl text-center">
             <h1
