@@ -1125,3 +1125,15 @@ html[data-mode="yang"] .sd-num {
 html[data-mode="yin"] .hall-rowhead {
   border-bottom: 1px solid var(--line);
 }
+
+/* Fix 1: Force desktop header CTA link to exact 36px height */
+header a.btn,
+.topbar a.btn {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding-block: 0 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
