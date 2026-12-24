@@ -77,6 +77,9 @@ export const domainDirectory: DomainGroup[] = [
       { n: 'M6', tag: 'MUSIC', name: 'ALI GUL PIR', plate: 'AG', photo: '/heroes/ali-gul-pir.png', feat: 'Satirist and rapper turning sharp everyday observation into cultural commentary.' },
       { n: 'P1', tag: 'PERFORMANCE', name: 'MOIN AKHTAR', plate: 'MA', photo: '/heroes/moin-akhtar.jpg', years: '1950 to 2011', feat: 'Legendary actor, comedian, and host who shaped Pakistani television, stage, and satire with unmatched range and dignity.' },
       { n: 'P2', tag: 'ACTING', name: 'ALYY KHAN', plate: 'AK', photo: '/heroes/alyy-khan.jpg', years: 'B. 1968', feat: 'British-Pakistani actor spanning Hollywood, Bollywood, and Pakistani cinema across A Mighty Heart, Don 2, Actor in Law, The Serpent, and Shantaram.' },
+      { n: 'P3', tag: 'REPRESENTATION', name: 'ERICA ROBIN', plate: 'ER', photo: '/heroes/erica-robin.jpg', feat: 'Pakistani fashion model, public figure, and First Miss Universe Pakistan 2023 challenging stereotypes and amplifying South Asian representation.' },
+      { n: 'P4', tag: 'ART & ACTIVISM', name: 'SHEEMA KERMANI', plate: 'SK', photo: '/heroes/sheema-kermani.jpg', feat: 'Pioneering classical dancer, founder of Tehrik-e-Niswan (1979), and Pride of Performance (2023) honoree championing women and cultural freedom.' },
+      { n: 'P5', tag: 'LAW & POETRY', name: 'WAHEED NOOR', plate: 'WN', photo: '/heroes/waheed-noor.jpg', feat: 'Lawyer, human rights activist from Lyari, Karachi, and Urdu/Balochi poet, author of Sukoot Bol Para.' },
     ],
   },
   {
