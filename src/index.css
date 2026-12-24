@@ -308,11 +308,22 @@ html[data-mode="yang"] .soc-btn {
   box-shadow: none;
 }
 html[data-mode="yang"] .hall-card,
+html[data-mode="yang"] .pol-card,
 html[data-mode="yang"] .split-diagram > div,
+html[data-mode="yang"] .grid.lg\:grid-cols-3.gap-0 > a,
+html[data-mode="yang"] .grid.lg\:grid-cols-3.gap-0 > div,
 html[data-mode="yang"] .rounded-none {
   border-radius: 18px 22px 20px 16px;
   border-color: #ddd6c8;
   box-shadow: none;
+}
+html[data-mode="yang"] .grid.lg\:grid-cols-3.gap-0 {
+  border: none !important;
+  gap: 14px;
+}
+html[data-mode="yang"] .grid.lg\:grid-cols-3.gap-0 > a,
+html[data-mode="yang"] .grid.lg\:grid-cols-3.gap-0 > div {
+  border: 1px solid #ddd6c8 !important;
 }
 html[data-mode="yang"] .rule {
   border-top: 1px dashed rgba(26, 25, 24, 0.28);

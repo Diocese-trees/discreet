@@ -73,17 +73,35 @@ function Nav({ onOpenIndex }: { onOpenIndex: () => void; onOpenSearch?: () => vo
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
   const label = current ? `${current.n} / ${current.label}` : ''
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const [soundOn, setSoundOn] = useState<boolean>(() => {
     try { return window.localStorage.getItem('discreet-sound') === 'on' } catch { return false }
   })
-  const toggleSound = () => {
+  const toggleSound = async () => {
     const next = !soundOn
     setSoundOn(next)
     try { window.localStorage.setItem('discreet-sound', next ? 'on' : 'off') } catch {}
+    const el = audioRef.current
+    if (!el) return
+    if (!next) {
+      el.pause()
+      return
+    }
+    try {
+      if (!el.src) {
+        const res = await fetch('/api/audio')
+        const data = (await res.json()) as { tracks?: { url?: string | null }[] }
+        const firstUrl = data.tracks?.find((t) => Boolean(t.url))?.url
+        if (!firstUrl) return
+        el.src = firstUrl
+      }
+      await el.play()
+    } catch {}
   }
 
   return (
     <header className="nav no-print">
+      <audio ref={audioRef} loop preload="none" aria-hidden="true" />
       <div className="wrap--wide nav-inner">
         <Link to="/" className="nav-wordmark" aria-label="D I S C R E E T home">
           <Logo size={34} word={false} className="logo--mark" />

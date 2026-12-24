@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -14,6 +15,7 @@ const arenaLinks = [
 
 export default function Home() {
   const { mode } = usePolarity()
+  const [stripMoving, setStripMoving] = useState(true)
 
   return (
     <>
@@ -21,7 +23,7 @@ export default function Home() {
         <div className="wrap" style={{ width: '100%' }}>
           <div className="flex items-center justify-between gap-4" style={{ marginBottom: 'clamp(22px, 4vw, 40px)' }}>
             <span className="mono-label">A CAREER-BUILDING INITIATIVE <span className="faint">· KARACHI / ONLINE PAKISTAN</span></span>
-            <span className="mono-label faint hidden sm:block">FILE 01 / 12</span>
+            <span className="mono-label faint hidden sm:block">FILE 01 / 15</span>
           </div>
 
           <div className="hero-grid">
@@ -112,40 +114,51 @@ export default function Home() {
             />
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-0" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-            {[
-              { n: '01', t: 'READ THE DOCTRINE', d: 'What Discreet is, and what it refuses to be.', to: '/why-discreet' },
-              { n: '02', t: 'GENERATE YOUR ROADMAP', d: 'Four honest questions. One printable 30-60-90 plan.', to: '/roadmap' },
-              { n: '03', t: 'MEET THE MENTORS', d: 'Eight practitioners, one direct line each.', to: '/mentors' },
-            ].map((s) => (
-              <Link key={s.n} to={s.to} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(22px,2.6vw,34px)', display: 'flex', flexDirection: 'column', gap: 14, minHeight: 190 }}>
-                <div className="flex items-center justify-between">
-                  <span className="mono-label faint">{s.n} / 03</span>
-                  <ArrowRight size={16} strokeWidth={1.4} />
-                </div>
-                <div className="display" style={{ fontSize: 'clamp(1.7rem,2.4vw,2.4rem)', lineHeight: .95, marginTop: 'auto' }}>{s.t}</div>
-                <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6 }}>{s.d}</p>
-              </Link>
-            ))}
+          <div style={{ maxWidth: 820 }}>
+            <blockquote style={{ margin: 0, paddingLeft: 18, borderLeft: '1px solid var(--line)' }}>
+              <p className="em-serif" style={{ fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', lineHeight: 1.4, margin: 0 }}>
+                “One must imagine Sisyphus happy.”
+              </p>
+              <footer className="mono-label faint" style={{ marginTop: 10 }}>- Albert Camus, The Myth of Sisyphus</footer>
+            </blockquote>
+            <p className="lede" style={{ marginTop: 20, maxWidth: '64ch' }}>
+              <strong>Master of Gray:</strong> Showing up to push the work forward every day, without needing guaranteed applause, is the entire method.
+            </p>
           </div>
         </div>
       </section>
 
-      <Marquee
-        items={[
-          'FROM LEARNER, BY LEARNERS',
-          'UNLEARN. UNLEARN. UNLEARN.',
-          'ADD LESS. SUBTRACT MORE.',
-          <em key="u">one and done, yet timeless</em>,
-          'WHO? ⇢ YOU ⇢ ?',
-        ]}
-      />
+      <div style={{ position: 'relative' }}>
+        {mode === 'yang' && (
+          <div className="wrap flex justify-end" style={{ paddingBottom: 8 }}>
+            <button
+              type="button"
+              className="btn btn--sm"
+              onClick={() => setStripMoving((v) => !v)}
+              aria-pressed={stripMoving}
+            >
+              {stripMoving ? 'STATIC' : 'MOVING'}
+            </button>
+          </div>
+        )}
+        <div style={stripMoving ? undefined : { opacity: 0.9, pointerEvents: 'none' }}>
+          <Marquee
+            items={[
+              'FROM LEARNER, BY LEARNERS',
+              'UNLEARN. UNLEARN. UNLEARN.',
+              'ADD LESS. SUBTRACT MORE.',
+              <em key="u">one and done, yet timeless</em>,
+              'WHO? ⇢ YOU ⇢ ?',
+            ]}
+          />
+        </div>
+      </div>
 
       <section className="section">
         <div className="wrap">
           <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16">
             <div>
-              <span className="kicker-row">01 / WHAT IS D I S C R E E T</span>
+              <span className="mono-label">01 / WHAT IS D I S C R E E T</span>
               <h2 className="display h2" style={{ marginTop: 18 }}>
                 <MaskLine>NOT A LECTURE.</MaskLine>
                 <MaskLine delay={0.08}>A <span className="em-serif" style={{ textTransform: 'none', letterSpacing: 0 }}>practice</span>.</MaskLine>
@@ -194,84 +207,20 @@ export default function Home() {
       </section>
 
       <section className="section" style={{ background: 'var(--surface)' }}>
-        <div className="wrap">
-          <SectionHead
-            index="02"
-            label="LIVE SNAPSHOT"
-            title={<>THE <span className="outline-fg">PORTAL</span></>}
-            aside="Four arenas, three masters and one engine. Jump into whichever door is closest to where you are standing right now."
-          />
-
-          <div className="grid lg:grid-cols-3 gap-0" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-            <div style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(20px,2.4vw,30px)' }}>
-              <div className="flex items-center justify-between">
-                <span className="mono-label">A / THE FOUR ARENAS</span>
-                <Link to="/who-is-it-for" aria-label="All arenas"><ArrowRight size={16} strokeWidth={1.4} className="arrow-ne" /></Link>
-              </div>
-              <div style={{ marginTop: 18 }}>
-                {[
-                  ['Schools', 'Before the myth hardens.'],
-                  ['Colleges & Universities', 'Linkage, not lectures.'],
-                  ['Online Spaces', 'Nationwide, after hours.'],
-                  ['Ongoing Projects', 'Execute beside a mentor.'],
-                ].map(([a, b]) => (
-                  <Link key={a} to="/who-is-it-for" className="flex items-baseline justify-between gap-3" style={{ padding: '12px 0', borderTop: '1px solid var(--line)' }}>
-                    <span className="display" style={{ fontSize: '1.35rem' }}>{a}</span>
-                    <span className="ink faint" style={{ fontSize: '.56rem', textAlign: 'right', letterSpacing: '.04em' }}>{b}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(20px,2.4vw,30px)' }}>
-              <div className="flex items-center justify-between">
-                <span className="mono-label">B / THE THREE MASTERS</span>
-                <span className="mono-label faint">06 to 08</span>
-              </div>
-              <div style={{ marginTop: 18 }} className="space-y-3">
-                {[
-                  { n: '06', t: 'GRAY', s: 'Synthesis, balance & law', to: '/master-of-gray' },
-                  { n: '07', t: 'YIN', s: 'Form, silence & identity', to: '/master-of-yin' },
-                  { n: '08', t: 'YANG', s: 'Action, ikigai & momentum', to: '/master-of-yang' },
-                ].map((m) => (
-                  <Link key={m.t} to={m.to} className="pol-card block" style={{ padding: '14px 16px' }}>
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <div className="mono-label faint">{m.n}</div>
-                        <div className="display" style={{ fontSize: '1.6rem', marginTop: 2 }}>MASTER OF {m.t}</div>
-                      </div>
-                      <span className="ink dim" style={{ fontSize: '.56rem', maxWidth: 120, textAlign: 'right' }}>{m.s}</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: 'clamp(20px,2.4vw,30px)', background: 'var(--fg)', color: 'var(--bg)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24 }}>
-              <div>
-                <div className="flex items-center justify-between" style={{ opacity: .6 }}>
-                  <span className="mono-label">C / THE ENGINE</span>
-                  <span className="mono-label">12</span>
-                </div>
-                <div className="display" style={{ fontSize: 'clamp(2.4rem, 3.6vw, 3.6rem)', marginTop: 16, lineHeight: .9 }}>
-                  GET YOUR<br />ROADMAP
-                </div>
-                <p style={{ fontSize: '.82rem', lineHeight: 1.55, marginTop: 12, opacity: .72 }}>
-                  Four questions. One polarity calibration. A 30-60-90 day dossier you can print and pin above the desk.
-                </p>
-              </div>
-              <Link to="/roadmap" className="btn" style={{ borderColor: 'var(--bg)', color: 'var(--bg)' }}>
-                START THE ENGINE <ArrowRight size={15} strokeWidth={1.6} className="arrow-ne" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-4" style={{ marginTop: 22 }}>
-            <p className="ink dim" style={{ fontSize: '.74rem' }}>Three masters. Eight mentors. Two ledgers. One direction.</p>
-            <Link to="/mentors" className="btn btn--sm">
-              THE MENTORS <ArrowRight size={14} strokeWidth={1.5} />
-            </Link>
-          </div>
+        <div className="wrap" style={{ maxWidth: 820 }}>
+          <span className="mono-label faint">02 / WHAT MAKES D I S C R E E T A REALITY</span>
+          <h2 className="display h2" style={{ marginTop: 14 }}>
+            CONSISTENCY<br />WITHOUT <span className="outline-fg">ATTACHMENT</span>.
+          </h2>
+          <blockquote style={{ margin: '28px 0 0', paddingLeft: 18, borderLeft: '1px solid var(--line)' }}>
+            <p className="em-serif" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.65rem)', lineHeight: 1.45, margin: 0 }}>
+              “A jug fills drop by drop. Do not rush the outcome; stay faithful to the work in front of you.”
+            </p>
+            <footer className="mono-label faint" style={{ marginTop: 10 }}>- Siddhartha Buddha</footer>
+          </blockquote>
+          <p className="lede" style={{ marginTop: 22, maxWidth: '64ch' }}>
+            <strong>Master of Gray:</strong> D I S C R E E T does not chase viral moments or applause. It becomes real through small, unglamorous repetitions held in quiet rooms until the proof speaks for itself.
+          </p>
         </div>
       </section>
 
@@ -344,10 +293,6 @@ export default function Home() {
               <p className="em-serif" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.7rem)', lineHeight: 1.4, marginTop: 18, color: 'var(--muted)' }}>
                 Strong ideas do more than fill a page. They create a feeling, start a conversation, and stay with people long after the message ends. You are the missing variable of this equation.
               </p>
-              <div className="flex flex-wrap justify-center gap-3" style={{ marginTop: 28 }}>
-                <ArrowLink to="/roadmap" solid>Find your direction</ArrowLink>
-                <ArrowLink to="/who-is-it-for">Who is it for?</ArrowLink>
-              </div>
             </Reveal>
           </div>
         </div>

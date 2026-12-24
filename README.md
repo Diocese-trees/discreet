@@ -62,40 +62,38 @@
 | 02 | `/why-discreet` | Why D I S C R E E T / Unlearn |
 | 03 | `/mission-vision-goal` | Mission · Vision · Goal |
 | 04 | `/who-is-it-for` | Who Is It For |
-| 05 | `/master-of-gray` | Master of Gray |
-| 06 | `/master-of-yin` | Master of Yin |
-| 07 | `/master-of-yang` | Master of Yang |
-| 08 | `/mentors` | Mentors |
-| 09 | `/partners-brands` | Partners & Brands |
-| 10 | `/projects-impact` | Projects & Impact |
-| 11 | `/roadmap` | Roadmap |
-| 12 | `/team` | Team |
+| 05 | `/heroes` | The Hall of Heroes |
+| 06 | `/master-of-gray` | Master of Gray |
+| 07 | `/master-of-yin` | Master of Yin |
+| 08 | `/master-of-yang` | Master of Yang |
+| 09 | `/mentors` | Mentors Council (`THE TABLE.`) |
+| 10 | `/partners-brands` | Partners & Brands |
+| 11 | `/projects-impact` | Projects & Impact |
+| 12 | `/roadmap` | Roadmap Engine |
+| 13 | `/ikigai` | Ikigai 4-Pillar Instrument |
+| 14 | `/you` | You (Blank Scratchpad) |
+| 15 | `/thank-you` | Archival Gratitude Letter |
 
-- **Routes:** **15 listed routes (`01-15`)** plus **1 unlisted footer-only route (`/notepad`)** and a 404 page.
-- **Polarity:** **Sun (Light / Vintage Paper `#F4F1EA`)** with `IBM Plex Serif` + organic oval/hand-drawn shapes vs. **Moon (Dark / Modern Obsidian `#09090B`)** with `IBM Plex Sans` + crisp `0px` sharp squares.
+Plus **1 unlisted footer-only route (`/notepad`)** and a 404 page.
 
 ---
 
 ## Polarity system
 
-A global toggle sets `data-mode` on the document root:
+A Sun/Moon toggle sets `data-mode` on the document root (persisted safely in `localStorage`):
 
-- **Yin**: black field, white ink
-- **Yang**: white field, black ink
-- **Gray Equilibrium**: alternating split sections, driven by a CSS `:nth-child(even)` rule
+- **Sun (`yang` - Light / Vintage Paper):** `#F4F1EA` ground, `#1A1918` ink, `#DDD6C8` rules, `IBM Plex Serif` + `Special Elite`, `9999px` pill buttons and `18px 22px 20px 16px` hand-drawn card edges.
+- **Moon (`yin` - Dark / Modern Obsidian):** `#09090B` ground, `#E4E4E7` ink, `IBM Plex Sans` + `Bebas Neue`, strict `0px` sharp squares, flat `1px` rules, and scoped decorative chrome glitch.
 
-The choice persists in `localStorage`. An SVG In'yo mark rotates with scroll progress and inverts with the mode. Cards invert on magnetic hover over `0.35s cubic-bezier(0.22,1,0.36,1)`.
+The Yin/Yang emblem animates **only when toggling themes** (never on scroll) and respects `prefers-reduced-motion`.
 
 ---
 
-## Member dossier system
+## Serverless API Endpoints (Vercel)
 
-`src/data/team.ts` is the single source of truth for the roster. Each member record feeds two surfaces:
-
-1. **Embedded preview**: a split drawer inside `/team` that preserves page scroll, shows polarity badge, typewriter quote, domain, capability list, and a link out.
-2. **Standalone page**: `/team/:slug` with monogram hero, monumental name, role, signature philosophy, balance meter, proof, and a typewriter inquiry form.
-
-Adding a member means adding one object to `team` and nothing else.
+- `/api/audio`: Opt-in ambient sound metadata (lazy streaming from `<audio>` header toggle)
+- `/api/contact`: Zod-validated intake wired to Resend (`growth.discreet@gmail.com` recipient fallback)
+- `/api/roadmap`: Shareable dossier ID endpoint (persists to Neon Postgres once `DATABASE_URL` is wired)
 
 ---
 
