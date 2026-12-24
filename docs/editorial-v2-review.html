@@ -16,29 +16,33 @@
     --quote-bg: rgba(255, 255, 255, 0.05);
     --font-body: "IBM Plex Sans", system-ui, sans-serif;
   }
-  * { box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
-  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
-  body { display: flex; min-height: 100vh; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg); font-family: var(--font-body); }
+  body { display: flex; overflow: hidden; }
 
   aside {
     width: 270px; flex-shrink: 0; border-right: 1px solid var(--line);
-    padding: 24px 20px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    padding: 20px 18px; height: 100vh; overflow-y: auto;
     background: var(--bg); font-family: "IBM Plex Sans", sans-serif;
     display: flex; flex-direction: column;
+    transition: width 0.2s ease, padding 0.2s ease, opacity 0.15s ease;
+    scrollbar-width: none;
   }
-  .aside-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  aside::-webkit-scrollbar { display: none; }
+  body.sidebar-collapsed aside { width: 0; padding: 0; border-right: none; overflow: hidden; opacity: 0; }
+
+  .aside-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; min-width: 220px; }
   .brand { font-family: "Bebas Neue", sans-serif; font-size: 26px; letter-spacing: 0.2em; line-height: 1; }
-  .mode-btn {
+  .icon-btn {
     background: transparent; color: var(--fg); border: 1px solid var(--line);
-    border-radius: var(--radius); width: 34px; height: 34px; cursor: pointer;
-    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--radius); width: 32px; height: 32px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-  .mode-btn:hover { background: var(--fg); color: var(--bg); }
-  .index-label { font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; }
-  nav { display: flex; flex-direction: column; gap: 6px; }
+  .icon-btn:hover { background: var(--fg); color: var(--bg); }
+  .index-label { font-family: "Bebas Neue", sans-serif; font-size: 13px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; min-width: 220px; }
+  nav { display: flex; flex-direction: column; gap: 6px; min-width: 220px; }
   .nav-item {
-    text-align: left; width: 100%; padding: 10px 12px; background: transparent;
+    text-align: left; width: 100%; padding: 9px 12px; background: transparent;
     color: var(--muted); border: 1px solid transparent; border-radius: var(--radius);
     font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 500;
     letter-spacing: 0.08em; cursor: pointer; line-height: 1.3;
@@ -46,7 +50,18 @@
   .nav-item:hover { color: var(--fg); border-color: var(--line); }
   .nav-item.active { color: var(--fg); background: var(--surface); border-color: var(--line); font-weight: 700; }
 
-  main { flex: 1; padding: 36px 48px; max-width: 920px; }
+  .workspace { flex: 1; display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+  .toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px; border-bottom: 1px solid var(--line);
+    background: var(--bg); flex-shrink: 0; font-family: "IBM Plex Sans", sans-serif;
+  }
+  .toolbar-group { display: flex; align-items: center; gap: 8px; }
+  .zoom-readout { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); min-width: 42px; text-align: center; }
+
+  main { flex: 1; overflow-y: auto; overflow-x: auto; padding: 32px 40px 64px; }
+  .stage { max-width: 860px; margin: 0 auto; transform-origin: top center; transition: zoom 0.12s ease; }
+
   .doc-card {
     display: none; background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 34px 38px;
@@ -76,26 +91,13 @@
   table { width: 100%; border-collapse: collapse; margin: 14px 0; font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; }
   th, td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--fg); }
   th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
-
-  .doc-nav {
-    display: flex; justify-content: space-between; margin-top: 32px;
-    padding-top: 18px; border-top: 1px solid var(--line);
-  }
-  .pager {
-    padding: 9px 16px; background: transparent; color: var(--fg);
-    border: 1px solid var(--line); border-radius: var(--radius);
-    font-family: "IBM Plex Sans", sans-serif; font-size: 11px; font-weight: 700;
-    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
-  }
-  .pager:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
-  .pager:disabled { opacity: 0.3; cursor: not-allowed; }
 </style>
 </head>
 <body>
-<aside>
+<aside id="sidebar">
   <div class="aside-top">
     <div class="brand">DISCREET</div>
-    <button type="button" class="mode-btn" id="modeBtn" title="Toggle Sun / Moon" aria-label="Toggle theme" onclick="toggleMode()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <button type="button" class="icon-btn" id="modeBtn" title="Toggle Sun / Moon" aria-label="Toggle theme" onclick="toggleMode()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
   </div>
   <div class="index-label">INDEX (12 DOCUMENTS)</div>
   <nav>
@@ -113,8 +115,21 @@
 <button type="button" class="nav-item" data-idx="11" onclick="showDoc(11)">12 EDITORIAL ESSAYS</button>
   </nav>
 </aside>
-<main>
-  <article class="doc-card active" id="01_BRAND_KIT" data-idx="0">
+<div class="workspace">
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <button type="button" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar" onclick="document.body.classList.toggle('sidebar-collapsed')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg></button>
+    </div>
+    <div class="toolbar-group">
+      <button type="button" class="icon-btn" title="Zoom out" aria-label="Zoom out" onclick="setZoom(zoom - 0.1)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+      <span class="zoom-readout" id="zoomReadout">100%</span>
+      <button type="button" class="icon-btn" title="Zoom in" aria-label="Zoom in" onclick="setZoom(zoom + 0.1)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></button>
+      <button type="button" class="icon-btn" title="Fit to page" aria-label="Fit to page" onclick="fitToPage()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+    </div>
+  </header>
+  <main id="reader">
+    <div class="stage" id="stage">
+      <article class="doc-card active" id="01_BRAND_KIT" data-idx="0">
   <h1>D I S C R E E T</h1>
 <p class="doc-subtitle">Finalized Brand Identity &amp; Visual System</p>
 <div class="doc-tag">FILE 01 / 12 · 01_BRAND_KIT.md</div>
@@ -181,10 +196,6 @@
 <li><strong>Focus:</strong> Solid <code>2px</code> high-contrast focus ring.</li>
 <li><strong>Alerts:</strong> Emerald (Approved / Saved), Neon Yellow + Black ink (Tentative / Pending), Bright Red (Refused / Error).</li>
 </ul>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(-1)" disabled>Previous</button>
-    <button type="button" class="pager" onclick="showDoc(1)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="02_BRAND_PERSONALITY" data-idx="1">
   <h1>D I S C R E E T</h1>
@@ -248,10 +259,6 @@
 <li>Does it belong in a quiet library directory?</li>
 </ol>
 <p><strong>If the answer is no, revise it before it goes out.</strong></p>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(0)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(2)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="03_CONTENT_STRATEGY" data-idx="2">
   <h1>D I S C R E E T</h1>
@@ -286,10 +293,6 @@
 <li><strong>Design:</strong> Afshan Sohrab</li>
 <li><strong>Logo:</strong> Afshan Sohrab &amp; Noorie</li>
 </ul>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(1)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(3)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="04_CONTENT_PILLARS" data-idx="3">
   <h1>D I S C R E E T</h1>
@@ -324,10 +327,6 @@
 <li>What it covers: Unanimously respected, non-controversial builders, scientists, athletes, and thinkers (4 Core Foundations + <code>D-01</code> to <code>D-11</code> directory), plus 10 legacy philosophical anchors (Siddhartha, Marcus Aurelius, Socrates, Diogenes, Albert Camus, Al-Khwarizmi, Ibn Sina, Ibn Battuta, Alexander the Great, Sun Tzu).</li>
 <li>Negative frame: Not celebrity worship or unexamined dogma.</li>
 </ul>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(2)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(4)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="05_CONTENT_MATRIX" data-idx="4">
   <h1>D I S C R E E T</h1>
@@ -353,10 +352,6 @@
 <tr><td>-</td><td>Notepad (<code>/notepad</code>, unlisted footer-only)</td><td>Unlearn Doctrine</td><td>Minimalist distraction-free browser scratchpad</td><td>Not exposed in primary navigation</td><td>Clear / Copy</td></tr>
 <tr><td>-</td><td>Uncommitted Mentors (<code>/mentors/uncommitted</code>)</td><td>Council Policy</td><td>Quiet archive record for vacated/uncommitted mentor seats</td><td>Not active endorsements</td><td>Return to Council</td></tr>
 </tbody></table>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(3)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(5)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="06_HEROES_BREAKDOWN" data-idx="5">
   <h1>D I S C R E E T</h1>
@@ -393,10 +388,6 @@
 <hr />
 <h2>03 · Legacy Mentions (<code>L1</code> to <code>L10</code>)</h2>
 <p>Siddhartha, Marcus Aurelius, Socrates, Diogenes, Albert Camus, Al-Khwarizmi, Ibn Sina, Ibn Battuta, Alexander the Great, Sun Tzu.</p>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(4)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(6)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="07_OMISSIONS_POLICY" data-idx="6">
   <h1>D I S C R E E T</h1>
@@ -422,10 +413,6 @@
 <blockquote>
 <p><strong>Side Note:</strong> Master of Gray has political, philosophical, and general issues with some figures, which is why they are omitted.</p>
 </blockquote>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(5)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(7)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="08_COUNCIL_POLICY" data-idx="7">
   <h1>D I S C R E E T</h1>
@@ -459,10 +446,6 @@
 <li>Council affiliation does not constitute commercial endorsement of external products or paid coaching funnels.</li>
 <li>Any potential conflict of interest must be disclosed before partnering on a room, workshop, or dossier.</li>
 </ul>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(6)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(8)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="09_PRIVACY_POLICY" data-idx="8">
   <h1>D I S C R E E T</h1>
@@ -492,10 +475,6 @@
 <li>Minors and school student privacy safeguards.</li>
 <li>Effective date and governing jurisdiction confirmation.</li>
 </ol>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(7)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(9)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="10_TERMS_AND_CONDITIONS" data-idx="9">
   <h1>D I S C R E E T</h1>
@@ -526,10 +505,6 @@
 <li>Governing law, dispute resolution, and official registered contact details.</li>
 <li>Effective date and revision log.</li>
 </ol>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(8)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(10)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="11_GOVERNANCE" data-idx="10">
   <h1>D I S C R E E T</h1>
@@ -556,10 +531,6 @@
 <li>Applies across Karachi in-person rooms (public libraries, open parks, campus circles) and nationwide online rooms.</li>
 <li>Changes to locked documents increment the version number and are logged in <code>docs/CHANGE_TRACKER.md</code>.</li>
 </ul>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(9)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(11)">Next</button>
-  </div>
 </article>
 <article class="doc-card" id="12_EDITORIAL_ESSAYS" data-idx="11">
   <h1>D I S C R E E T</h1>
@@ -578,27 +549,36 @@
 <h2>Essay 03 · Proof Over Performance</h2>
 <p>A loud profile without proof collapses under one real question. A quiet builder with shipped work does not need hype to hold a room.</p>
 <p>Every page, dossier, and hall entry in D I S C R E E T separates what is verified from what is tentative. If a seat is open, it stays marked open. If a metric is unconfirmed, it stays off the page.</p>
-  <div class="doc-nav">
-    <button type="button" class="pager" onclick="showDoc(10)">Previous</button>
-    <button type="button" class="pager" onclick="showDoc(12)" disabled>Next</button>
-  </div>
 </article>
-</main>
+    </div>
+  </main>
+</div>
 <script>
   const total = 12;
   const MOON_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
   const SUN_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  let zoom = 1;
+
   function showDoc(i) {
     if (i < 0 || i >= total) return;
     document.querySelectorAll('.doc-card').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
     document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', Number(el.dataset.idx) === i));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('reader').scrollTo({ top: 0, behavior: 'smooth' });
   }
   function toggleMode() {
     const r = document.documentElement;
     const next = r.dataset.mode === 'sun' ? 'moon' : 'sun';
     r.dataset.mode = next;
     document.getElementById('modeBtn').innerHTML = next === 'sun' ? MOON_ICON : SUN_ICON;
+  }
+  function setZoom(next) {
+    zoom = Math.max(0.6, Math.min(1.6, Math.round(next * 10) / 10));
+    document.getElementById('stage').style.zoom = zoom;
+    document.getElementById('zoomReadout').textContent = Math.round(zoom * 100) + '%';
+  }
+  function fitToPage() {
+    setZoom(1);
+    document.getElementById('reader').scrollTo({ top: 0, behavior: 'smooth' });
   }
 </script>
 </body>
