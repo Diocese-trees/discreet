@@ -72,7 +72,7 @@ function PolarityToggle({ className }: { className?: string }) {
 function Nav({ onOpenIndex }: { onOpenIndex: () => void; onOpenSearch?: () => void }) {
   const { pathname } = useLocation()
   const current = pages.find((p) => p.path === pathname)
-  const label = current ? `${current.n} / ${current.label}` : ''
+  const label = current ? current.label : ''
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [soundOn, setSoundOn] = useState<boolean>(() => {
     try { return window.localStorage.getItem('discreet-sound') === 'on' } catch { return false }

@@ -37,7 +37,6 @@ export function MaskLine({ children, className = '', delay = 0 }: { children: Re
 }
 
 export function PageHead({
-  n,
   title,
   kicker,
   lede,
@@ -45,9 +44,9 @@ export function PageHead({
   ghost,
   printHidden = false,
 }: {
-  n: string
+  n?: string
   title: ReactNode
-  kicker: string
+  kicker?: string
   lede?: ReactNode
   children?: ReactNode
   ghost?: string
@@ -56,22 +55,14 @@ export function PageHead({
   return (
     <section className={`section${printHidden ? ' print-hide' : ''}`} style={{ paddingTop: 'clamp(44px, 6vw, 84px)' }}>
       <div className="wrap">
-        <div className="flex items-center justify-between gap-6" style={{ borderBottom: '1px solid var(--line)', paddingBottom: 14 }}>
-          <span className="mono-label">FILE {n} <span className="faint">/ 12</span></span>
-          <span className="mono-label faint">D I S C R E E T · 2026</span>
-        </div>
-
-        <div className="grid gap-8 lg:gap-16" style={{ gridTemplateColumns: 'minmax(0,1fr)', marginTop: 'clamp(30px, 5vw, 56px)' }}>
+        <div className="grid gap-6 lg:gap-10" style={{ gridTemplateColumns: 'minmax(0,1fr)' }}>
           <div className="flex items-start justify-between gap-8">
             <div style={{ maxWidth: 980 }}>
-              <span className="kicker-row">{kicker}</span>
-              <h1 className="display h1" style={{ marginTop: 18 }}>
+              {kicker && <span className="kicker-row">{kicker}</span>}
+              <h1 className="display h1" style={{ marginTop: kicker ? 14 : 0 }}>
                 {title}
               </h1>
             </div>
-            <span className="display outline-text hidden lg:block" style={{ fontSize: 'clamp(6rem, 12vw, 13rem)', lineHeight: 0.75 }}>
-              {n}
-            </span>
           </div>
           {lede ? (
             <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] items-end">
@@ -80,18 +71,17 @@ export function PageHead({
           ) : null}
           {children}
         </div>
-        <div style={{ marginTop: 34 }} className="rule" />
-        {ghost ? <span className="faint mono-label" style={{ display: 'block', marginTop: 12 }}>{ghost}</span> : null}
+        {ghost ? <span className="faint mono-label" style={{ display: 'block', marginTop: 20 }}>{ghost}</span> : null}
       </div>
     </section>
   )
 }
 
-export function SectionHead({ index, label, title, aside }: { index: string; label: string; title: ReactNode; aside?: ReactNode }) {
+export function SectionHead({ label, title, aside }: { index?: string; label: string; title: ReactNode; aside?: ReactNode }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end" style={{ marginBottom: 'clamp(28px, 4vw, 52px)' }}>
       <div>
-        <span className="kicker-row">{index} / {label}</span>
+        <span className="kicker-row">{label}</span>
         <h2 className="display h2" style={{ marginTop: 16 }}>{title}</h2>
       </div>
       {aside ? <div className="lede" style={{ maxWidth: 520, justifySelf: 'end' }}>{aside}</div> : null}

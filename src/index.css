@@ -1136,3 +1136,9 @@ header a.btn,
   display: inline-flex !important;
   align-items: center !important;
 }
+
+/* Remove leading dash lip before kicker labels site-wide */
+.kicker-row::before {
+  display: none !important;
+  content: none !important;
+}
