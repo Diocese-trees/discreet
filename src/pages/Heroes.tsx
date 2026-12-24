@@ -36,20 +36,6 @@ function HallCard({ s }: { s: Seat }) {
   )
 }
 
-function GenRow({ label, sub, seats }: { label: string; sub: string; seats: Seat[] }) {
-  return (
-    <Reveal>
-      <div className="hall-rowhead">
-        <span className="mono-label">{label}</span>
-        <span className="mono-label faint">{sub}</span>
-      </div>
-      <div className="hall-grid">
-        {seats.map((s) => <HallCard key={s.n} s={s} />)}
-      </div>
-    </Reveal>
-  )
-}
-
 export default function Heroes() {
   const [expanded, setExpanded] = useState(true)
   return (
@@ -79,13 +65,31 @@ export default function Heroes() {
         </div>
       </section>
 
-      {/* expanded heroes: domain directory */}
+      {/* 4 subtle hairline connectors dropping from Foundations into the Expanded Grid */}
+      <div className="wrap" aria-hidden="true" style={{ paddingBlock: 0 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            borderBottom: '1px solid var(--line)',
+            height: 28,
+          }}
+        >
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} style={{ display: 'flex', justifyContent: 'center' }}>
+              <span style={{ width: 1, height: '100%', background: 'var(--line)' }} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* expanded heroes: 5-column grid with seamless expand */}
       <section className="section" style={{ background: 'var(--surface)' }}>
-        <div className="wrap" style={{ display: 'grid', gap: 'clamp(30px, 4vw, 54px)' }}>
+        <div className="wrap" style={{ display: 'grid', gap: 'clamp(24px, 3vw, 40px)' }}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="mono-label">EXPANDED HEROES / {domainDirectory.length} DOMAINS</span>
-              <span className="mono-label faint" style={{ display: 'block', marginTop: 4 }}>HOVER OR FOCUS ANY CARD FOR FULL INTRO</span>
+              <span className="mono-label">EXPANDED HEROES / {domainDirectory.reduce((sum, g) => sum + g.members.length, 0)} ENTRIES</span>
+              <span className="mono-label faint" style={{ display: 'block', marginTop: 4 }}>5-COLUMN GRID · HOVER FOR COMPACT INTRO</span>
             </div>
             <button
               type="button"
@@ -93,13 +97,21 @@ export default function Heroes() {
               onClick={() => setExpanded((v) => !v)}
               aria-expanded={expanded}
             >
-              {expanded ? 'COLLAPSE ROSTER' : 'EXPAND FULL ROSTER'}
+              {expanded ? 'COLLAPSE TO 5x2' : 'EXPAND ALL HEROES'}
               {expanded ? <ChevronUp size={14} strokeWidth={1.6} /> : <ChevronDown size={14} strokeWidth={1.6} />}
             </button>
           </div>
-          {expanded && domainDirectory.map((g) => (
-            <GenRow key={g.code} label={`${g.code} · ${g.domain} / ${String(g.members.length).padStart(2, '0')}`} sub="DOMAIN DIRECTORY" seats={g.members} />
-          ))}
+          <div
+            className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+            style={expanded ? { maxHeight: '75vh', overflowY: 'auto', paddingRight: 4 } : undefined}
+          >
+            {(expanded
+              ? domainDirectory.flatMap((g) => g.members)
+              : domainDirectory.flatMap((g) => g.members).slice(0, 10)
+            ).map((s) => (
+              <HallCard key={s.n} s={s} />
+            ))}
+          </div>
         </div>
       </section>
 
