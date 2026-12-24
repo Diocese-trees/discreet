@@ -38,15 +38,23 @@
 
 ## Website Preview (Sun Light & Moon Dark)
 
-| Home (Sun / Light) | Home (Moon / Dark) |
-| :---: | :---: |
-| ![Home Light](docs/screenshots/home-light.png) | ![Home Dark](docs/screenshots/home-dark.png) |
+Full screenshot gallery with fix rationale: [`docs/screenshots/GALLERY.md`](docs/screenshots/GALLERY.md) | Audit PDF: [`docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf`](docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf)
 
-| Hall of Heroes (Sun / Light) | Hall of Heroes (Moon / Dark) |
-| :---: | :---: |
-| ![Heroes Light](docs/screenshots/heroes-light.png) | ![Heroes Dark](docs/screenshots/heroes-dark.png) |
+### Desktop (`1440x900`)
 
-Full 15-page multi-screen audit PDF: [`docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf`](docs/DISCREET_AUDIT_AND_SCREENSHOTS.pdf)
+| Page | Sun / Light (Vintage Paper) | Moon / Dark (Obsidian) |
+| :--- | :---: | :---: |
+| **Landing (`/`)** | ![Landing Light Desktop](docs/screenshots/desktop/01-desk-light.png) | ![Landing Dark Desktop](docs/screenshots/desktop/01-desk-dark.png) |
+| **Contact / Partners (`/partners-brands`)** | ![Contact Light Desktop](docs/screenshots/desktop/10-desk-light.png) | ![Contact Dark Desktop](docs/screenshots/desktop/10-desk-dark.png) |
+| **Ikigai (`/ikigai`)** | *Capture pending* | *Capture pending* |
+
+### Mobile (`375x812`)
+
+| Page | Sun / Light (Vintage Paper) | Moon / Dark (Obsidian) |
+| :--- | :---: | :---: |
+| **Landing (`/`)** | ![Landing Light Mobile](docs/screenshots/mobile/01-mob-light.png) | ![Landing Dark Mobile](docs/screenshots/mobile/01-mob-dark.png) |
+| **Contact / Partners (`/partners-brands`)** | ![Contact Light Mobile](docs/screenshots/mobile/10-mob-light.png) | ![Contact Dark Mobile](docs/screenshots/mobile/10-mob-dark.png) |
+| **Ikigai (`/ikigai`)** | *Capture pending* | *Capture pending* |
 
 ---
 
