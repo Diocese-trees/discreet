@@ -1092,3 +1092,36 @@ footer .brand-word {
   letter-spacing: 0.26em;
   line-height: 1.15;
 }
+
+/* Site-wide uniformity system: balanced 2-3 line prose & Sun/Moon rule dichotomy */
+h1, h2, h3, .em-serif {
+  text-wrap: balance;
+}
+.lede,
+.em-serif {
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  max-width: 56ch;
+}
+.text-center .lede,
+.text-center .em-serif {
+  margin-inline: auto;
+}
+
+/* Sun Mode (Vintage Paper): open whitespace, no harsh divider lines, soft italic numerals */
+html[data-mode="yang"] .hall-rowhead,
+html[data-mode="yang"] .section-head {
+  border-top: none;
+  border-bottom: none;
+}
+html[data-mode="yang"] .stat-n,
+html[data-mode="yang"] .card-index,
+html[data-mode="yang"] .sd-num {
+  font-family: "IBM Plex Serif", serif;
+  font-style: italic;
+}
+
+/* Moon Mode (Obsidian): restrained 1px structural rules, crisp 0px corners */
+html[data-mode="yin"] .hall-rowhead {
+  border-bottom: 1px solid var(--line);
+}
