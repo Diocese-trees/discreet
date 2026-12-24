@@ -88,7 +88,7 @@ export default function Mission() {
               </div>
             </div>
             <div className="flex items-center justify-between gap-4" style={{ opacity: .55 }}>
-              <span className="mono-label">EDHI · ARFA · SALAM · ASMA</span>
+              <span className="mono-label">JAMSHED · NAZIA · AITZAZ · ARFA</span>
               <ArrowRight size={20} strokeWidth={1.2} />
             </div>
             <div className="absolute" style={{ right: -80, bottom: -90, width: 320, opacity: .1, color: 'var(--bg)' }}>
@@ -99,7 +99,7 @@ export default function Mission() {
           <div style={{ background: '#000', color: '#fff', padding: 'clamp(28px,5vw,72px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 26 }}>
             <span className="mono-label" style={{ color: '#8a8a8a' }}>THE GOAL, IN ONE BREATH</span>
             <h2 className="display" style={{ fontSize: 'clamp(1.8rem, 2.9vw, 2.9rem)', lineHeight: .98 }}>
-              ACHIEVE THE FEATS ONCE ACHIEVED BY HEROES: EDHI'S SERVICE, ARFA'S PROOF, SALAM'S SCIENCE, ASMA'S COURAGE.
+              ACHIEVE THE FEATS ONCE ACHIEVED BY HEROES: JAMSHED'S CIVIC BUILDING, NAZIA'S CULTURAL PIONEERING, AITZAZ'S COURAGE, ARFA'S PROOF.
             </h2>
             <p className="em-serif" style={{ fontSize: 'clamp(1.2rem,1.7vw,1.5rem)', lineHeight: 1.4, color: '#c4c4c4' }}>
               “DISCREET means doing the unthinkable, impossible, challenging, and shaking trees larger than you ever dreamt of as a kid, just to get an apple.”

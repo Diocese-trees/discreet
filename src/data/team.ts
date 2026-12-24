@@ -78,7 +78,7 @@ export const team: Member[] = [
     ],
     proof: [
       { label: 'Mark', detail: 'Official clasped-hands emblem with `Afshan / DESIGNED BY` signature lockup.' },
-      { label: 'System', detail: 'Monochrome palette, Bebas Neue + Special Elite hierarchy, banner geometry.' },
+      { label: 'System', detail: 'Monochrome palette, Bebas Neue + IBM Plex Sans hierarchy, banner geometry.' },
       { label: 'Object', detail: '(07) MOCKUPS, matte black polo, chest wordmark and side-profile typography.' },
     ],
     tint: 'ink',

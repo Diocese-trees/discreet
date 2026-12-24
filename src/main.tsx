@@ -1,7 +1,6 @@
 // Latin subsets only, the site is set entirely in Basic Latin and the
 // latin-ext files roughly double font transfer on slow connections.
 import '@fontsource/bebas-neue/latin-400.css'
-import '@fontsource/special-elite/latin-400.css'
 import '@fontsource/pinyon-script/latin-400.css'
 import '@fontsource/ibm-plex-serif/latin-400.css'
 import '@fontsource/ibm-plex-serif/latin-400-italic.css'

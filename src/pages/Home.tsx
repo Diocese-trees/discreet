@@ -206,24 +206,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--surface)' }}>
-        <div className="wrap" style={{ maxWidth: 820 }}>
-          <span className="mono-label faint">02 / WHAT MAKES D I S C R E E T A REALITY</span>
-          <h2 className="display h2" style={{ marginTop: 14 }}>
-            CONSISTENCY<br />WITHOUT <span className="outline-fg">ATTACHMENT</span>.
-          </h2>
-          <blockquote style={{ margin: '28px 0 0', paddingLeft: 18, borderLeft: '1px solid var(--line)' }}>
-            <p className="em-serif" style={{ fontSize: 'clamp(1.25rem, 2vw, 1.65rem)', lineHeight: 1.45, margin: 0 }}>
-              “A jug fills drop by drop. Do not rush the outcome; stay faithful to the work in front of you.”
-            </p>
-            <footer className="mono-label faint" style={{ marginTop: 10 }}>- Siddhartha Buddha</footer>
-          </blockquote>
-          <p className="lede" style={{ marginTop: 22, maxWidth: '64ch' }}>
-            <strong>Master of Gray:</strong> D I S C R E E T does not chase viral moments or applause. It becomes real through small, unglamorous repetitions held in quiet rooms until the proof speaks for itself.
-          </p>
-        </div>
-      </section>
-
       <section className="section" style={{ padding: 0 }}>
         <div className="relative" style={{ minHeight: 'min(88vh, 760px)', display: 'flex', alignItems: 'center', overflow: 'hidden', background: '#000', color: '#fff' }}>
           <div className="wrap relative" style={{ paddingBlock: 'clamp(60px,9vw,120px)' }}>

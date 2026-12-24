@@ -17,7 +17,7 @@ function Ikigai() {
         <circle cx="128" cy="192" r="82" />
         <circle cx="192" cy="192" r="82" />
       </g>
-      <g fill="currentColor" fontFamily="'Special Elite', monospace" fontSize="8" letterSpacing="1.4" textAnchor="middle">
+      <g fill="currentColor" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="8" letterSpacing="1.4" textAnchor="middle">
         <text x="180" y="28">WHAT YOU LOVE</text>
         <text x="180" y="340">WHAT THE WORLD NEEDS</text>
         <text x="24" y="180" transform="rotate(-90 24 180)">WHAT YOU ARE GOOD AT</text>
@@ -25,7 +25,7 @@ function Ikigai() {
       </g>
       <circle cx="180" cy="180" r="34" fill="var(--bg)" stroke="currentColor" />
       <text x="180" y="176" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="15" fill="currentColor" letterSpacing="2">IKIGAI</text>
-      <text x="180" y="190" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="5.6" fill="currentColor" opacity="0.6">A REASON TO GET UP</text>
+      <text x="180" y="190" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="5.6" fill="currentColor" opacity="0.6">A REASON TO GET UP</text>
     </svg>
   )
 }
@@ -54,7 +54,7 @@ function GodRays() {
       </g>
       <circle cx="200" cy="150" r="44" fill="#fff" opacity="0.9" />
       <circle cx="200" cy="150" r="60" fill="url(#ray-dots)" opacity="0.25" color="#fff" />
-      <text x="24" y="282" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="2" fill="#fff" opacity="0.7">GOD RAYS / ANGLE 42° · FIELD STUDY</text>
+      <text x="24" y="282" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="7" letterSpacing="2" fill="#fff" opacity="0.7">GOD RAYS / ANGLE 42° · FIELD STUDY</text>
     </svg>
   )
 }
@@ -109,7 +109,7 @@ export default function MasterYang() {
                 </g>
                 <circle cx="200" cy="200" r="120" fill={`url(#yang-dots)`} opacity="0.08" color="currentColor" />
                 <text x="200" y="188" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="82" fill="currentColor" letterSpacing="4">陽</text>
-                <text x="200" y="212" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="6.4" letterSpacing="2.4" fill="currentColor" opacity="0.6">THE ACTIVE HALF</text>
+                <text x="200" y="212" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="6.4" letterSpacing="2.4" fill="currentColor" opacity="0.6">THE ACTIVE HALF</text>
               </svg>
             </div>
           </div>

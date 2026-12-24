@@ -71,7 +71,7 @@ export function InyoMark({ className = '', id }: { className?: string; id?: stri
       {/* kanji + annotation */}
       <text x="356" y="210" fontFamily="'Cormorant Garamond', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陰</text>
       <text x="44" y="210" fontFamily="'Cormorant Garamond', serif" fontSize="20" fill="currentColor" opacity="0.55" textAnchor="middle">陽</text>
-      <text x="200" y="388" fontFamily="'Special Elite', monospace" fontSize="7.4" letterSpacing="2.4" fill="currentColor" opacity="0.5" textAnchor="middle">IN’YŌ / DYNAMIC EQUILIBRIUM</text>
+      <text x="200" y="388" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="7.4" letterSpacing="2.4" fill="currentColor" opacity="0.5" textAnchor="middle">IN’YŌ / DYNAMIC EQUILIBRIUM</text>
       {id ? <title>{id}</title> : null}
     </svg>
   )
@@ -119,13 +119,13 @@ export function Seal({ className = '' }: { className?: string }) {
         <path d="M174 141 q-12 -17 -30 -10" strokeWidth="2.6" />
       </g>
 
-      <text x="150" y="66" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="2.3" fill="currentColor">FROM LEARNER, BY LEARNERS</text>
+      <text x="150" y="66" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="7" letterSpacing="2.3" fill="currentColor">FROM LEARNER, BY LEARNERS</text>
       <text x="150" y="226" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="30" letterSpacing="7" fill="currentColor">DISCREET</text>
       <line x1="96" y1="235" x2="204" y2="235" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.55" />
-      <text x="150" y="254" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="6.4" letterSpacing="2" fill="currentColor" opacity="0.7">PEER SOLIDARITY · MENTORSHIP TRUST</text>
+      <text x="150" y="254" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="6.4" letterSpacing="2" fill="currentColor" opacity="0.7">PEER SOLIDARITY · MENTORSHIP TRUST</text>
       <text x="212" y="278" textAnchor="end" fontFamily="'Pinyon Script', cursive" fontSize="19" fill="currentColor">Afshan</text>
       <text x="212" y="289" textAnchor="end" fontFamily="'Bebas Neue', sans-serif" fontSize="6.6" letterSpacing="1.8" fill="currentColor" opacity="0.8">DESIGNED BY</text>
-      <text x="88" y="282" textAnchor="start" fontFamily="'Special Elite', monospace" fontSize="5.6" letterSpacing="1.2" fill="currentColor" opacity="0.6">EST. KHI 2026</text>
+      <text x="88" y="282" textAnchor="start" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="5.6" letterSpacing="1.2" fill="currentColor" opacity="0.6">EST. KHI 2026</text>
     </svg>
   )
 }
@@ -156,7 +156,7 @@ export function DashFlow() {
       <path d="M256 300 L268 316 L280 298" stroke="currentColor" strokeWidth="1.4" fill="none" />
 
       <text x="280" y="386" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="96" fill="currentColor">YOU</text>
-      <text x="280" y="412" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="7" letterSpacing="2.6" fill="currentColor" opacity="0.55">THE MISSING VARIABLE</text>
+      <text x="280" y="412" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="7" letterSpacing="2.6" fill="currentColor" opacity="0.55">THE MISSING VARIABLE</text>
 
       <motion.path
         d="M280 440 C362 506 362 574 294 626"
@@ -169,7 +169,7 @@ export function DashFlow() {
       />
       <circle cx="292" cy="628" r="4" fill="currentColor" />
       <text x="280" y="712" textAnchor="middle" fontFamily="'Bebas Neue', sans-serif" fontSize="56" fill="currentColor">?</text>
-      <text x="280" y="742" textAnchor="middle" fontFamily="'Special Elite', monospace" fontSize="6.6" letterSpacing="2.4" fill="currentColor" opacity="0.5">MASTER OF WHAT?</text>
+      <text x="280" y="742" textAnchor="middle" fontFamily="'IBM Plex Sans', system-ui, sans-serif" fontSize="6.6" letterSpacing="2.4" fill="currentColor" opacity="0.5">MASTER OF WHAT?</text>
     </svg>
   )
 }
