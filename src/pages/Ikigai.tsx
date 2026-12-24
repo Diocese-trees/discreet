@@ -119,13 +119,13 @@ export default function Ikigai() {
   const [answers, setAnswers] = useState<Answers>(loadAnswers)
   const [paletteId, setPaletteId] = useState<string>(() => {
     try {
-      return localStorage.getItem(PALETTE_KEY) || 'moss'
+      return localStorage.getItem(PALETTE_KEY) || 'ink'
     } catch {
-      return 'moss'
+      return 'ink'
     }
   })
 
-  const palette = PALETTES.find((p) => p.id === paletteId) || PALETTES[1]
+  const palette = PALETTES.find((p) => p.id === paletteId) || PALETTES[0]
 
   useEffect(() => {
     try {
