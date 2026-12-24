@@ -1010,3 +1010,20 @@ aside,
     transition: none !important;
   }
 }
+
+/* Header height & clean footer breathing room (Sun & Moon) */
+@media (min-width: 768px) {
+  .topbar,
+  header.nav,
+  header[class*="sticky"] {
+    min-height: 72px;
+  }
+}
+footer {
+  padding-block: clamp(32px, 4vw, 52px);
+}
+footer .logo-mark,
+footer img[src*="discreet-mark"] {
+  width: 56px;
+  height: 56px;
+}

@@ -62,10 +62,42 @@ function RoutePending() {
   )
 }
 
+function isHomePath(): boolean {
+  const path = window.location.pathname
+  const hash = window.location.hash
+  if (hash && hash !== '#' && hash !== '#/') return false
+  return path === '/' || path === '' || path.endsWith('/index.html')
+}
+
+function SubRoutePending() {
+  return (
+    <div
+      className="flex min-h-screen items-center justify-center"
+      role="status"
+      aria-live="polite"
+      style={{ background: 'var(--bg)', color: 'var(--fg)' }}
+    >
+      <svg
+        viewBox="0 0 120 120"
+        width="64"
+        height="64"
+        aria-label="Loading"
+        style={{ animation: 'spin 1.8s linear infinite' }}
+      >
+        <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M60 6 A54 54 0 0 1 60 114 A27 27 0 0 1 60 60 A27 27 0 0 0 60 6 Z" fill="currentColor" />
+        <circle cx="60" cy="33" r="7" fill="currentColor" />
+        <circle cx="60" cy="87" r="7" fill="var(--bg)" />
+      </svg>
+    </div>
+  )
+}
+
 export default function App() {
+  const onHome = isHomePath()
   const [booting, setBooting] = useState(() => {
     try {
-      return sessionStorage.getItem('discreet-boot-seen') !== '1'
+      return onHome && sessionStorage.getItem('discreet-boot-seen') !== '1'
     } catch {
       return false
     }
@@ -84,7 +116,7 @@ export default function App() {
     return () => window.clearTimeout(timer)
   }, [booting])
 
-  if (booting) return <RoutePending />
+  if (booting) return onHome ? <RoutePending /> : <SubRoutePending />
 
   return (
     <MotionConfig reducedMotion="user">
