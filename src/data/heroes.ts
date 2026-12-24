@@ -74,7 +74,9 @@ export const domainDirectory: DomainGroup[] = [
       { n: 'M3', tag: 'MUSIC', name: 'MAI DHAI', plate: 'MD', feat: 'Desert folk vocalist from Tharparkar bringing Sindhi traditions to global stages.' },
       { n: 'M4', tag: 'MUSIC', name: 'SHEHZAD ROY', plate: 'SR', feat: 'Musician and humanitarian reforming public schools through Zindagi Trust.' },
       { n: 'M5', tag: 'MUSIC', name: 'HADIQA KIANI', plate: 'HK', feat: 'Pop and Sufi fusion pioneer leading large-scale disaster relief campaigns.' },
-      { n: 'M6', tag: 'MUSIC', name: 'ALI GUL PIR', plate: 'AG', feat: 'Satirist and rapper turning sharp everyday observation into cultural commentary.' },
+      { n: 'M6', tag: 'MUSIC', name: 'ALI GUL PIR', plate: 'AG', photo: '/heroes/ali-gul-pir.png', feat: 'Satirist and rapper turning sharp everyday observation into cultural commentary.' },
+      { n: 'P1', tag: 'PERFORMANCE', name: 'MOIN AKHTAR', plate: 'MA', photo: '/heroes/moin-akhtar.jpg', years: '1950 to 2011', feat: 'Legendary actor, comedian, and host who shaped Pakistani television, stage, and satire with unmatched range and dignity.' },
+      { n: 'P2', tag: 'ACTING', name: 'ALYY KHAN', plate: 'AK', photo: '/heroes/alyy-khan.jpg', years: 'B. 1968', feat: 'British-Pakistani actor spanning Hollywood, Bollywood, and Pakistani cinema across A Mighty Heart, Don 2, Actor in Law, The Serpent, and Shantaram.' },
     ],
   },
   {
