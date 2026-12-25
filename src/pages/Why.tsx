@@ -57,8 +57,15 @@ function TypewriterQuestions() {
     <div className="mx-auto max-w-3xl text-center">
       <span className="mono-label faint">Q0{qIdx + 1} / 0{QUESTIONS.length}</span>
       <p
-        className="em-serif mt-4 min-h-[4.5em]"
-        style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.85rem)', lineHeight: 1.45, textWrap: 'balance' }}
+        className="display mt-4 min-h-[3.2em]"
+        style={{
+          fontFamily: "'Bebas Neue', sans-serif",
+          fontSize: 'clamp(1.75rem, 3.6vw, 2.8rem)',
+          lineHeight: 1.08,
+          letterSpacing: '0.04em',
+          fontStyle: 'normal',
+          textWrap: 'balance',
+        }}
       >
         {shown}
         <span className="ml-0.5 inline-block h-[1em] w-[2px] align-middle" style={{ background: 'var(--fg)', opacity: 0.75 }} />
