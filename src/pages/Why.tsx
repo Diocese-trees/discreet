@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Marquee, PageHead } from '../components/UI'
+import { PageHead } from '../components/UI'
 
 const QUESTIONS: { prefix: string; text: string }[] = [
   {
@@ -129,9 +129,22 @@ export default function Why() {
         </div>
       </section>
 
-      {/* UNLEARN slide strip (opposing colors) */}
-      <section className="section" style={{ paddingBlock: 18, background: 'var(--fg)', color: 'var(--bg)' }}>
-        <Marquee items={['UNLEARN', 'UNLEARN', 'UNLEARN']} />
+      {/* Full-page UNLEARN statement (opposing colors) */}
+      <section
+        className="flex min-h-[70vh] items-center justify-center px-6"
+        style={{ background: 'var(--fg)', color: 'var(--bg)' }}
+      >
+        <h2
+          className="display text-center leading-none"
+          style={{
+            fontFamily: "'Bebas Neue', sans-serif",
+            fontSize: 'clamp(5rem, 22vw, 18rem)',
+            letterSpacing: '0.06em',
+            margin: 0,
+          }}
+        >
+          UNLEARN
+        </h2>
       </section>
 
       {/* Typewriter Questions */}
