@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { PageHead } from '../components/UI'
+import { Marquee, PageHead } from '../components/UI'
 
 const QUESTIONS: { prefix: string; text: string }[] = [
   {
@@ -127,6 +127,11 @@ export default function Why() {
             </footer>
           </blockquote>
         </div>
+      </section>
+
+      {/* UNLEARN slide strip */}
+      <section className="section" style={{ paddingBlock: 18 }}>
+        <Marquee items={['UNLEARN', 'UNLEARN', 'UNLEARN', 'ADD LESS', 'SUBTRACT MORE']} />
       </section>
 
       {/* Typewriter Questions */}
