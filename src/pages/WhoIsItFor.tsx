@@ -1,30 +1,30 @@
-import { useState } from 'react'
-import { Plus, Minus } from 'lucide-react'
-import { PageHead, SectionHead, ArrowLink } from '../components/UI'
+import { useMemo, useState } from 'react'
+import { ArrowRight, Plus, Minus } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { PageHead, SectionHead, ArrowLink, Reveal, Marquee } from '../components/UI'
 import { DashFlow } from '../components/Graphics'
 import { arenas } from '../data/site'
 
-const ongoingProjects = [
-  'Students who will invent',
-  'Students who will test ideas',
-  'Industry experts studying in classrooms',
-  'Corporate leaders currently giving exams in universities',
-]
+const campuses = ['FUUAST', 'IBA KARACHI', 'IQRA UNIVERSITY', 'SMIU', 'NED UNIVERSITY', 'HAMDARD']
 
 export default function WhoIsItFor() {
+  const [filter, setFilter] = useState('ALL')
   const [open, setOpen] = useState<string | null>('schools')
+
+  const visible = useMemo(() => (filter === 'ALL' ? arenas : arenas.filter((a) => a.title.toUpperCase().includes(filter))), [filter])
 
   return (
     <>
       <PageHead
-        title="WHO IS IT FOR"
+        n="04"
+        kicker="WHO? → YOU → ? / THE FOUR ARENAS"
+        title={<>WHO IS<br />IT FOR</>}
         lede={
           <>
-            Strong ideas do more than fill a page. They create a feeling, start a conversation, and stay with people long after the message ends.{' '}
-            <span className="ink" style={{ color: 'var(--fg)' }}>You are the missing variable of this equation.</span>
+            Strong ideas do more than fill a page. They create a feeling, start a conversation, and stay with people long after the message ends. <span className="ink" style={{ color: 'var(--fg)' }}>You are the missing variable of this equation.</span>
           </>
         }
-        ghost="CAUTIONS."
+        ghost="NOT FOR EVERYONE. FOR THE ONE WHO MOVES."
       />
 
       <section className="section" style={{ paddingTop: 0 }}>
@@ -34,14 +34,15 @@ export default function WhoIsItFor() {
               <DashFlow />
             </div>
             <div>
-              <div className="mono-label faint">CAUTIONS</div>
+              <div className="mono-label faint">THE ADMISSION TEST / THREE LINES</div>
               <div style={{ borderTop: '1px solid var(--line)', marginTop: 14 }}>
                 {[
-                  'You are tired of collecting advice and ready to make one decision.',
-                  'Your arena can be a school, a community space, a park, a library, or a university.',
-                  'You are willing to unlearn something old before you learn something new.',
-                ].map((t) => (
-                  <div key={t} style={{ borderBottom: '1px solid var(--line)', paddingBlock: 18 }}>
+                  ['01', 'You are tired of collecting advice and ready to make one decision.'],
+                  ['02', 'You can meet in a library, a park or a live online room, not a mall.'],
+                  ['03', 'You are willing to unlearn something old before you learn something new.'],
+                ].map(([n, t]) => (
+                  <div key={n} className="grid grid-cols-[46px_1fr] gap-4" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 18 }}>
+                    <span className="mono-label faint">{n}</span>
                     <p className="em-serif" style={{ fontSize: 'clamp(1.15rem,1.7vw,1.5rem)', lineHeight: 1.35 }}>{t}</p>
                   </div>
                 ))}
@@ -72,13 +73,21 @@ export default function WhoIsItFor() {
       <section className="section" style={{ background: 'var(--surface)' }}>
         <div className="wrap">
           <SectionHead
+            index="01"
             label="THE MATRIX"
-            title={<>ARENAS.<br />ONE METHOD.</>}
-            aside="Your arena could be a school, a community space, a park, a library, or a university. Select any block below to expand."
+            title={<>FOUR ARENAS.<br />ONE METHOD.</>}
+            aside="Filter the matrix, then open an arena to see what actually happens inside it."
           />
 
+          <div className="flex flex-wrap gap-2" style={{ marginBottom: 18 }}>
+            {['ALL', 'SCHOOLS', 'COLLEGES', 'ONLINE', 'PROJECTS'].map((f) => (
+              <button key={f} className="chip" data-active={filter === f} onClick={() => setFilter(f)}>{f}</button>
+            ))}
+            <span className="mono-label faint" style={{ marginLeft: 'auto', alignSelf: 'center' }}>{visible.length} / 4 ARENAS</span>
+          </div>
+
           <div className="grid md:grid-cols-2" style={{ borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-            {arenas.map((a) => {
+            {visible.map((a) => {
               const isOpen = open === a.key
               return (
                 <div key={a.key} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
@@ -89,7 +98,7 @@ export default function WhoIsItFor() {
                     aria-expanded={isOpen}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="mono-label faint">ARENA</span>
+                      <span className="mono-label faint">{a.n} / ARENA</span>
                       <span className="icon-btn" style={{ pointerEvents: 'none' }}>
                         {isOpen ? <Minus size={14} /> : <Plus size={14} />}
                       </span>
@@ -103,7 +112,7 @@ export default function WhoIsItFor() {
                     <div style={{ display: 'grid', gridTemplateRows: isOpen ? '1fr' : '0fr', transition: 'grid-template-rows .45s cubic-bezier(.22,1,.36,1)' }}>
                       <div style={{ overflow: 'hidden' }}>
                         <div style={{ borderTop: '1px solid var(--line)', marginTop: 4, paddingTop: 12 }}>
-                          <div className="mono-label faint">EXPANDED VIEW · MORE FEATURES COMING SOON</div>
+                          <div className="mono-label faint">WHAT HAPPENS INSIDE</div>
                           <ul style={{ marginTop: 8 }}>
                             {a.points.map((p) => (
                               <li key={p} className="flex items-start gap-3" style={{ paddingBlock: 5 }}>
@@ -112,6 +121,12 @@ export default function WhoIsItFor() {
                               </li>
                             ))}
                           </ul>
+                          <div className="flex items-center justify-between gap-3" style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
+                            <span className="mono-label faint">VENUE · LIBRARY / PARK / ONLINE</span>
+                            <Link to="/roadmap" className="mono-label" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                              ROADMAP <ArrowRight size={11} />
+                            </Link>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -123,41 +138,38 @@ export default function WhoIsItFor() {
         </div>
       </section>
 
+      <Marquee dark items={campuses} />
+
       <section className="section">
         <div className="wrap">
-          <div className="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20 items-start">
+          <div className="grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-20">
             <div>
-              <span className="kicker-row">ON-GOING PROJECTS</span>
+              <span className="kicker-row">THE FOURTH ARENA</span>
               <h2 className="display h2" style={{ marginTop: 14 }}>
                 STOP<br /><span className="outline-fg">WATCHING.</span><br />EXECUTE.
               </h2>
-              <div
-                aria-label="More ongoing projects coming soon"
-                style={{
-                  marginTop: 28,
-                  width: 96,
-                  height: 96,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  border: '1px solid var(--line)',
-                  borderRadius: 'var(--radius, 0px)',
-                  background: 'var(--surface)',
-                }}
-              >
-                <span className="display" style={{ fontSize: '3rem', lineHeight: 1 }}>?</span>
-              </div>
             </div>
             <div>
               <p className="lede" style={{ maxWidth: 520 }}>
-                On-going projects of my team bring together learners, builders, and practitioners in real rooms with real deadlines.
+                In ongoing projects, a learner does not sit in the audience. They hold a real deliverable with a real deadline beside a real mentor, live hackshops, startup builds, volunteer leadership, event operations and working prototypes.
               </p>
               <div style={{ borderTop: '1px solid var(--line)', marginTop: 20 }}>
-                {ongoingProjects.map((item) => (
-                  <div key={item} style={{ borderBottom: '1px solid var(--line)', paddingBlock: 16 }}>
-                    <span className="ink" style={{ fontSize: '.86rem' }}>{item}</span>
+                {[
+                  ['01', 'Hackshop 1.0 · Brand Inspo Board', 'LIVE / BRAND'],
+                  ['02', 'CEGA × Alibaba Cloud prototype sprint', 'LIVE / BUILD'],
+                  ['03', 'Nexora Esports · 30+ volunteers, 8 venues', 'LIVE / OPS'],
+                  ['04', 'Freelancers Baithak 2.0 on-stage dialogue', 'LIVE / STAGE'],
+                ].map(([n, t, tag]) => (
+                  <div key={n} className="grid grid-cols-[40px_1fr_auto] gap-3 items-baseline" style={{ borderBottom: '1px solid var(--line)', paddingBlock: 14 }}>
+                    <span className="mono-label faint">{n}</span>
+                    <span className="ink" style={{ fontSize: '.76rem' }}>{t}</span>
+                    <span className="mono-label faint">{tag}</span>
                   </div>
                 ))}
+              </div>
+              <div className="flex flex-wrap gap-3" style={{ marginTop: 22 }}>
+                <ArrowLink to="/projects-impact" solid>The field archive</ArrowLink>
+                <ArrowLink to="/roadmap">Build your plan</ArrowLink>
               </div>
             </div>
           </div>
