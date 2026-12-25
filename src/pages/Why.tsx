@@ -129,9 +129,9 @@ export default function Why() {
         </div>
       </section>
 
-      {/* UNLEARN slide strip */}
-      <section className="section" style={{ paddingBlock: 18 }}>
-        <Marquee items={['UNLEARN', 'UNLEARN', 'UNLEARN', 'ADD LESS', 'SUBTRACT MORE']} />
+      {/* UNLEARN slide strip (opposing colors) */}
+      <section className="section" style={{ paddingBlock: 18, background: 'var(--fg)', color: 'var(--bg)' }}>
+        <Marquee items={['UNLEARN', 'UNLEARN', 'UNLEARN']} />
       </section>
 
       {/* Typewriter Questions */}
