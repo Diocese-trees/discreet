@@ -227,24 +227,28 @@ const SOCIAL_ICONS = {
 function Footer() {
   const { pathname } = useLocation()
   const primaryLinks = [
-    ['Main', '/'],
-    ['What is DISCREET', '/why-discreet'],
-    ['When', '/projects-impact'],
-    ['Dial Us', '/contact'],
-    ['Take Notes', '/notepad'],
-    ['Thank You!', '/thank-you'],
+    ['Home', '/'],
+    ['What?', '/why-discreet'],
+    ['When?', '/projects-impact'],
+    ['Your Notes', '/notepad'],
+    ['Meet Us!', '/mentors'],
+    ['Dial US!', '/contact'],
+    ['Thankyou', '/thank-you'],
   ]
+  const corePolicies = legalDocs.filter((d) =>
+    /privacy|terms/i.test(d.label)
+  )
   return (
-    <footer className="footer no-print" style={{ paddingTop: 'clamp(40px, 5vw, 64px)' }}>
+    <footer className="footer footer-opposing no-print" style={{ paddingTop: 'clamp(44px, 5vw, 68px)' }}>
       <div className="wrap">
-        {/* Row 1: Quiet primary navigation */}
+        {/* Row 1: Enlarged mark, wordmark & primary navigation */}
         <div
           className="flex flex-wrap items-center justify-between gap-6"
-          style={{ borderBottom: '1px solid var(--line)', paddingBottom: 24 }}
+          style={{ borderBottom: '1px solid var(--footer-line)', paddingBottom: 26 }}
         >
-          <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-flex', alignItems: 'center', gap: 12 }}>
-            <Logo size={60} />
-            <span className="display" style={{ fontSize: '1.25rem', letterSpacing: '.06em' }}>D I S C R E E T</span>
+          <Link to="/" aria-label="D I S C R E E T home" style={{ display: 'inline-flex', alignItems: 'center', gap: 16 }}>
+            <Logo size={68} />
+            <span className="display" style={{ fontSize: '1.55rem', letterSpacing: '.12em', lineHeight: 1 }}>D I S C R E E T</span>
           </Link>
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
             {primaryLinks.map(([label, to]) => (
@@ -262,45 +266,49 @@ function Footer() {
           </nav>
         </div>
 
-        {/* Row 2: Policies & Logo Credits */}
-        <div
-          className="flex flex-wrap items-center justify-between gap-6"
-          style={{ paddingBlock: 24 }}
-        >
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {legalDocs.map((d) => (
+        {/* Row 2: Gratitude line above policy links */}
+        <div style={{ paddingBlock: 24, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <p className="footer-credit-text" style={{ margin: 0, color: 'var(--footer-muted)' }}>
+            With gratitude to{' '}
+            <strong className="display" style={{ color: 'var(--footer-fg)', fontSize: '1.08em', letterSpacing: '.04em', fontWeight: 400 }}>
+              Afshan Sohrab
+            </strong>{' '}
+            (Master of Yin) &amp;{' '}
+            <strong className="display" style={{ color: 'var(--footer-fg)', fontSize: '1.08em', letterSpacing: '.04em', fontWeight: 400 }}>
+              Noorie
+            </strong>{' '}
+            for the official marks.
+          </p>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link to="/docs" className="mono-label hover-line" style={{ color: 'var(--footer-muted)' }}>
+              Documents
+            </Link>
+            {corePolicies.map((d) => (
               <a
                 key={d.label}
                 href={d.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mono-label faint hover-line"
+                className="mono-label hover-line"
+                style={{ color: 'var(--footer-muted)' }}
                 title={`${d.label} (dormant draft)`}
               >
                 {d.label}
               </a>
             ))}
-            <a
-              href="https://github.com/Diocese-trees/discreet/blob/main/docs/HEROES_BREAKDOWN.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mono-label faint hover-line"
-            >
-              Heroes Policy
-            </a>
-            <a
-              href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mono-label faint hover-line"
-            >
-              Omissions Policy
-            </a>
+            {pathname === '/heroes' ? (
+              <a
+                href="https://github.com/Diocese-trees/discreet/blob/main/docs/OMISSIONS_POLICY.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mono-label hover-line"
+                style={{ color: 'var(--footer-muted)' }}
+              >
+                Omissions Policy
+              </a>
+            ) : null}
           </div>
-
-          <p className="footer-credit-text" style={{ margin: 0 }}>
-            With gratitude to <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>Afshan Sohrab</strong> (Master of Yin) &amp; <strong style={{ color: 'var(--fg)', fontWeight: 600 }}>Noorie</strong> for the official marks.
-          </p>
         </div>
       </div>
     </footer>

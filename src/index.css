@@ -1142,3 +1142,32 @@ header a.btn,
   display: none !important;
   content: none !important;
 }
+
+/* Opposing-color footer for both Sun and Moon themes */
+html[data-mode="yang"] .footer-opposing {
+  --footer-bg: #09090B;
+  --footer-fg: #E4E4E7;
+  --footer-muted: rgba(228, 228, 231, 0.72);
+  --footer-line: rgba(228, 228, 231, 0.16);
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+}
+
+html[data-mode="yin"] .footer-opposing {
+  --footer-bg: #F4F1EA;
+  --footer-fg: #1A1918;
+  --footer-muted: rgba(26, 25, 24, 0.72);
+  --footer-line: rgba(26, 25, 24, 0.16);
+  background: var(--footer-bg);
+  color: var(--footer-fg);
+}
+
+.footer-opposing a,
+.footer-opposing .footer-mini {
+  color: var(--footer-fg);
+}
+
+.footer-opposing .footer-mini:hover,
+.footer-opposing a:hover {
+  opacity: 0.75;
+}
