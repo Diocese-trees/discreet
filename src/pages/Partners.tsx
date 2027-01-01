@@ -8,9 +8,7 @@ export default function Partners() {
   return (
     <>
       <PageHead
-        n="10"
-        kicker="THE ECOSYSTEM / VALUE EXCHANGE · NOT LOGO WALLS"
-        title={<>PARTNERS<br />&amp; BRANDS</>}
+        title="PARTNERS & BRANDS"
         lede={
           <>
             Eight official partners and five allied brands, onboarded before a single rupee of capital existed. Every alliance is an exchange of real work, not a rented logo on a slide.
@@ -72,7 +70,6 @@ export default function Partners() {
       <section className="section" style={{ background: 'var(--surface)' }}>
         <div className="wrap">
           <SectionHead
-            index="01"
             label="THE OFFICIAL EIGHT"
             title={<>NAMED.<br />NOT SPONSORED.</>}
             aside="Each partner is a working part of the machine, food, reach, hiring, legality, enterprise access and campus energy."
@@ -98,7 +95,6 @@ export default function Partners() {
       <section className="section">
         <div className="wrap">
           <SectionHead
-            index="02"
             label="ALLIED BRANDS & SUB-WINGS"
             title={<>THE WIDER<br />CONSTELLATION.</>}
             aside="Specialist brands that plug into the initiative as media arms, communities, strategy desks and technical partners."

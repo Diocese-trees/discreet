@@ -6,9 +6,7 @@ export default function Brands() {
   return (
     <>
       <PageHead
-        n="10B"
-        kicker=""
-        title="BRANDS."
+        title="BRANDS"
         lede="Allied brands and community wings aligned with D I S C R E E T."
       />
       <section className="section" style={{ paddingTop: 0 }}>
@@ -17,7 +15,6 @@ export default function Brands() {
             {alliedBrands.map((b) => (
               <Reveal key={b.name}>
                 <article className="border p-6" style={{ borderColor: 'var(--line)' }}>
-                  <span className="mono-label faint">{b.n}</span>
                   <h2 className="display mt-1 text-2xl tracking-[0.06em]">{b.name}</h2>
                   <p className="mono-label mt-2 opacity-75">{b.role}</p>
                   <p className="mt-2 text-sm opacity-80">{b.body}</p>
