@@ -244,7 +244,7 @@ export default function Home() {
             </div>
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="mono-label">02 / BASIC LIBRARY · YANG</span>
+                <span className="mono-label">BASIC LIBRARY · YANG</span>
                 <span className="mono-label faint">EXECUTION</span>
               </div>
               <div className="sd-num" style={{ marginTop: 20 }}>INSTALL THE<br />ADD-ONS.</div>

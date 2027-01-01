@@ -34,8 +34,8 @@ export default function MasterGray() {
       <section className="gray-hero">
         <div className="gray-panel gray-panel--ink">
           <div className="mono-label" style={{ display: 'flex', justifyContent: 'space-between', gap: 16 }}>
-            <span>PORTFOLIO / 2026</span>
-            <span className="faint">FILE 06 / 12</span>
+            <span>PORTFOLIO</span>
+            <span className="faint">THE CENTRE</span>
           </div>
 
           <div style={{ marginBlock: 'clamp(36px, 6vw, 84px)' }}>
@@ -88,7 +88,6 @@ export default function MasterGray() {
       <section className="section" style={{ ...ink, paddingBottom: 0, borderBottom: '1px solid rgba(255,255,255,.18)' }}>
         <div className="wrap">
           <SectionHead
-            index="01"
             label="THE PRACTICE"
             title={<>TWO HALVES.<br />ONE PERSON.</>}
             aside="Black is how the work is built. White is what leaves the room. Neither half is the whole story, and neither is allowed to cancel the other."

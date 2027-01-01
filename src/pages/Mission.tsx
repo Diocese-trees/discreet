@@ -28,10 +28,10 @@ const pillars = [
 ]
 
 const gates = [
-  { g: 'GATE 01', t: 'DISCOVER', d: 'Days 1 to 7', body: 'Diagnosis, rough research notes, self-pillar audit and an evidence ledger separating observed facts from assumptions.' },
-  { g: 'GATE 02', t: 'DEFINE', d: 'Days 8 to 14', body: 'Positioning, points of difference, Ikigai synthesis and a credible verbal narrative.' },
-  { g: 'GATE 03', t: 'DEVELOP', d: 'Days 15 to 21', body: 'Proof-of-work artifacts, profile rewrites, visual identity alignment and reusable templates.' },
-  { g: 'GATE 04', t: 'DEPLOY', d: 'Days 22 to 30', body: 'Public launch, outreach execution, measurement baselines and a 90-day self-directed roadmap.' },
+  { g: 'DISCOVER', t: 'DISCOVER', d: 'Days 1 to 7', body: 'Diagnosis, rough research notes, self-pillar audit and an evidence ledger separating observed facts from assumptions.' },
+  { g: 'DEFINE', t: 'DEFINE', d: 'Days 8 to 14', body: 'Positioning, points of difference, Ikigai synthesis and a credible verbal narrative.' },
+  { g: 'DEVELOP', t: 'DEVELOP', d: 'Days 15 to 21', body: 'Proof-of-work artifacts, profile rewrites, visual identity alignment and reusable templates.' },
+  { g: 'DEPLOY', t: 'DEPLOY', d: 'Days 22 to 30', body: 'Public launch, outreach execution, measurement baselines and a 90-day self-directed roadmap.' },
 ]
 
 export default function Mission() {
@@ -118,7 +118,6 @@ export default function Mission() {
       <section className="section">
         <div className="wrap">
           <SectionHead
-            index="01"
             label="THE STAGE-GATE METHOD"
             title={<>THIRTY DAYS.<br />FOUR DECISIONS.</>}
             aside="Adapted from Advegen’s 30-day method. The calendar is not the gate. The decision is."

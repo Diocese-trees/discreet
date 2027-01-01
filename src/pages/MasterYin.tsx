@@ -11,9 +11,7 @@ export default function MasterYin() {
   return (
     <>
       <PageHead
-        n="07"
-        kicker="THE YIN COUNCIL / FORM · SILENCE · VISUAL IDENTITY"
-        title={<>MASTER<br />OF YIN</>}
+        title="MASTER OF YIN"
         lede={
           <>
             Yin is depth, stillness and structural precision, the power to command attention without speaking a single word. It is the half of the mark that makes the other half legible.
@@ -67,7 +65,7 @@ export default function MasterYin() {
         <div className="wrap">
           <div className="grid lg:grid-cols-[0.75fr_1.25fr] gap-10 lg:gap-16">
             <div>
-              <span className="kicker-row">LEAD SPOTLIGHT / 01</span>
+              <span className="kicker-row">LEAD SPOTLIGHT</span>
               <h2 className="display" style={{ fontSize: 'clamp(2.4rem,4.4vw,4rem)', marginTop: 14 }}>UZAIR<br />AHMAD</h2>
               <div className="ink dim" style={{ fontSize: '.72rem', marginTop: 8 }}>MASTER OF YIN · MASTER INNOVATOR</div>
               <div style={{ marginTop: 20 }}>

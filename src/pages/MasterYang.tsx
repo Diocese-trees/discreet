@@ -63,9 +63,7 @@ export default function MasterYang() {
   return (
     <>
       <PageHead
-        n="08"
-        kicker="THE YANG COUNCIL / ACTION · IKIGAI · RADIANT MOMENTUM"
-        title={<>MASTER<br />OF YANG</>}
+        title="MASTER OF YANG"
         lede={
           <>
             Yang is kinetic force, illumination and resilience at rock bottom. It is the half of the mark that moves first, takes the hit, and comes back with a better angle.

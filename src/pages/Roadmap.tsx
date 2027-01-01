@@ -272,7 +272,7 @@ export default function Roadmap() {
                   <motion.div key={step} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.35, ease: EASE }}>
                     {step === 0 ? (
                       <div>
-                        <span className="mono-label faint">STEP 01 / SELECT YOUR ARENA</span>
+                        <span className="mono-label faint">SELECT YOUR ARENA</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>WHERE DO YOU STAND?</h3>
                         <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Pick the room you are actually in, not the one you wish you were in.</p>
                         <div className="grid sm:grid-cols-2 gap-3" style={{ marginTop: 20 }}>
@@ -296,7 +296,7 @@ export default function Roadmap() {
 
                     {step === 1 ? (
                       <div>
-                        <span className="mono-label faint">STEP 02 / UNLEARN CHECKLIST</span>
+                        <span className="mono-label faint">UNLEARN CHECKLIST</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>WHAT MUST DIE FIRST?</h3>
                         <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Tick every inherited habit you are actually willing to bury. Minimum three.</p>
                         <div style={{ marginTop: 14 }}>
@@ -319,7 +319,7 @@ export default function Roadmap() {
 
                     {step === 2 ? (
                       <div>
-                        <span className="mono-label faint">STEP 03 / STORAGE &amp; BASIC LIBRARY AUDIT</span>
+                        <span className="mono-label faint">STORAGE &amp; BASIC LIBRARY AUDIT</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>WHAT CAN YOU ALREADY EXECUTE?</h3>
                         <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Choose the skills you can demonstrably use today, without a certificate. Minimum two.</p>
                         <div className="grid sm:grid-cols-2 gap-3" style={{ marginTop: 20 }}>
@@ -339,7 +339,7 @@ export default function Roadmap() {
 
                     {step === 3 ? (
                       <div>
-                        <span className="mono-label faint">STEP 04 / POLARITY CALIBRATION</span>
+                        <span className="mono-label faint">POLARITY CALIBRATION</span>
                         <h3 className="display" style={{ fontSize: 'clamp(1.7rem,2.8vw,2.4rem)', marginTop: 10 }}>HOW DOES YOUR INSTINCT LEAN?</h3>
                         <p className="dim" style={{ fontSize: '.84rem', lineHeight: 1.6, marginTop: 6 }}>Answer as you actually behave under pressure, not as you would like to.</p>
                         <div style={{ marginTop: 18, display: 'grid', gap: 20 }}>
