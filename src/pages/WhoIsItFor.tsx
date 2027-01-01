@@ -1,4 +1,4 @@
-import { useState, type PointerEvent } from 'react'
+import { useEffect, useState, type PointerEvent } from 'react'
 import { PageHead } from '../components/UI'
 
 type ArenaKey = 'school' | 'community' | 'colosseum' | 'library' | 'university'
@@ -145,8 +145,18 @@ function MovableFrame({
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, tx: 0, ty: 0 })
   const [active, setActive] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReducedMotion(mq.matches)
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
 
   function onMove(e: PointerEvent<HTMLDivElement>) {
+    if (reducedMotion) return
     const rect = e.currentTarget.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width - 0.5
     const py = (e.clientY - rect.top) / rect.height - 0.5
