@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { ArrowLink, Marquee, MaskLine, Reveal, SectionHead, EASE } from '../components/UI'
+import { Magnet, SplitText } from '../components/ReactBits'
 import { usePolarity } from '../components/Layout'
 
 const HERO_HOOKS = [
@@ -43,15 +44,9 @@ export default function Home() {
 
           <div className="hero-grid">
             <div>
-              <motion.h1
-                className="wordmark-split"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: EASE }}
-                aria-label="DISCREET"
-              >
-                DISCREET
-              </motion.h1>
+              <h1 className="wordmark-split" aria-label="DISCREET">
+                <SplitText text="DISCREET" />
+              </h1>
 
               <div style={{ marginTop: 'clamp(22px, 3vw, 34px)', maxWidth: 580 }}>
                 <div className="ink" style={{ fontSize: 'clamp(.95rem, 1.3vw, 1.15rem)', letterSpacing: '.05em' }}>
@@ -66,7 +61,9 @@ export default function Home() {
                 </p>
 
                 <div className="flex flex-wrap gap-3" style={{ marginTop: 28 }}>
-                  <ArrowLink to="/what" solid>Find your hidden talent</ArrowLink>
+                  <Magnet>
+                    <ArrowLink to="/what" solid>Find your hidden talent</ArrowLink>
+                  </Magnet>
                   <ArrowLink to="/how">Get your ikigai</ArrowLink>
                 </div>
               </div>
