@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
@@ -21,7 +21,6 @@ const arenaLinks = [
 
 export default function Home() {
   const { mode } = usePolarity()
-  const [stripMoving, setStripMoving] = useState(true)
   const hook = useMemo(() => HERO_HOOKS[Math.floor(Math.random() * HERO_HOOKS.length)], [])
 
   return (
@@ -138,36 +137,22 @@ export default function Home() {
       </section>
 
       <div style={{ position: 'relative' }}>
-        {mode === 'yang' && (
-          <div className="wrap flex justify-end" style={{ paddingBottom: 8 }}>
-            <button
-              type="button"
-              className="btn btn--sm"
-              onClick={() => setStripMoving((v) => !v)}
-              aria-pressed={stripMoving}
-            >
-              {stripMoving ? 'STATIC' : 'MOVING'}
-            </button>
-          </div>
-        )}
-        <div style={stripMoving ? undefined : { opacity: 0.9, pointerEvents: 'none' }}>
-          <Marquee
-            items={[
-              'FROM LEARNER, BY LEARNERS',
-              'UNLEARN. UNLEARN. UNLEARN.',
-              'ADD LESS. SUBTRACT MORE.',
-              <em key="u">one and done, yet timeless</em>,
-              'WHO? ⇢ YOU ⇢ ?',
-            ]}
-          />
-        </div>
+        <Marquee
+          items={[
+            'FROM LEARNER, BY LEARNERS',
+            'UNLEARN. UNLEARN. UNLEARN.',
+            'ADD LESS. SUBTRACT MORE.',
+            <em key="u">one and done, yet timeless</em>,
+            'WHO? ⇢ YOU ⇢ ?',
+          ]}
+        />
       </div>
 
       <section className="section">
         <div className="wrap">
           <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-16">
             <div>
-              <span className="mono-label">01 / WHAT IS D I S C R E E T</span>
+              <span className="mono-label">WHAT IS D I S C R E E T</span>
               <h2 className="display h2" style={{ marginTop: 18 }}>
                 <MaskLine>NOT A LECTURE.</MaskLine>
                 <MaskLine delay={0.08}>A <span className="em-serif" style={{ textTransform: 'none', letterSpacing: 0 }}>practice</span>.</MaskLine>
@@ -192,14 +177,14 @@ export default function Home() {
             </div>
 
             <div>
-              <div className="grid grid-cols-3" style={{ borderLeft: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+              <div className="grid grid-cols-3 gap-6">
                 {[
                   { k: 'ZERO', v: 'STARTING CAPITAL' },
                   { k: '08+', v: 'PARTNERS SECURED' },
                   { k: '06', v: 'CAMPUSES LINKED' },
                 ].map((s) => (
-                  <div key={s.v} style={{ padding: '14px 12px', borderRight: '1px solid var(--line)', borderTop: '1px solid var(--line)' }}>
-                    <div className="display" style={{ fontSize: 'clamp(1.4rem, 2.2vw, 2rem)' }}>{s.k}</div>
+                  <div key={s.v} style={{ paddingBlock: 14 }}>
+                    <div className="display" style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.3rem)' }}>{s.k}</div>
                     <div className="mono-label faint" style={{ marginTop: 4 }}>{s.v}</div>
                   </div>
                 ))}
@@ -233,7 +218,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 26 }}>DOCTRINE 001 / 12 NOV 2026 · ADD LESS. SUBTRACT MORE.</div>
+            <div className="mono-label" style={{ color: '#8a8a8a', marginTop: 26 }}>ADD LESS. SUBTRACT MORE.</div>
           </div>
         </div>
       </section>
@@ -241,7 +226,6 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <SectionHead
-            index="03"
             label="THE PREREQUISITES"
             title={<>TWO THINGS<br />BEFORE ANYTHING.</>}
             aside="Like installing an app, a learner needs free storage and a working library. Skipping this step is why new information keeps getting rejected."
@@ -250,7 +234,7 @@ export default function Home() {
           <div className="split-diagram">
             <div>
               <div className="flex items-baseline justify-between">
-                <span className="mono-label" style={{ opacity: .55 }}>01 / STORAGE · YIN</span>
+                <span className="mono-label" style={{ opacity: .55 }}>STORAGE · YIN</span>
                 <span className="mono-label" style={{ opacity: .55 }}>INTERNAL</span>
               </div>
               <div className="sd-num" style={{ marginTop: 20 }}>CLEAR THE<br />CACHE.</div>
